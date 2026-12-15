@@ -62,7 +62,7 @@ a { color: var(--brand); }
   flex-wrap: wrap;
   gap: 8px 16px;
   min-height: 62px;
-  padding: 9px 0;
+  padding: 9px 20px;
 }
 
 .brand {
@@ -121,7 +121,7 @@ a { color: var(--brand); }
 .nav-links a[aria-current="page"] { background: var(--brand); color: #fff; }
 
 @media (max-width: 780px) {
-  .nav-bar { gap: 6px; padding: 8px 0; }
+  .nav-bar { gap: 6px; padding: 8px 20px; }
   .nav-links {
     margin-left: 0;
     width: 100%;
