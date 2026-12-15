@@ -261,12 +261,24 @@
       paint();
       showLoaded();
     } catch (err) {
-      I.toast('이미지를 열 수 없습니다. 다른 파일을 시도해 주세요.', true);
+      if (I.isHeic(file)) I.toast(I.HEIC_MSG, true, 8000);
+      else I.toast('이미지를 열 수 없습니다. 다른 파일을 시도해 주세요.', true);
     }
   }
 
-  I.setupDropzone(els.drop, function (files) {
-    if (files.length) loadFile(files[0]);
+  function addFiles(files) {
+    if (!files || !files.length) return;
+    const file = files[0];
+    if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
+    loadFile(file);
+    if (files.length > 1) I.toast('자르기는 한 장씩 작업합니다. 첫 번째 사진을 열었습니다.', false, 5200);
+  }
+
+  I.setupDropzone(els.drop, addFiles);
+  I.enablePaste(addFiles);
+  I.consumeHandoff(function (files) {
+    addFiles(files);
+    if (files.length) I.toast('넘겨받은 사진을 바로 열었습니다.');
   });
 
   $$('.chip', els.ratioChips).forEach(function (btn) {

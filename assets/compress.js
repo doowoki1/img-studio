@@ -29,7 +29,18 @@
     sumSave: $('#sum-save'),
     zip: $('#zip'),
     progress: $('#progress'),
-    notice: $('#notice')
+    notice: $('#notice'),
+    compare: $('#compare'),
+    cmpTitle: $('#cmp-title'),
+    cmpGrid: $('#cmp-grid'),
+    cmpOrig: $('#cmp-orig'),
+    cmpOut: $('#cmp-out'),
+    cmpOrigMeta: $('#cmp-orig-meta'),
+    cmpOutMeta: $('#cmp-out-meta'),
+    cmpZoom: $('#cmp-zoom'),
+    cmpDl: $('#cmp-dl'),
+    cmpClose: $('#cmp-close'),
+    cmpClose2: $('#cmp-close2')
   };
 
   if (!I.supportsType('image/webp')) {
@@ -44,17 +55,20 @@
     return 'image/png';
   }
 
+  /* 구간별 안내는 숫자를 고정하지 않고 실제 선택 퍼센트를 앞에 붙인다 */
   const QUALITY_NOTES = [
-    [95, '95% 이상: 인쇄·원본 보관용. 용량 감소는 작습니다.'],
-    [85, '85%: 화질 손실이 거의 없습니다. 보관용으로 좋습니다.'],
-    [75, '75%: 웹·앱 업로드에 충분한 품질입니다.'],
-    [60, '60%: 눈에 띄게 가벼워집니다. 썸네일·미리보기에 적합.'],
-    [0, '50% 이하: 용량은 크게 줄지만 화질 저하가 보일 수 있습니다.']
+    [95, '인쇄·원본 보관에 좋습니다. 용량 감소는 작습니다.'],
+    [85, '화질 손실이 거의 없습니다. 보관용으로 좋습니다.'],
+    [75, '웹·앱 업로드에 충분한 품질입니다. 대부분 눈으로 구분하기 어렵습니다.'],
+    [60, '눈에 띄게 가벼워집니다. 썸네일·미리보기에 적합합니다.'],
+    [0, '용량은 크게 줄지만 화질 저하가 보일 수 있습니다. 아래 비교로 확인하세요.']
   ];
 
   function qualityNote(q) {
     const pct = Math.round(q * 100);
-    for (const [limit, text] of QUALITY_NOTES) if (pct >= limit) return text;
+    for (let i = 0; i < QUALITY_NOTES.length; i++) {
+      if (pct >= QUALITY_NOTES[i][0]) return pct + '% — ' + QUALITY_NOTES[i][1];
+    }
     return '';
   }
 
@@ -86,6 +100,11 @@
     const thumb = el('img', 'thumb');
     thumb.alt = '';
     thumb.loading = 'lazy';
+    thumb.style.cursor = 'zoom-in';
+    thumb.title = '원본과 비교';
+    thumb.addEventListener('click', function () {
+      if (item.blob) openCompare(item);
+    });
 
     const meta = el('div', 'meta');
     const name = el('div', 'name', item.name);
@@ -95,12 +114,17 @@
     meta.appendChild(sub);
 
     const actions = el('div', 'actions');
+    const cmp = el('button', 'btn btn-ghost btn-sm', '비교');
+    cmp.type = 'button';
+    cmp.disabled = true;
+    cmp.title = '원본과 압축 결과를 나란히 비교';
     const dl = el('button', 'btn btn-ghost btn-sm', '다운로드');
     dl.type = 'button';
     dl.disabled = true;
     const del = el('button', 'btn btn-ghost btn-sm', '✕');
     del.type = 'button';
     del.setAttribute('aria-label', item.name + ' 목록에서 빼기');
+    actions.appendChild(cmp);
     actions.appendChild(dl);
     actions.appendChild(del);
 
@@ -109,12 +133,16 @@
     row.appendChild(actions);
     els.rows.appendChild(row);
 
-    item.el = { row: row, thumb: thumb, sub: sub, dl: dl };
+    item.el = { row: row, thumb: thumb, sub: sub, dl: dl, cmp: cmp };
 
     del.addEventListener('click', function () {
       state.items = state.items.filter(function (x) { return x !== item; });
       row.remove();
       refresh();
+    });
+
+    cmp.addEventListener('click', function () {
+      if (item.blob) openCompare(item);
     });
 
     dl.addEventListener('click', function () {
@@ -133,11 +161,13 @@
     if (item.status === 'error') {
       sub.appendChild(el('span', null, '처리할 수 없습니다: ' + (item.error || '알 수 없는 오류')));
       item.el.dl.disabled = true;
+      item.el.cmp.disabled = true;
       return;
     }
     if (item.status === 'working' || !item.blob) {
       sub.appendChild(el('span', null, I.formatBytes(item.origSize) + ' · 처리 중…'));
       item.el.dl.disabled = true;
+      item.el.cmp.disabled = true;
       return;
     }
 
@@ -158,6 +188,66 @@
 
     item.el.dl.disabled = false;
     item.el.dl.textContent = item.kept ? '원본 받기' : '다운로드';
+    item.el.cmp.disabled = false;
+  }
+
+  /* ── 원본 · 결과 비교 모달 ──────────────────────── */
+  const compare = { item: null, urlOrig: '', urlOut: '' };
+
+  function openCompare(item) {
+    if (!item || !item.blob) return;
+    closeCompare(true);
+    compare.item = item;
+    try { compare.urlOrig = URL.createObjectURL(item.file); } catch (e) { compare.urlOrig = ''; }
+    try { compare.urlOut = URL.createObjectURL(item.blob); } catch (e) { compare.urlOut = ''; }
+    els.cmpOrig.src = compare.urlOrig;
+    els.cmpOut.src = compare.urlOut;
+    els.cmpTitle.textContent = item.name + ' — 원본 · 압축 결과 비교';
+    els.cmpOrigMeta.textContent = I.formatBytes(item.origSize) +
+      (item.width ? ' · ' + item.width + '×' + item.height : '');
+    if (item.kept) {
+      els.cmpOutMeta.textContent = '원본 그대로 (이미 최적)';
+    } else {
+      const pct = I.formatPercent(item.origSize, item.outSize);
+      els.cmpOutMeta.textContent = I.formatBytes(item.outSize) + ' · ' +
+        (pct >= 0 ? pct + '% 감소' : Math.abs(pct) + '% 증가');
+    }
+    els.cmpZoom.checked = false;
+    els.cmpGrid.classList.remove('is-zoom');
+    els.cmpDl.disabled = false;
+    els.compare.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { els.cmpClose.focus(); } catch (e) { }
+  }
+
+  function closeCompare(keepBody) {
+    if (!els.compare || els.compare.hidden) {
+      if (!keepBody) return;
+    }
+    els.compare.hidden = true;
+    if (!keepBody) document.body.style.overflow = '';
+    els.cmpOrig.removeAttribute('src');
+    els.cmpOut.removeAttribute('src');
+    if (compare.urlOrig) { try { URL.revokeObjectURL(compare.urlOrig); } catch (e) { } compare.urlOrig = ''; }
+    if (compare.urlOut) { try { URL.revokeObjectURL(compare.urlOut); } catch (e) { } compare.urlOut = ''; }
+    compare.item = null;
+  }
+
+  if (els.compare) {
+    els.cmpClose.addEventListener('click', function () { closeCompare(); });
+    els.cmpClose2.addEventListener('click', function () { closeCompare(); });
+    els.compare.addEventListener('click', function (e) {
+      if (e.target === els.compare) closeCompare();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !els.compare.hidden) closeCompare();
+    });
+    els.cmpZoom.addEventListener('change', function () {
+      els.cmpGrid.classList.toggle('is-zoom', els.cmpZoom.checked);
+    });
+    els.cmpDl.addEventListener('click', function () {
+      if (compare.item && compare.item.blob) I.downloadBlob(compare.item.blob, compare.item.outName);
+    });
   }
 
   function refresh() {
@@ -192,6 +282,8 @@
     const type = I.supportsType(target) ? target : 'image/jpeg';
     const img = await I.decodeImage(item.file);
     try {
+      item.width = img.width;
+      item.height = img.height;
       if (!item.thumbSrc) item.thumbSrc = makeThumb(img);
       const canvas = I.drawImageToCanvas(img, img.width, img.height, {
         background: type === 'image/jpeg' ? '#ffffff' : null
@@ -255,8 +347,9 @@
     timer = setTimeout(run, 160);
   }
 
-  I.setupDropzone(els.drop, function (files) {
+  function addFiles(files) {
     files.forEach(function (file) {
+      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
       const item = {
         id: ++state.seq,
         file: file,
@@ -270,6 +363,13 @@
     });
     refresh();
     scheduleRun();
+  }
+
+  I.setupDropzone(els.drop, addFiles);
+  I.enablePaste(addFiles);
+  I.consumeHandoff(function (files) {
+    addFiles(files);
+    I.toast('넘겨받은 사진 ' + files.length + '장으로 바로 시작합니다.');
   });
 
   els.quality.addEventListener('input', function () {

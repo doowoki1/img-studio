@@ -39,25 +39,64 @@
     return Math.round((1 - to / from) * 100);
   }
 
-  function toast(message, isError) {
-    let el = document.getElementById('ims-toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'ims-toast';
-      el.style.cssText = [
-        'position:fixed', 'left:50%', 'bottom:26px', 'transform:translateX(-50%)',
-        'z-index:9999', 'max-width:calc(100vw - 32px)', 'padding:11px 16px',
-        'border-radius:12px', 'font-size:13.5px', 'font-weight:600', 'line-height:1.45',
-        'color:#fff', 'background:#0f172a', 'box-shadow:0 12px 30px -12px rgba(0,0,0,.6)',
-        'opacity:0', 'transition:opacity .18s ease', 'pointer-events:none', 'text-align:center'
+  /* 여러 개가 겹쳐도 서로 덮어쓰지 않도록 토스트를 쌓는다 */
+  function toast(message, isError, ms) {
+    let wrap = document.getElementById('ims-toasts');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'ims-toasts';
+      wrap.setAttribute('role', 'status');
+      wrap.setAttribute('aria-live', 'polite');
+      wrap.style.cssText = [
+        'position:fixed', 'left:50%', 'bottom:22px', 'transform:translateX(-50%)',
+        'z-index:9999', 'display:flex', 'flex-direction:column', 'gap:8px',
+        'align-items:center', 'width:calc(100vw - 32px)', 'max-width:460px',
+        'pointer-events:none'
       ].join(';');
-      document.body.appendChild(el);
+      document.body.appendChild(wrap);
     }
+    const el = document.createElement('div');
     el.textContent = message;
-    el.style.background = isError ? '#b91c1c' : '#0f172a';
-    el.style.opacity = '1';
-    clearTimeout(el._t);
-    el._t = setTimeout(function () { el.style.opacity = '0'; }, isError ? 4200 : 2400);
+    el.style.cssText = [
+      'padding:11px 16px', 'border-radius:12px', 'font-size:13.5px', 'font-weight:600',
+      'line-height:1.45', 'color:#fff', 'background:' + (isError ? '#b91c1c' : '#0f172a'),
+      'box-shadow:0 12px 30px -12px rgba(0,0,0,.6)', 'opacity:0',
+      'transform:translateY(8px)', 'transition:opacity .18s ease, transform .18s ease',
+      'text-align:center', 'max-width:100%'
+    ].join(';');
+    wrap.appendChild(el);
+    requestAnimationFrame(function () { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; });
+    setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, typeof ms === 'number' ? ms : (isError ? 4600 : 2600));
+  }
+
+  /* ── HEIC 안내 ────────────────────────────────── */
+  function isHeic(file) {
+    const type = String((file && file.type) || '').toLowerCase();
+    if (type === 'image/heic' || type === 'image/heif' ||
+        type === 'image/heic-sequence' || type === 'image/heif-sequence') return true;
+    return /\.(heic|heif)$/i.test(String((file && file.name) || ''));
+  }
+
+  const HEIC_MSG = '아이폰 HEIC 사진은 브라우저에서 바로 열 수 없습니다. 아이폰 설정 > 카메라 > 포맷에서 \'높은 호환성\'을 고르거나, JPG로 변환한 뒤 올려 주세요.';
+
+  /* 너무 많거나 큰 업로드는 기기 메모리를 크게 쓴다 — 부드럽게 한 번만 권한다 */
+  const MEM_COUNT = 20;
+  const MEM_BYTES = 80 * 1024 * 1024;
+  function adviseMemory(files) {
+    if (!files || !files.length) return;
+    if (files.length > MEM_COUNT) {
+      toast(files.length + '장을 한 번에 처리하면 기기 메모리가 부족해 느려지거나 멈출 수 있어요. 10~20장씩 나눠 처리하는 편이 안전합니다.', false, 7000);
+      return;
+    }
+    let bytes = 0;
+    for (let i = 0; i < files.length; i++) bytes += files[i].size || 0;
+    if (bytes > MEM_BYTES) {
+      toast('고른 사진이 모두 ' + formatBytes(bytes) + '입니다. 20장 이하 또는 80MB 이하로 나눠 처리하면 더 안정적이에요.', false, 7000);
+    }
   }
 
   /* ── 이미지 디코딩 ────────────────────────────── */
@@ -269,17 +308,30 @@
   }
 
   /* ── 드롭존 ───────────────────────────────────── */
+  function acceptFiles(fileList, onFiles) {
+    const all = Array.prototype.slice.call(fileList || []);
+    const heic = [];
+    const images = [];
+    const others = [];
+    all.forEach(function (f) {
+      if (isHeic(f)) heic.push(f);
+      else if (String(f.type || '').indexOf('image/') === 0) images.push(f);
+      else others.push(f);
+    });
+    if (heic.length) toast(HEIC_MSG, true, 8000);
+    if (others.length) toast('JPG · PNG · WebP · GIF 이미지 파일만 사용할 수 있어요.', true);
+    if (images.length) {
+      adviseMemory(images);
+      onFiles(images);
+    }
+  }
+
   function setupDropzone(zone, onFiles) {
     if (!zone) return;
     const input = zone.querySelector('input[type="file"]');
 
     function accept(fileList) {
-      const files = Array.prototype.slice.call(fileList || []).filter(function (f) {
-        return f.type.indexOf('image/') === 0;
-      });
-      const rejected = (fileList ? fileList.length : 0) - files.length;
-      if (rejected > 0) toast('이미지 파일만 사용할 수 있어요.', true);
-      if (files.length) onFiles(files);
+      acceptFiles(fileList, onFiles);
     }
 
     zone.addEventListener('click', function (e) {
@@ -315,8 +367,170 @@
       if (e.dataTransfer && e.dataTransfer.files) accept(e.dataTransfer.files);
     });
     // 페이지 어디에 떨어뜨려도 브라우저가 이미지를 열지 않도록
-    window.addEventListener('dragover', function (e) { e.preventDefault(); });
-    window.addEventListener('drop', function (e) { e.preventDefault(); });
+    if (!window.__imsDropGuard) {
+      window.__imsDropGuard = true;
+      window.addEventListener('dragover', function (e) { e.preventDefault(); });
+      window.addEventListener('drop', function (e) { e.preventDefault(); });
+    }
+  }
+
+  /* ── Ctrl+V 클립보드 붙여넣기 ─────────────────── */
+  function clipboardImages(e) {
+    const dt = e.clipboardData;
+    if (!dt) return [];
+    const out = [];
+    const seen = {};
+    const items = dt.items ? Array.prototype.slice.call(dt.items) : [];
+    items.forEach(function (item) {
+      if (!item || item.kind !== 'file') return;
+      if (String(item.type || '').indexOf('image/') !== 0) return;
+      const f = item.getAsFile ? item.getAsFile() : null;
+      if (f && !seen[f]) { seen[f] = 1; out.push(f); }
+    });
+    if (!out.length && dt.files) {
+      Array.prototype.slice.call(dt.files).forEach(function (f) {
+        if (f && String(f.type || '').indexOf('image/') === 0 && !seen[f]) { seen[f] = 1; out.push(f); }
+      });
+    }
+    return out;
+  }
+
+  function enablePaste(onFiles, opts) {
+    const silent = opts && opts.silent;
+    document.addEventListener('paste', function (e) {
+      const files = clipboardImages(e);
+      if (!files.length) return;
+      e.preventDefault();
+      const named = files.map(function (f, i) {
+        if (f.name) return f;
+        try {
+          return new File([f], 'clipboard-' + (i + 1) + '.' + mimeExt(f.type), { type: f.type || 'image/png' });
+        } catch (err) { return f; }
+      });
+      adviseMemory(named);
+      onFiles(named);
+      if (!silent) toast('붙여넣은 이미지 ' + named.length + '장을 추가했습니다.');
+    });
+  }
+
+  /* ── 홈 → 도구 파일 전달 (IndexedDB) ──────────── */
+  const HANDOFF_DB = 'img-studio-handoff';
+  const HANDOFF_STORE = 'files';
+  const HANDOFF_TTL = 60 * 60 * 1000;
+
+  function openHandoffDb() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('이 브라우저는 IndexedDB를 지원하지 않습니다.')); return; }
+      let req;
+      try { req = window.indexedDB.open(HANDOFF_DB, 1); }
+      catch (err) { reject(err); return; }
+      req.onupgradeneeded = function () {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(HANDOFF_STORE)) db.createObjectStore(HANDOFF_STORE, { keyPath: 'id' });
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('저장소를 열지 못했습니다.')); };
+    });
+  }
+
+  function idbRequest(mode, run) {
+    return openHandoffDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        let tx;
+        try { tx = db.transaction(HANDOFF_STORE, mode); }
+        catch (err) { db.close(); reject(err); return; }
+        const store = tx.objectStore(HANDOFF_STORE);
+        let out;
+        try { out = run(store); } catch (err) { db.close(); reject(err); return; }
+        tx.oncomplete = function () { db.close(); resolve(out && out.result); };
+        tx.onerror = function () { db.close(); reject(tx.error || new Error('저장소 오류')); };
+        tx.onabort = function () { db.close(); reject(tx.error || new Error('저장소 오류')); };
+      });
+    });
+  }
+
+  function handoffPut(files) {
+    const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    const record = {
+      id: id,
+      at: Date.now(),
+      files: files.map(function (f) { return { name: f.name, type: f.type, size: f.size, blob: f }; })
+    };
+    return idbRequest('readwrite', function (store) { return store.put(record); })
+      .then(function () { return handoffPurge(); })
+      .then(function () { return id; });
+  }
+
+  function handoffGet(id) {
+    if (!id) return Promise.resolve(null);
+    return idbRequest('readonly', function (store) { return store.get(id); })
+      .then(function (rec) { return rec && rec.files ? rec.files : null; });
+  }
+
+  function handoffDelete(id) {
+    if (!id) return Promise.resolve();
+    return idbRequest('readwrite', function (store) { return store.delete(id); }).catch(function () { });
+  }
+
+  function handoffPurge() {
+    const limit = Date.now() - HANDOFF_TTL;
+    return idbRequest('readwrite', function (store) {
+      const req = store.openCursor();
+      req.onsuccess = function () {
+        const cur = req.result;
+        if (!cur) return;
+        if (!cur.value || (cur.value.at || 0) < limit) cur.delete();
+        cur.continue();
+      };
+      return req;
+    }).catch(function () { });
+  }
+
+  function entryToFile(entry) {
+    const blob = entry && entry.blob;
+    if (!blob) return null;
+    const name = entry.name || 'image';
+    const type = entry.type || blob.type || 'image/png';
+    try {
+      if (typeof File === 'function' && blob instanceof File && blob.name === name) return blob;
+      return new File([blob], name, { type: type, lastModified: entry.at || Date.now() });
+    } catch (err) {
+      try { Object.defineProperty(blob, 'name', { value: name, configurable: true }); } catch (e2) { }
+      return blob;
+    }
+  }
+
+  /* 도구 페이지가 열리자마자 홈에서 넘긴 파일을 받는다 */
+  function consumeHandoff(onFiles) {
+    let id = '';
+    let url = null;
+    try {
+      url = new URL(window.location.href);
+      id = url.searchParams.get('h') || '';
+    } catch (err) { return Promise.resolve(false); }
+    if (!id) return Promise.resolve(false);
+    try {
+      url.searchParams.delete('h');
+      window.history.replaceState(null, '', url.pathname + (url.search || '') + (url.hash || ''));
+    } catch (err) { }
+    return handoffGet(id).then(function (entries) {
+      if (!entries || !entries.length) {
+        toast('넘겨받은 사진을 찾지 못했습니다. 파일을 다시 올려 주세요.', true);
+        return false;
+      }
+      const files = entries.map(entryToFile).filter(Boolean);
+      if (!files.length) {
+        toast('넘겨받은 사진을 열지 못했습니다. 파일을 다시 올려 주세요.', true);
+        return false;
+      }
+      adviseMemory(files);
+      onFiles(files);
+      handoffDelete(id);
+      return true;
+    }).catch(function () {
+      toast('넘겨받은 사진을 불러오지 못했습니다. 파일을 다시 올려 주세요.', true);
+      return false;
+    });
   }
 
   function readNumber(el, fallback) {
@@ -333,6 +547,9 @@
     mimeExt: mimeExt,
     formatPercent: formatPercent,
     toast: toast,
+    isHeic: isHeic,
+    HEIC_MSG: HEIC_MSG,
+    adviseMemory: adviseMemory,
     decodeImage: decodeImage,
     makeCanvas: makeCanvas,
     hasAlpha: hasAlpha,
@@ -342,7 +559,13 @@
     downloadBlob: downloadBlob,
     buildZip: buildZip,
     uniqueName: uniqueName,
+    acceptFiles: acceptFiles,
     setupDropzone: setupDropzone,
+    enablePaste: enablePaste,
+    handoffPut: handoffPut,
+    handoffGet: handoffGet,
+    handoffDelete: handoffDelete,
+    consumeHandoff: consumeHandoff,
     readNumber: readNumber
   };
 })();

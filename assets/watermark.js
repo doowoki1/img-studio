@@ -1,4 +1,4 @@
-/* 워터마크 넣기 */
+/* 워터마크 넣기 — 텍스트/로고 이미지, 여러 장 일괄(ZIP) */
 (function () {
   'use strict';
   const I = window.IMS;
@@ -8,48 +8,79 @@
   const PREVIEW_MAX = 1400;
 
   const state = {
+    items: [],
+    seq: 0,
+    selected: null,
     base: null,
     width: 0,
     height: 0,
-    name: '',
-    text: '© IMG Studio',
-    size: 6,
+    mode: 'text',
+    text: '',
+    sizeText: 6,
+    sizeLogo: 18,
     opacity: 0.7,
     color: '#ffffff',
     pos: 'br',
     tile: false,
     format: 'image/png',
-    outBlob: null,
-    outName: ''
+    logo: null,
+    busy: false
+  };
+
+  const SIZE = {
+    text: { min: 2, max: 20, def: 6, label: '글자 크기', note: '사진 가로폭 대비 비율입니다. 큰 사진에서도 같은 비율로 들어갑니다.' },
+    logo: { min: 5, max: 60, def: 18, label: '로고 크기', note: '사진 가로폭 대비 로고 너비 비율입니다. 15~25%가 무난합니다.' }
   };
 
   const els = {
     drop: $('#drop'),
     input: $('#file-input'),
+    modeChips: $('#mode-chips'),
+    textFields: $('#text-fields'),
+    logoFields: $('#logo-fields'),
     text: $('#text'),
+    textNote: $('#text-note'),
+    swatches: $('#swatches'),
+    color: $('#color'),
+    logoPick: $('#logo-pick'),
+    logoInput: $('#logo-input'),
+    logoThumbBox: $('#logo-thumb-box'),
+    logoName: $('#logo-name'),
+    logoSub: $('#logo-sub'),
     size: $('#size'),
+    sizeLabel: $('#size-label'),
     sizeVal: $('#size-val'),
+    sizeNote: $('#size-note'),
     opacity: $('#opacity'),
     opacityVal: $('#opacity-val'),
-    color: $('#color'),
     posGrid: $('#pos-grid'),
     tile: $('#tile'),
     format: $('#format'),
     download: $('#download'),
+    dlNote: $('#dl-note'),
     previewWrap: $('#preview-wrap'),
     preview: $('#preview'),
+    listPanel: $('#list-panel'),
+    listCount: $('#list-count'),
+    wmList: $('#wm-list'),
     status: $('#status'),
-    statusText: $('#status-text')
+    statusText: $('#status-text'),
+    progress: $('#progress')
   };
 
   function fontFor(px) {
     return '700 ' + px + 'px "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif';
   }
 
-  function paintMark(ctx, W, H) {
+  function sizeValue() {
+    return state.mode === 'text' ? state.sizeText : state.sizeLogo;
+  }
+
+  /* ── 그리기 ─────────────────────────────────────── */
+  function paintText(ctx, W, H) {
     const text = (state.text || '').trim();
     if (!text) return;
-    const fontSize = Math.max(7, W * (state.size / 100));
+    const fontSize = Math.max(7, W * (state.sizeText / 100));
 
     ctx.save();
     ctx.font = fontFor(fontSize);
@@ -87,9 +118,48 @@
     ctx.restore();
   }
 
+  function paintLogo(ctx, W, H) {
+    const logo = state.logo;
+    if (!logo || !logo.canvas) return;
+    const lw = Math.max(8, W * (state.sizeLogo / 100));
+    const lh = Math.max(1, lw * (logo.canvas.height / logo.canvas.width));
+
+    ctx.save();
+    ctx.globalAlpha = state.opacity;
+
+    if (state.tile) {
+      const gapX = lw * 1.7;
+      const gapY = lh * 1.9;
+      const span = Math.hypot(W, H) / 2 + Math.max(lw, lh);
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-Math.PI / 9);
+      for (let y = -span; y <= span; y += gapY) {
+        for (let x = -span; x <= span; x += gapX) {
+          ctx.drawImage(logo.canvas, x - lw / 2, y - lh / 2, lw, lh);
+        }
+      }
+      ctx.restore();
+      return;
+    }
+
+    const pad = Math.round(W * 0.035);
+    const v = state.pos.charAt(0);
+    const h = state.pos.charAt(1);
+    const x = h === 'l' ? pad : h === 'r' ? W - pad - lw : (W - lw) / 2;
+    const y = v === 't' ? pad : v === 'b' ? H - pad - lh : (H - lh) / 2;
+    ctx.drawImage(logo.canvas, x, y, lw, lh);
+    ctx.restore();
+  }
+
+  function paintMark(ctx, W, H) {
+    if (state.mode === 'logo') paintLogo(ctx, W, H);
+    else paintText(ctx, W, H);
+  }
+
+  /* ── 미리보기 ───────────────────────────────────── */
   function render() {
     if (!state.base) return;
-    const scale = Math.min(1, PREVIEW_MAX / state.width);
+    const scale = Math.min(1, PREVIEW_MAX / state.width, PREVIEW_MAX / state.height);
     const w = Math.max(1, Math.round(state.width * scale));
     const h = Math.max(1, Math.round(state.height * scale));
     if (els.preview.width !== w) els.preview.width = w;
@@ -101,64 +171,350 @@
     updateStatus();
   }
 
-  function updateStatus() {
-    if (!state.base) return;
-    const parts = [state.width + ' × ' + state.height + ' px'];
-    parts.push(state.format === 'image/png' ? 'PNG' : 'JPG');
-    if (!(state.text || '').trim()) parts.push('문구를 입력하면 워터마크가 표시됩니다');
-    else if (state.tile) parts.push('타일 반복');
-    else parts.push('위치 ' + posLabel(state.pos));
-    els.status.hidden = false;
-    els.statusText.textContent = parts.join(' · ');
-  }
-
   function posLabel(pos) {
     const v = { t: '위', m: '가운데', b: '아래' }[pos.charAt(0)];
     const h = { l: '왼쪽', c: '가운데', r: '오른쪽' }[pos.charAt(1)];
     return h + ' ' + v;
   }
 
-  async function loadFile(file) {
+  function updateStatus() {
+    if (!state.base) return;
+    const idx = state.items.indexOf(state.selected);
+    const parts = [state.width + ' × ' + state.height + ' px'];
+    parts.push(state.format === 'image/png' ? 'PNG' : 'JPG');
+    if (state.items.length > 1 && idx >= 0) parts.push('사진 ' + (idx + 1) + '/' + state.items.length);
+    if (state.mode === 'text') {
+      if (!(state.text || '').trim()) parts.push('문구를 입력하면 워터마크가 표시됩니다');
+      else parts.push(state.tile ? '텍스트 · 타일 반복' : '텍스트 · ' + posLabel(state.pos));
+    } else if (!state.logo) {
+      parts.push('로고 이미지를 선택하세요');
+    } else {
+      parts.push(state.tile ? '로고 · 타일 반복' : '로고 · ' + posLabel(state.pos));
+    }
+    els.status.hidden = false;
+    els.statusText.textContent = parts.join(' · ');
+  }
+
+  function markReady() {
+    if (!state.items.length) return { ok: false, why: '사진을 올리면 저장할 수 있습니다.' };
+    if (state.mode === 'text' && !(state.text || '').trim()) {
+      return { ok: false, why: '문구가 비어 있어 저장할 수 없습니다. 사진에 찍을 문구를 입력하세요.' };
+    }
+    if (state.mode === 'logo' && !state.logo) {
+      return { ok: false, why: '로고 이미지를 먼저 선택하면 저장할 수 있습니다.' };
+    }
+    return { ok: true, why: '' };
+  }
+
+  function updateDownload() {
+    const r = markReady();
+    const n = state.items.length;
+    els.download.disabled = !r.ok || state.busy;
+    if (!state.busy) {
+      els.download.textContent = n > 1
+        ? '전체 ' + n + '장 워터마크 넣어 내려받기'
+        : '워터마크 넣어 내려받기';
+    }
+    if (!r.ok) els.dlNote.textContent = r.why;
+    else if (n > 1) els.dlNote.textContent = '올린 ' + n + '장에 같은 워터마크를 넣어 ZIP 파일 하나로 내려받습니다.';
+    else els.dlNote.textContent = '원본 해상도로 워터마크를 넣어 내려받습니다.';
+  }
+
+  /* ── 목록 ───────────────────────────────────────── */
+  function thumbOf(img) {
+    const size = 96;
+    const s = Math.min(img.width, img.height);
+    const c = I.makeCanvas(size, size);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img.src, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+    return c.toDataURL('image/jpeg', 0.72);
+  }
+
+  function thumbOfCanvas(canvas) {
+    const box = 96;
+    const r = Math.min(box / canvas.width, box / canvas.height);
+    const w = Math.max(1, Math.round(canvas.width * r));
+    const h = Math.max(1, Math.round(canvas.height * r));
+    const c = I.makeCanvas(w, h);
+    c.getContext('2d').drawImage(canvas, 0, 0, w, h);
+    return c.toDataURL('image/png');
+  }
+
+  function renderList() {
+    if (!els.listPanel) return;
+    els.listPanel.hidden = state.items.length === 0;
+    els.wmList.textContent = '';
+    els.listCount.textContent = state.items.length ? '(' + state.items.length + '장)' : '';
+    state.items.forEach(function (item) {
+      const wrap = document.createElement('div');
+      wrap.className = 'wm-item';
+      wrap.setAttribute('aria-pressed', String(item === state.selected));
+
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'pick';
+      pick.title = item.name;
+      pick.setAttribute('aria-label', item.name + ' 미리보기');
+      const img = document.createElement('img');
+      img.alt = '';
+      if (item.thumbSrc) img.src = item.thumbSrc;
+      pick.appendChild(img);
+      pick.addEventListener('click', function () {
+        if (item !== state.selected) selectItem(item);
+      });
+
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'x';
+      x.textContent = '✕';
+      x.setAttribute('aria-label', item.name + ' 빼기');
+      x.addEventListener('click', function (e) {
+        e.stopPropagation();
+        removeItem(item);
+      });
+
+      wrap.appendChild(pick);
+      wrap.appendChild(x);
+      els.wmList.appendChild(wrap);
+    });
+  }
+
+  async function selectItem(item) {
+    state.selected = item;
+    state.base = null;
+    renderList();
+    if (!item) {
+      els.previewWrap.hidden = true;
+      els.status.hidden = true;
+      updateDownload();
+      return;
+    }
+    els.previewWrap.hidden = false;
     try {
-      const img = await I.decodeImage(file);
-      const base = I.makeCanvas(img.width, img.height);
-      base.getContext('2d').drawImage(img.src, 0, 0);
+      const img = await I.decodeImage(item.file);
+      if (state.selected !== item) { img.release(); return; }
+      const c = I.makeCanvas(img.width, img.height);
+      c.getContext('2d').drawImage(img.src, 0, 0);
       img.release();
-      state.base = base;
-      state.width = base.width;
-      state.height = base.height;
-      state.name = file.name;
-      els.previewWrap.hidden = false;
-      els.download.disabled = false;
+      state.base = c;
+      state.width = c.width;
+      state.height = c.height;
       render();
+      updateDownload();
     } catch (err) {
-      I.toast('이미지를 열 수 없습니다. 다른 파일을 시도해 주세요.', true);
+      if (state.selected !== item) return;
+      state.base = null;
+      els.status.hidden = true;
+      els.previewWrap.hidden = true;
+      if (I.isHeic(item.file)) I.toast(I.HEIC_MSG, true, 8000);
+      else I.toast('이 사진을 열지 못했습니다. 다른 파일을 시도해 주세요.', true);
+      updateDownload();
     }
   }
 
-  I.setupDropzone(els.drop, function (files) {
-    if (files.length) loadFile(files[0]);
+  function removeItem(item) {
+    const at = state.items.indexOf(item);
+    if (at < 0) return;
+    state.items.splice(at, 1);
+    if (state.selected === item) {
+      state.selected = null;
+      state.base = null;
+      const next = state.items[Math.min(at, state.items.length - 1)] || null;
+      selectItem(next);
+    } else {
+      renderList();
+    }
+    if (!state.items.length) {
+      els.previewWrap.hidden = true;
+      els.status.hidden = true;
+    }
+    updateDownload();
+  }
+
+  function makeItem(file) {
+    return { id: ++state.seq, file: file, name: file.name || '사진', thumbSrc: '' };
+  }
+
+  async function addFiles(files) {
+    const list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    let added = 0;
+    for (let i = 0; i < list.length; i++) {
+      const file = list[i];
+      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); continue; }
+      const item = makeItem(file);
+      state.items.push(item);
+      added++;
+      try {
+        const img = await I.decodeImage(file);
+        item.thumbSrc = thumbOf(img);
+        img.release();
+      } catch (err) { /* 썸네일이 없어도 목록에는 남긴다 */ }
+    }
+    renderList();
+    updateDownload();
+    if (added) {
+      if (!state.selected) selectItem(state.items[0]);
+      else render();
+      I.toast('사진 ' + added + '장을 올렸습니다.');
+    }
+  }
+
+  /* ── 모드·옵션 ─────────────────────────────────── */
+  function applyMode(mode) {
+    state.mode = mode;
+    $$('.chip', els.modeChips).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    });
+    els.textFields.hidden = mode !== 'text';
+    els.logoFields.hidden = mode !== 'logo';
+    const cfg = SIZE[mode];
+    els.sizeLabel.textContent = cfg.label;
+    els.size.min = String(cfg.min);
+    els.size.max = String(cfg.max);
+    const v = sizeValue();
+    els.size.value = String(v);
+    els.sizeVal.textContent = v + '%';
+    els.sizeNote.textContent = cfg.note;
+    render();
+    updateDownload();
+  }
+
+  function setColor(hex, fromSwatch) {
+    state.color = hex;
+    if (els.color.value.toLowerCase() !== String(hex).toLowerCase()) els.color.value = hex;
+    $$('.swatch', els.swatches).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(!!fromSwatch && b.dataset.color === hex));
+    });
+    render();
+  }
+
+  async function loadLogo(file) {
+    if (!file) return;
+    if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
+    try {
+      const img = await I.decodeImage(file);
+      const c = I.makeCanvas(img.width, img.height);
+      c.getContext('2d').drawImage(img.src, 0, 0);
+      img.release();
+      state.logo = { canvas: c, name: file.name, width: c.width, height: c.height };
+      els.logoThumbBox.textContent = '';
+      const th = document.createElement('img');
+      th.alt = '';
+      th.src = thumbOfCanvas(c);
+      els.logoThumbBox.appendChild(th);
+      els.logoName.textContent = file.name;
+      els.logoSub.textContent = c.width + ' × ' + c.height + ' px';
+      render();
+      updateDownload();
+      I.toast('로고 이미지를 불러왔습니다.');
+    } catch (err) {
+      I.toast('로고 이미지를 열지 못했습니다. 투명 PNG 파일을 사용해 보세요.', true);
+    }
+  }
+
+  function setProgress(ratio) {
+    if (!els.progress) return;
+    els.progress.hidden = ratio <= 0;
+    const bar = els.progress.querySelector('i');
+    if (bar) bar.style.width = Math.round(Math.max(0, Math.min(1, ratio)) * 100) + '%';
+  }
+
+  /* ── 저장 ───────────────────────────────────────── */
+  async function downloadAll() {
+    const ready = markReady();
+    if (!ready.ok || state.busy || !state.items.length) return;
+
+    state.busy = true;
+    updateDownload();
+    els.download.textContent = '만드는 중…';
+    setProgress(0.01);
+
+    const ext = I.mimeExt(state.format);
+    const quality = state.format === 'image/png' ? undefined : 0.92;
+    const used = {};
+    const entries = [];
+
+    try {
+      for (let i = 0; i < state.items.length; i++) {
+        const item = state.items[i];
+        const img = await I.decodeImage(item.file);
+        let canvas;
+        try {
+          canvas = I.makeCanvas(img.width, img.height);
+          const ctx = canvas.getContext('2d');
+          if (state.format === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+          ctx.drawImage(img.src, 0, 0, canvas.width, canvas.height);
+          paintMark(ctx, canvas.width, canvas.height);
+        } finally {
+          img.release();
+        }
+        const blob = await I.canvasToBlob(canvas, state.format, quality);
+        entries.push({
+          name: I.uniqueName(I.baseName(item.name) + '-watermark.' + ext, used),
+          blob: blob
+        });
+        setProgress((i + 1) / state.items.length);
+      }
+
+      if (!entries.length) throw new Error('결과가 없습니다.');
+      if (entries.length === 1) {
+        I.downloadBlob(entries[0].blob, entries[0].name);
+        I.toast('워터마크를 넣은 이미지를 내려받았습니다.');
+      } else {
+        const zipBlob = await I.buildZip(entries);
+        I.downloadBlob(zipBlob, 'img-studio-watermark.zip');
+        I.toast(entries.length + '장을 ZIP 파일로 내려받았습니다.');
+      }
+    } catch (err) {
+      I.toast('워터마크를 만들지 못했습니다: ' + (err && err.message ? err.message : err), true);
+    } finally {
+      state.busy = false;
+      setProgress(0);
+      updateDownload();
+      updateStatus();
+    }
+  }
+
+  /* ── 이벤트 ─────────────────────────────────────── */
+  I.setupDropzone(els.drop, addFiles);
+  I.enablePaste(addFiles);
+  I.consumeHandoff(function (files) {
+    addFiles(files);
+  });
+
+  $$('.chip', els.modeChips).forEach(function (btn) {
+    btn.addEventListener('click', function () { applyMode(btn.dataset.mode); });
   });
 
   els.text.addEventListener('input', function () {
     state.text = els.text.value;
+    els.textNote.textContent = (state.text || '').trim()
+      ? '사진에 이 문구가 그대로 찍힙니다. 미리보기로 위치와 크기를 확인하세요.'
+      : '사진에 찍힐 문구를 직접 입력하세요. 비어 있으면 저장되지 않습니다.';
     render();
+    updateDownload();
   });
 
+  $$('.swatch', els.swatches).forEach(function (btn) {
+    btn.addEventListener('click', function () { setColor(btn.dataset.color, true); });
+  });
+  els.color.addEventListener('input', function () { setColor(els.color.value, false); });
+
   els.size.addEventListener('input', function () {
-    state.size = parseInt(els.size.value, 10);
-    els.sizeVal.textContent = state.size + '%';
+    const v = parseInt(els.size.value, 10);
+    if (state.mode === 'text') state.sizeText = v;
+    else state.sizeLogo = v;
+    els.sizeVal.textContent = v + '%';
     render();
   });
 
   els.opacity.addEventListener('input', function () {
     state.opacity = parseInt(els.opacity.value, 10) / 100;
     els.opacityVal.textContent = els.opacity.value + '%';
-    render();
-  });
-
-  els.color.addEventListener('input', function () {
-    state.color = els.color.value;
     render();
   });
 
@@ -191,36 +547,15 @@
     render();
   });
 
-  els.download.addEventListener('click', async function () {
-    if (!state.base) return;
-    els.download.disabled = true;
-    const label = els.download.textContent;
-    els.download.textContent = '만드는 중…';
-    try {
-      const W = state.width;
-      const H = state.height;
-      const canvas = I.makeCanvas(W, H);
-      const ctx = canvas.getContext('2d');
-      if (state.format === 'image/jpeg') {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, W, H);
-      }
-      ctx.drawImage(state.base, 0, 0, W, H);
-      paintMark(ctx, W, H);
-      const blob = await I.canvasToBlob(canvas, state.format, state.format === 'image/png' ? undefined : 0.92);
-      state.outBlob = blob;
-      state.outName = I.baseName(state.name) + '-watermark.' + I.mimeExt(state.format);
-      I.downloadBlob(blob, state.outName);
-      I.toast('워터마크를 넣은 이미지를 내려받았습니다.');
-      els.statusText.textContent = W + ' × ' + H + ' px · ' + I.formatBytes(blob.size) + ' · ' + state.outName;
-    } catch (err) {
-      I.toast('이미지를 만들지 못했습니다.', true);
-    } finally {
-      els.download.disabled = false;
-      els.download.textContent = label;
-    }
+  els.logoPick.addEventListener('click', function () { els.logoInput.click(); });
+  els.logoInput.addEventListener('change', function () {
+    if (els.logoInput.files && els.logoInput.files.length) loadLogo(els.logoInput.files[0]);
+    els.logoInput.value = '';
   });
 
-  els.sizeVal.textContent = state.size + '%';
+  els.download.addEventListener('click', downloadAll);
+
   els.opacityVal.textContent = Math.round(state.opacity * 100) + '%';
+  applyMode('text');
+  updateDownload();
 })();

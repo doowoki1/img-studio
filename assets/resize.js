@@ -235,14 +235,22 @@
     timer = setTimeout(run, 300);
   }
 
-  I.setupDropzone(els.drop, function (files) {
+  function addFiles(files) {
     files.forEach(function (file) {
+      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
       const item = { id: ++state.seq, file: file, name: file.name, origSize: file.size, status: 'waiting', thumbSrc: null };
       state.items.push(item);
       mountRow(item);
     });
     refresh();
     scheduleRun();
+  }
+
+  I.setupDropzone(els.drop, addFiles);
+  I.enablePaste(addFiles);
+  I.consumeHandoff(function (files) {
+    addFiles(files);
+    I.toast('넘겨받은 사진 ' + files.length + '장으로 바로 시작합니다.');
   });
 
   $$('.chip', els.modeChips).forEach(function (btn) {

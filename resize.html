@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <header class="site-header">
@@ -98,9 +98,9 @@
     <section class="stack">
       <div class="panel">
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 파일 선택">
-          <span class="ico" aria-hidden="true">📐</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
           <strong>이미지를 끌어다 놓으세요</strong>
-          <span class="hint">또는 눌러서 파일 선택 · 여러 장을 같은 설정으로 한 번에</span>
+          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 여러 장을 같은 설정으로 한 번에 · 아이폰 HEIC는 JPG로 변환 후 올려 주세요</span>
           <input type="file" id="file-input" accept="image/*" multiple>
         </div>
         <div class="progress" id="progress" hidden><i></i></div>
@@ -133,7 +133,7 @@
   </div>
 </footer>
 
-<script src="assets/common.js?v=5"></script>
-<script src="assets/resize.js?v=5"></script>
+<script src="assets/common.js?v=6"></script>
+<script src="assets/resize.js?v=6"></script>
 </body>
 </html>
