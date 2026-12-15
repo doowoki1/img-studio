@@ -30,6 +30,7 @@
     box.style.width = W + 'px';
     box.style.height = H + 'px';
     var f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true');
     f.src = p;
     f.dataset.page = p;
     box.appendChild(f);
