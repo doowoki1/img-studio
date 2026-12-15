@@ -8,7 +8,8 @@
 <style>
   html, body { margin: 0; background: #d9dce5; font: 12px/1.4 monospace; }
   #log { padding: 6px 10px; background: #111; color: #9f9; white-space: pre-wrap; }
-  iframe { border: 0; display: block; background: #fff; width: 100%; }
+  .box { display: block; padding: 0; margin: 0; background: #fff; }
+  iframe { border: 0; display: block; background: #fff; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
@@ -22,12 +23,17 @@
   var pages = ['index.html', 'compress.html', 'resize.html', 'crop.html', 'convert.html', 'watermark.html', 'heic.html', 'white-bg.html', 'to-pdf.html'];
   var host = document.getElementById('frames');
   pages.forEach(function (p) {
+    var box = document.createElement('div');
+    box.className = 'box';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'check:' + p);
+    box.style.width = W + 'px';
+    box.style.height = H + 'px';
     var f = document.createElement('iframe');
     f.src = p;
     f.dataset.page = p;
-    f.style.width = W + 'px';
-    f.style.height = H + 'px';
-    host.appendChild(f);
+    box.appendChild(f);
+    host.appendChild(box);
   });
 
   window.__measure = function () {
@@ -54,9 +60,9 @@
         overflowPx: Math.round(worst * 10) / 10,
         overflowEl: worstEl,
         docScrollW: d.documentElement.scrollWidth,
-        bodyScrollW: d.body.scrollWidth,
         navScrollW: nav ? nav.scrollWidth - nav.clientWidth : null,
-        navRows: nav ? Math.round(nav.getBoundingClientRect().height) : null
+        navH: nav ? Math.round(nav.getBoundingClientRect().height) : null,
+        bodyH: d.body.scrollHeight
       });
     });
     return out;
