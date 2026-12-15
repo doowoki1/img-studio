@@ -196,6 +196,33 @@
   els.overlay.addEventListener('pointerup', endDrag);
   els.overlay.addEventListener('pointercancel', endDrag);
 
+  /* 키보드 미세 조정: 화살표=이동, Shift+화살표=크기(비율 유지) */
+  function nudge(dx, dy, resize) {
+    const c = state.crop;
+    if (!resize) {
+      setCrop({ x: c.x + dx, y: c.y + dy, w: c.w, h: c.h });
+      return;
+    }
+    const k = ratioK();
+    const w = Math.max(MIN, c.w + dx);
+    const h = k ? w * k : Math.max(MIN, c.h + dy);
+    setCrop({ x: c.x, y: c.y, w: w, h: h });
+  }
+
+  els.box.addEventListener('keydown', function (e) {
+    if (!state.base) return;
+    const step = 0.01;
+    const resize = e.shiftKey;
+    switch (e.key) {
+      case 'ArrowLeft': nudge(-step, 0, resize); break;
+      case 'ArrowRight': nudge(step, 0, resize); break;
+      case 'ArrowUp': nudge(0, -step, resize); break;
+      case 'ArrowDown': nudge(0, step, resize); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
   function paint() {
     if (!state.base) return;
     els.canvas.width = state.base.width;

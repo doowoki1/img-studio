@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <header class="site-header">
@@ -78,7 +78,7 @@
           <button class="btn btn-ghost btn-block" id="reset-box" type="button" style="margin-top:8px" disabled>전체 선택</button>
         </div>
 
-        <p class="note">결과는 원본 해상도의 잘라낸 영역으로 만들어집니다. JPG로 시작한 사진은 JPG로, PNG는 PNG로 저장됩니다.</p>
+        <p class="note">선택 상자를 끌면 이동, 모서리를 끌면 크기가 바뀝니다. 상자를 클릭한 뒤 화살표 키로 이동하고 Shift+화살표로 크기를 미세 조정할 수도 있습니다. 결과는 원본 해상도로 만들어지고, JPG로 시작한 사진은 JPG로, PNG는 PNG로 저장됩니다.</p>
       </div>
     </aside>
 
@@ -95,8 +95,8 @@
       <div class="stage" id="stage" hidden>
         <div class="holder" id="holder">
           <canvas id="work-img" role="img" aria-label="자르기 작업 영역"></canvas>
-          <div class="crop-overlay" id="overlay" aria-hidden="true">
-            <div class="crop-box" id="cropbox">
+          <div class="crop-overlay" id="overlay" role="group" aria-label="자르기 영역">
+            <div class="crop-box" id="cropbox" tabindex="0" role="group" aria-label="선택 영역">
               <span class="handle" data-h="nw"></span>
               <span class="handle" data-h="ne"></span>
               <span class="handle" data-h="sw"></span>
@@ -136,7 +136,7 @@
   </div>
 </footer>
 
-<script src="assets/common.js?v=3"></script>
-<script src="assets/crop.js?v=3"></script>
+<script src="assets/common.js?v=4"></script>
+<script src="assets/crop.js?v=4"></script>
 </body>
 </html>
