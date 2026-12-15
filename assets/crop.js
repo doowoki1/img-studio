@@ -58,23 +58,31 @@
     }
   }
 
+  /* 비율은 픽셀 기준이므로 정규화 좌표로 옮길 때 이미지 비율을 곱해 보정한다 */
+  function ratioK() {
+    if (!state.ratio || !state.width || !state.height) return 0;
+    return (state.width / state.height) / state.ratio;
+  }
+
+  function clampInside(rect) {
+    let w = Math.min(Math.max(rect.w, MIN), 1);
+    let h = Math.min(Math.max(rect.h, MIN), 1);
+    let x = clamp(rect.x, 0, 1 - w);
+    let y = clamp(rect.y, 0, 1 - h);
+    return { x: x, y: y, w: w, h: h };
+  }
+
   function setCrop(rect) {
-    let x = clamp(rect.x, 0, 1);
-    let y = clamp(rect.y, 0, 1);
-    let w = clamp(rect.w, MIN, 1);
-    let h = clamp(rect.h, MIN, 1);
-    if (x + w > 1) w = 1 - x;
-    if (y + h > 1) h = 1 - y;
-    state.crop = { x: x, y: y, w: Math.max(MIN, w), h: Math.max(MIN, h) };
+    state.crop = clampInside(rect);
     render();
   }
 
   function fitRatioTo(rect) {
-    const r = state.ratio;
-    if (!r) return rect;
-    let w = rect.w;
-    let h = w / r;
-    if (h > 1) { h = 1; w = h * r; }
+    const k = ratioK();
+    if (!k) return rect;
+    let w = Math.min(rect.w, 1);
+    let h = w * k;
+    if (h > 1) { h = 1; w = h / k; }
     const cx = rect.x + rect.w / 2;
     const cy = rect.y + rect.h / 2;
     let x = clamp(cx - w / 2, 0, 1 - w);
@@ -114,20 +122,18 @@
     }
   }
 
-  function rectFromAnchor(a, p, ratio, fixedW, fixedH) {
+  function rectFromAnchor(a, p, k) {
     let dx = Math.abs(p.x - a.x);
     let dy = Math.abs(p.y - a.y);
     let w, h;
-    if (ratio) {
+    if (k) {
       w = dx;
-      h = w / ratio;
-      if (h < dy) { h = dy; w = h * ratio; }
+      h = w * k;
+      if (h < dy) { h = dy; w = h / k; }
     } else {
       w = Math.max(dx, MIN);
       h = Math.max(dy, MIN);
     }
-    if (fixedW != null) w = fixedW;
-    if (fixedH != null) h = fixedH;
     const x = p.x >= a.x ? a.x : a.x - w;
     const y = p.y >= a.y ? a.y : a.y - h;
     return { x: x, y: y, w: w, h: h };
@@ -164,7 +170,7 @@
 
     if (d.mode === 'resize') {
       const a = anchorFor(d.handle, d.rect);
-      let r = rectFromAnchor(a, p, state.ratio);
+      let r = rectFromAnchor(a, p, ratioK());
       // 반대쪽 모서리는 고정
       const keepX = d.handle === 'nw' || d.handle === 'sw' ? d.rect.x + d.rect.w : d.rect.x;
       const keepY = d.handle === 'nw' || d.handle === 'ne' ? d.rect.y + d.rect.h : d.rect.y;
@@ -174,14 +180,12 @@
       if (d.handle === 'se') { r.x = keepX; }
       if (d.handle === 'nw' || d.handle === 'ne') { r.y = keepY - r.h; }
       if (d.handle === 'sw' || d.handle === 'se') { r.y = keepY; }
-      r = fitRatioTo(r);
       setCrop(r);
       return;
     }
 
     // 새로 그리기
-    let r = rectFromAnchor(d.start, p, state.ratio);
-    setCrop(fitRatioTo(r));
+    setCrop(rectFromAnchor(d.start, p, ratioK()));
   });
 
   function endDrag(e) {
