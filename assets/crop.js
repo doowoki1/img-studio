@@ -101,6 +101,9 @@
 
   function beginDrag(e, mode, handle) {
     e.preventDefault();
+    if (mode !== 'new') {
+      try { els.box.focus({ preventScroll: true }); } catch (err) { /* 무시 */ }
+    }
     const p = pointNorm(e);
     state.drag = {
       mode: mode,
