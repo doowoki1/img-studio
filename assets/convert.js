@@ -52,11 +52,9 @@
     const size = 96;
     const c = I.makeCanvas(size, size);
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, size, size);
     const s = Math.min(img.width, img.height);
     ctx.drawImage(img.src, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-    return c.toDataURL('image/jpeg', 0.75);
+    return c.toDataURL('image/png');
   }
 
   function syncControls() {

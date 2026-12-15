@@ -76,14 +76,12 @@
     const size = 96;
     const c = I.makeCanvas(size, size);
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, size, size);
     const s = Math.min(img.width, img.height);
     const sx = (img.width - s) / 2;
     const sy = (img.height - s) / 2;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img.src, sx, sy, s, s, 0, 0, size, size);
-    return c.toDataURL('image/jpeg', 0.75);
+    return c.toDataURL('image/png');
   }
 
   function el(tag, cls, text) {
