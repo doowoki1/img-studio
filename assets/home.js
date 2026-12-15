@@ -87,13 +87,11 @@
   }
 
   function addFiles(files) {
-    Array.prototype.slice.call(files || []).forEach(function (f) {
-      state.files.push(f);
-    });
-    render();
-    if (state.files.length) {
+    I.collectFiles(files, function (images) {
+      images.forEach(function (f) { state.files.push(f); });
+      render();
       I.toast('사진 ' + state.files.length + '장을 올렸습니다. 아래에서 할 작업을 골라 주세요.');
-    }
+    }, { zipToast: false, allowHeic: true });
   }
 
   I.setupDropzone(els.drop, addFiles);

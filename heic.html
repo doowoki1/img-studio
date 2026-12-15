@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이폰 HEIC → JPG·PNG 변환기(무료, 여러 장 ZIP) | IMG Studio</title>
+<meta name="description" content="아이폰 HEIC·HEIF 사진을 JPG 또는 PNG로 무료 변환합니다. 여러 장과 ZIP 파일을 한 번에 바꿔 ZIP으로 내려받고, 사진은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
+<link rel="canonical" href="https://doowoki1.github.io/img-studio/heic.html">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IMG Studio">
+<meta property="og:title" content="아이폰 HEIC → JPG·PNG 변환기 | IMG Studio">
+<meta property="og:description" content="HEIC·HEIF 사진을 JPG·PNG로 한 번에 변환. ZIP 입력과 ZIP 다운로드, 서버 전송 없음.">
+<meta property="og:url" content="https://doowoki1.github.io/img-studio/heic.html">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아이폰 HEIC → JPG·PNG 변환기 | IMG Studio">
+<meta name="twitter:description" content="HEIC·HEIF 사진을 JPG·PNG로 한 번에 변환합니다.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=12">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "아이폰 HEIC 사진을 JPG로 바꾸려면?",
+      "acceptedAnswer": { "@type": "Answer", "text": "HEIC·HEIF 파일을 위에 올리고 형식에서 JPG를 고르면 브라우저에서 바로 변환됩니다. 여러 장을 한 번에 바꿔 ZIP으로 내려받을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "변환한 사진이 서버로 올라가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. HEIC 해독과 JPG·PNG 인코딩 모두 사용자의 브라우저 안에서 실행되며, 파일이 네트워크로 전송되지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg></span>
+      IMG Studio <small>이미지 도구</small>
+    </a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <a href="compress.html">압축</a>
+      <a href="resize.html">리사이즈</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">변환</a>
+      <a href="watermark.html">워터마크</a>
+      <a href="heic.html" aria-current="page">HEIC</a>
+      <a href="white-bg.html">흰배경</a>
+      <a href="to-pdf.html">사진PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">IMG Studio</a> › HEIC 변환</p>
+    <h1>아이폰 HEIC → JPG · PNG 변환</h1>
+    <p>아이폰·아이패드에서 찍은 <b>.heic / .heif</b> 사진을 JPG나 PNG로 바꿉니다. 여러 장과 ZIP 파일을 한 번에 변환하고 ZIP으로 받으세요.</p>
+  </div>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>변환 설정</h2>
+
+        <div class="field">
+          <label for="type">바꿀 형식</label>
+          <select id="type">
+            <option value="image/jpeg" selected>JPG (용량 작음 · 사진용)</option>
+            <option value="image/png">PNG (무손실 · 화면 캡처용)</option>
+          </select>
+        </div>
+
+        <div class="field" id="quality-field">
+          <div class="field-label"><label for="quality">JPG 품질</label><span class="val" id="quality-val">90%</span></div>
+          <input type="range" id="quality" min="50" max="100" step="5" value="90">
+          <p class="note">90%면 원본과 구분하기 어렵습니다. 용량을 더 줄이려면 80%를 권합니다.</p>
+        </div>
+
+        <div class="field">
+          <button class="btn btn-ghost btn-block" id="reset" type="button">목록 비우기</button>
+        </div>
+
+        <p class="note" id="engine-note">HEIC 해독 엔진은 이 페이지에서만 불러옵니다. 첫 변환은 1~2초 더 걸릴 수 있습니다.</p>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="HEIC 또는 ZIP 파일 선택">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <strong>HEIC 사진을 끌어다 놓으세요</strong>
+          <span class="hint">눌러서 파일 선택 · <b>.heic · .heif</b> · JPG·PNG도 함께 변환 가능 · <b>ZIP</b> 안의 사진도 풀어서 변환 · 여러 장 가능</span>
+          <input type="file" id="file-input" accept=".heic,.heif,image/heic,image/heif,image/*,.zip,application/zip" multiple>
+        </div>
+        <div class="progress" id="progress" hidden><i></i></div>
+        <div class="notice" id="notice" hidden></div>
+      </div>
+
+      <div class="summary" id="summary" hidden>
+        <span>변환 <b id="sum-count">0</b>장</span>
+        <span><b id="sum-before">0</b> → <b id="sum-after">0</b></span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="zip" type="button">ZIP으로 모두 받기</button>
+      </div>
+
+      <div class="rows" id="rows">
+        <div class="empty" id="empty">아직 사진이 없습니다. 아이폰에서 옮긴 HEIC 파일이나 ZIP을 올려 보세요.</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="faq" style="padding-top:6px">
+    <h2 style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">자주 묻는 질문 — HEIC 변환</h2>
+    <details open>
+      <summary>HEIC는 왜 다른 곳에서 안 열리나요?</summary>
+      <p>HEIC(HEIF)는 애플이 아이폰 기본 사진 형식으로 쓰는 압축 방식입니다. 같은 화질을 더 작게 저장하지만, 윈도우·안드로이드·오래된 웹 브라우저는 기본으로 열지 못합니다. JPG나 PNG로 바꾸면 어디서나 열립니다.</p>
+    </details>
+    <details>
+      <summary>여러 장을 한 번에 바꿀 수 있나요?</summary>
+      <p>네. HEIC 파일을 여러 개 선택하거나, 사진이 담긴 ZIP을 올리면 안쪽 사진을 모두 꺼내 한 번에 변환합니다. 결과는 <b>ZIP으로 모두 받기</b>로 한 파일에 담아 받을 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>변환하면 화질이나 촬영 정보가 달라지나요?</summary>
+      <p>JPG는 손실 압축이라 아주 미세한 차이가 생길 수 있어 품질 90%를 기본으로 둡니다. 촬영 위치·시간 같은 메타데이터는 변환 과정에서 빠지므로, 원본 HEIC는 따로 보관하세요.</p>
+    </details>
+    <details>
+      <summary>사진이 서버로 전송되나요?</summary>
+      <p>아니요. HEIC 해독 라이브러리(heic2any)까지 이 사이트에서 직접 내려받아 쓰고, 변환은 전부 브라우저 안에서 실행됩니다. 파일이 네트워크로 나가는 코드가 없습니다.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <p style="margin:0">© 2026 IMG Studio · 모든 처리는 브라우저에서 실행됩니다.</p>
+    <nav class="foot-links" aria-label="바닥글 메뉴">
+      <a href="compress.html">이미지 압축</a>
+      <a href="resize.html">크기 조절</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">포맷 변환</a>
+      <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC 변환</a>
+      <a href="white-bg.html">흰 배경 제거</a>
+      <a href="to-pdf.html">사진 PDF</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/vendor/fflate.min.js?v=12"></script>
+<script src="assets/vendor/heic2any.min.js?v=12"></script>
+<script src="assets/common.js?v=12"></script>
+<script src="assets/heic.js?v=12"></script>
+</body>
+</html>

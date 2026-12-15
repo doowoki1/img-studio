@@ -40,7 +40,7 @@
   }
 
   /* 여러 개가 겹쳐도 서로 덮어쓰지 않도록 토스트를 쌓는다 */
-  function toast(message, isError, ms) {
+  function toast(message, isError, ms, action) {
     let wrap = document.getElementById('ims-toasts');
     if (!wrap) {
       wrap = document.createElement('div');
@@ -56,7 +56,6 @@
       document.body.appendChild(wrap);
     }
     const el = document.createElement('div');
-    el.textContent = message;
     el.style.cssText = [
       'padding:11px 16px', 'border-radius:12px', 'font-size:13.5px', 'font-weight:600',
       'line-height:1.45', 'color:#fff', 'background:' + (isError ? '#b91c1c' : '#0f172a'),
@@ -64,6 +63,15 @@
       'transform:translateY(8px)', 'transition:opacity .18s ease, transform .18s ease',
       'text-align:center', 'max-width:100%'
     ].join(';');
+    el.appendChild(document.createTextNode(message));
+    if (action && action.href) {
+      const link = document.createElement('a');
+      link.href = action.href;
+      link.textContent = action.label || '이동';
+      link.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;' +
+        'background:rgba(255,255,255,.22);color:#fff;font-weight:700;text-decoration:underline;pointer-events:auto';
+      el.appendChild(link);
+    }
     wrap.appendChild(el);
     requestAnimationFrame(function () { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; });
     setTimeout(function () {
@@ -81,7 +89,8 @@
     return /\.(heic|heif)$/i.test(String((file && file.name) || ''));
   }
 
-  const HEIC_MSG = '아이폰 HEIC 사진은 브라우저에서 바로 열 수 없습니다. 아이폰 설정 > 카메라 > 포맷에서 \'높은 호환성\'을 고르거나, JPG로 변환한 뒤 올려 주세요.';
+  const HEIC_MSG = '아이폰 HEIC 사진은 일반 도구에서 바로 열 수 없습니다. HEIC 변환 도구에서 JPG·PNG로 바꾼 뒤 사용하세요.';
+  const HEIC_ACTION = { label: 'HEIC 변환 도구로 이동', href: 'heic.html' };
 
   /* 너무 많거나 큰 업로드는 기기 메모리를 크게 쓴다 — 부드럽게 한 번만 권한다 */
   const MEM_COUNT = 20;
@@ -205,6 +214,90 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
 
+  /* ── ZIP 입력 (fflate 로 풀기, Deflate/Store 지원) ── */
+  const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
+  const ZIP_MIME = { 'application/zip': 1, 'application/x-zip-compressed': 1, 'application/x-zip': 1, 'multipart/x-zip': 1 };
+
+  function isZip(file) {
+    const type = String((file && file.type) || '').toLowerCase();
+    if (ZIP_MIME[type]) return true;
+    return /\.zip$/i.test(String((file && file.name) || ''));
+  }
+
+  function guessImageMime(name) {
+    const ext = extName(String(name || ''));
+    if (ext === 'jpg' || ext === 'jpeg') return 'image/jpeg';
+    if (ext === 'png') return 'image/png';
+    if (ext === 'webp') return 'image/webp';
+    if (ext === 'gif') return 'image/gif';
+    if (ext === 'bmp') return 'image/bmp';
+    if (ext === 'avif') return 'image/avif';
+    if (ext === 'heic') return 'image/heic';
+    if (ext === 'heif') return 'image/heif';
+    return '';
+  }
+
+  /* ZIP 안에서 건너뛸 항목: 폴더, 숨김 파일, __MACOSX, 맥 메타 파일 */
+  function zipEntryIgnored(path) {
+    if (!path || path.charAt(path.length - 1) === '/') return true;
+    const parts = path.split('/');
+    if (parts[0] === '__MACOSX') return true;
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      if (!p) continue;
+      if (p.charAt(0) === '.') return true;
+      if (p.slice(0, 2) === '._') return true;
+      if (/^(thumbs\.db|desktop\.ini)$/i.test(p)) return true;
+    }
+    return false;
+  }
+
+  /* ZIP 파일 → 안쪽 이미지 File 목록 (하위 폴더 경로는 imsZipPath 로 보존) */
+  async function unzipImages(file) {
+    const lib = window.fflate;
+    if (!lib || typeof lib.unzipSync !== 'function') {
+      throw new Error('ZIP 해제 모듈을 불러오지 못했습니다. 페이지를 새로 고친 뒤 다시 시도해 주세요.');
+    }
+    let buf;
+    try {
+      buf = new Uint8Array(await file.arrayBuffer());
+    } catch (e) {
+      throw new Error('ZIP 파일을 읽지 못했습니다.');
+    }
+    let entries;
+    try {
+      entries = lib.unzipSync(buf);
+    } catch (e) {
+      throw new Error('ZIP을 풀지 못했습니다. 암호가 걸렸거나 손상된 ZIP일 수 있습니다.');
+    }
+    const out = [];
+    Object.keys(entries).forEach(function (path) {
+      if (zipEntryIgnored(path)) return;
+      if (!IMAGE_EXT_RE.test(path)) return;
+      const data = entries[path];
+      if (!data || !data.length) return;
+      const name = path.split('/').pop();
+      const type = guessImageMime(name) || 'image/png';
+      try {
+        const f = new File([data], name, { type: type });
+        try { f.imsZipPath = path; } catch (e) { }
+        out.push(f);
+      } catch (e) { }
+    });
+    out.sort(function (a, b) {
+      return String(a.imsZipPath || a.name).localeCompare(String(b.imsZipPath || b.name), 'ko', { numeric: true });
+    });
+    return out;
+  }
+
+  /* 결과 ZIP 안에서 쓸 이름: ZIP으로 들어온 사진은 원래 폴더 경로를 유지 */
+  function zipPath(item, outName) {
+    const src = (item && (item.zipPath || (item.file && item.file.imsZipPath))) || '';
+    if (!src) return outName;
+    const slash = src.lastIndexOf('/');
+    return slash >= 0 ? src.slice(0, slash + 1) + outName : outName;
+  }
+
   /* ── ZIP (Store 방식, 의존성 없음) ────────────── */
   const CRC_TABLE = (function () {
     const table = new Uint32Array(256);
@@ -308,30 +401,87 @@
   }
 
   /* ── 드롭존 ───────────────────────────────────── */
-  function acceptFiles(fileList, onFiles) {
+  function withType(file) {
+    if (!file || file.type) return file;
+    const guess = guessImageMime(file.name);
+    if (!guess) return file;
+    try { return new File([file], file.name, { type: guess }); } catch (e) { return file; }
+  }
+
+  function partitionFiles(fileList) {
     const all = Array.prototype.slice.call(fileList || []);
-    const heic = [];
-    const images = [];
-    const others = [];
+    const out = { images: [], heic: [], zips: [], others: [] };
     all.forEach(function (f) {
-      if (isHeic(f)) heic.push(f);
-      else if (String(f.type || '').indexOf('image/') === 0) images.push(f);
-      else others.push(f);
+      if (!f) return;
+      if (isZip(f)) out.zips.push(f);
+      else if (isHeic(f)) out.heic.push(f);
+      else if (String(f.type || '').indexOf('image/') === 0) out.images.push(f);
+      else if (IMAGE_EXT_RE.test(String(f.name || ''))) out.images.push(f);
+      else out.others.push(f);
     });
-    if (heic.length) toast(HEIC_MSG, true, 8000);
-    if (others.length) toast('JPG · PNG · WebP · GIF 이미지 파일만 사용할 수 있어요.', true);
+    return out;
+  }
+
+  /* 올린 것(이미지 + ZIP)을 실제 이미지 목록으로 펼친다 */
+  async function collectFiles(fileList, onFiles, opts) {
+    opts = opts || {};
+    const parts = partitionFiles(fileList);
+    const images = [];
+    let heicRejected = parts.heic.length;
+
+    parts.images.forEach(function (f) { images.push(withType(f)); });
+    if (opts.allowHeic) {
+      parts.heic.forEach(function (f) { images.push(withType(f)); });
+      heicRejected = 0;
+    }
+
+    let extracted = 0;
+    if (parts.zips.length) {
+      let emptyZips = 0;
+      let lastErr = '';
+      for (let i = 0; i < parts.zips.length; i++) {
+        try {
+          const found = await unzipImages(parts.zips[i]);
+          if (!found.length) { emptyZips++; continue; }
+          found.forEach(function (f) {
+            if (isHeic(f) && !opts.allowHeic) { heicRejected++; return; }
+            images.push(f);
+          });
+          extracted += found.length;
+        } catch (err) {
+          lastErr = (err && err.message) ? err.message : String(err);
+        }
+      }
+      if (emptyZips) toast('ZIP 안에 쓸 수 있는 이미지가 없습니다.', true);
+      if (lastErr) toast(lastErr, true, 7000);
+      if (extracted && opts.zipToast !== false) {
+        toast('ZIP에서 사진 ' + extracted + '장을 꺼냈습니다.');
+      }
+    }
+
+    if (heicRejected) toast(HEIC_MSG, true, 9000, HEIC_ACTION);
+    if (parts.others.length) toast('이미지 파일과 ZIP만 사용할 수 있어요. (JPG · PNG · WebP · GIF · HEIC · ZIP)', true);
+
     if (images.length) {
       adviseMemory(images);
       onFiles(images);
     }
+    return images;
   }
 
-  function setupDropzone(zone, onFiles) {
+  function acceptFiles(fileList, onFiles, opts) {
+    return collectFiles(fileList, onFiles, opts).catch(function (err) {
+      toast('파일을 읽지 못했습니다: ' + ((err && err.message) ? err.message : err), true);
+      return [];
+    });
+  }
+
+  function setupDropzone(zone, onFiles, opts) {
     if (!zone) return;
     const input = zone.querySelector('input[type="file"]');
 
     function accept(fileList) {
-      acceptFiles(fileList, onFiles);
+      acceptFiles(fileList, onFiles, opts);
     }
 
     zone.addEventListener('click', function (e) {
@@ -454,7 +604,7 @@
     const record = {
       id: id,
       at: Date.now(),
-      files: files.map(function (f) { return { name: f.name, type: f.type, size: f.size, blob: f }; })
+      files: files.map(function (f) { return { name: f.name, type: f.type, size: f.size, blob: f, path: f.imsZipPath || '' }; })
     };
     return idbRequest('readwrite', function (store) { return store.put(record); })
       .then(function () { return handoffPurge(); })
@@ -502,6 +652,10 @@
 
   /* 도구 페이지가 열리자마자 홈에서 넘긴 파일을 받는다 */
   function consumeHandoff(onFiles) {
+    const restorePath = function (f, entry) {
+      if (f && entry && entry.path) { try { f.imsZipPath = entry.path; } catch (e) { } }
+      return f;
+    };
     let id = '';
     let url = null;
     try {
@@ -518,7 +672,7 @@
         toast('넘겨받은 사진을 찾지 못했습니다. 파일을 다시 올려 주세요.', true);
         return false;
       }
-      const files = entries.map(entryToFile).filter(Boolean);
+      const files = entries.map(function (entry) { return restorePath(entryToFile(entry), entry); }).filter(Boolean);
       if (!files.length) {
         toast('넘겨받은 사진을 열지 못했습니다. 파일을 다시 올려 주세요.', true);
         return false;
@@ -549,6 +703,13 @@
     toast: toast,
     isHeic: isHeic,
     HEIC_MSG: HEIC_MSG,
+    HEIC_ACTION: HEIC_ACTION,
+    isZip: isZip,
+    guessImageMime: guessImageMime,
+    unzipImages: unzipImages,
+    collectFiles: collectFiles,
+    partitionFiles: partitionFiles,
+    zipPath: zipPath,
     adviseMemory: adviseMemory,
     decodeImage: decodeImage,
     makeCanvas: makeCanvas,

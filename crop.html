@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
 <header class="site-header">
@@ -31,6 +31,9 @@
       <a href="crop.html" aria-current="page">자르기</a>
       <a href="convert.html">변환</a>
       <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC</a>
+      <a href="white-bg.html">흰배경</a>
+      <a href="to-pdf.html">사진PDF</a>
     </nav>
   </div>
 </header>
@@ -87,7 +90,7 @@
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="자를 이미지 선택">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span>
           <strong>자를 사진을 끌어다 놓으세요</strong>
-          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 한 장씩 자릅니다 · 아이폰 HEIC는 JPG로 변환 후 올려 주세요</span>
+          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 한 장씩 자릅니다 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요 · <b>ZIP</b>도 풀어서 처리</span>
           <input type="file" id="file-input" accept="image/*">
         </div>
       </div>
@@ -132,11 +135,15 @@
       <a href="crop.html">자르기</a>
       <a href="convert.html">포맷 변환</a>
       <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC 변환</a>
+      <a href="white-bg.html">흰 배경 제거</a>
+      <a href="to-pdf.html">사진 PDF</a>
     </nav>
   </div>
 </footer>
 
-<script src="assets/common.js?v=11"></script>
-<script src="assets/crop.js?v=11"></script>
+<script src="assets/vendor/fflate.min.js?v=12"></script>
+<script src="assets/common.js?v=12"></script>
+<script src="assets/crop.js?v=12"></script>
 </body>
 </html>

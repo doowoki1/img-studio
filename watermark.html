@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
 <header class="site-header">
@@ -31,6 +31,9 @@
       <a href="crop.html">자르기</a>
       <a href="convert.html">변환</a>
       <a href="watermark.html" aria-current="page">워터마크</a>
+      <a href="heic.html">HEIC</a>
+      <a href="white-bg.html">흰배경</a>
+      <a href="to-pdf.html">사진PDF</a>
     </nav>
   </div>
 </header>
@@ -144,8 +147,8 @@
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 파일 선택">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span>
           <strong>사진을 끌어다 놓으세요</strong>
-          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 여러 장을 한 번에 · 아이폰 HEIC는 JPG로 변환 후 올려 주세요</span>
-          <input type="file" id="file-input" accept="image/*" multiple>
+          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 여러 장을 한 번에 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요 · <b>ZIP</b>도 풀어서 처리</span>
+          <input type="file" id="file-input" accept="image/*,.zip,application/zip" multiple>
         </div>
         <div class="progress" id="progress" hidden><i></i></div>
       </div>
@@ -218,11 +221,15 @@
       <a href="crop.html">자르기</a>
       <a href="convert.html">포맷 변환</a>
       <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC 변환</a>
+      <a href="white-bg.html">흰 배경 제거</a>
+      <a href="to-pdf.html">사진 PDF</a>
     </nav>
   </div>
 </footer>
 
-<script src="assets/common.js?v=11"></script>
-<script src="assets/watermark.js?v=11"></script>
+<script src="assets/vendor/fflate.min.js?v=12"></script>
+<script src="assets/common.js?v=12"></script>
+<script src="assets/watermark.js?v=12"></script>
 </body>
 </html>

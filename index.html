@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMG Studio — 사진 압축·리사이즈·자르기·변환·워터마크 무료 도구</title>
-<meta name="description" content="이미지 압축, 크기 조절, 자르기, JPG·PNG·WebP 변환, 워터마크 넣기를 설치 없이 무료로. 홈에서 사진을 올리면 원하는 도구로 바로 넘어갑니다. 사진이 서버로 전송되지 않고 내 기기 브라우저에서 처리됩니다.">
+<title>IMG Studio — 사진 압축·리사이즈·HEIC·흰배경·PDF 무료 이미지 도구</title>
+<meta name="description" content="사진 압축(100KB·200KB·500KB 목표 용량), 크기 조절, 자르기, JPG·PNG·WebP 변환, 워터마크, 아이폰 HEIC 변환, 흰 배경 제거(도장·서명 투명), 사진 PDF 만들기를 설치 없이 무료로. 홈에서 사진이나 ZIP을 올리면 원하는 도구로 바로 넘어갑니다. 사진이 서버로 전송되지 않고 내 기기 브라우저에서 처리됩니다.">
 <link rel="canonical" href="https://doowoki1.github.io/img-studio/">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IMG Studio">
-<meta property="og:title" content="IMG Studio — 이미지 편집 5종 무료 도구">
-<meta property="og:description" content="압축·리사이즈·자르기·포맷 변환·워터마크. 사진이 서버로 전송되지 않고 내 기기에서 바로 처리됩니다.">
+<meta property="og:title" content="IMG Studio — 이미지 도구 8종 무료">
+<meta property="og:description" content="압축·리사이즈·자르기·포맷 변환·워터마크·HEIC 변환·흰 배경 제거·사진 PDF. 사진이 서버로 전송되지 않고 내 기기에서 바로 처리됩니다.">
 <meta property="og:url" content="https://doowoki1.github.io/img-studio/">
 <meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IMG Studio — 이미지 편집 5종 무료 도구">
-<meta name="twitter:description" content="압축·리사이즈·자르기·포맷 변환·워터마크. 브라우저에서 바로 처리됩니다.">
+<meta name="twitter:title" content="IMG Studio — 이미지 도구 8종 무료">
+<meta name="twitter:description" content="압축·리사이즈·자르기·변환·워터마크·HEIC·흰배경·사진 PDF. 브라우저에서 바로 처리됩니다.">
 <meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@
   "name": "IMG Studio",
   "url": "https://doowoki1.github.io/img-studio/",
   "inLanguage": "ko",
-  "description": "이미지 압축, 크기 조절, 자르기, 포맷 변환, 워터마크를 브라우저에서 무료로 처리하는 도구 모음"
+  "description": "이미지 압축, 크기 조절, 자르기, 포맷 변환, 워터마크, HEIC 변환, 흰 배경 제거, 사진 PDF를 브라우저에서 무료로 처리하는 도구 모음"
 }
 </script>
 </head>
@@ -46,6 +46,9 @@
       <a href="crop.html">자르기</a>
       <a href="convert.html">변환</a>
       <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC</a>
+      <a href="white-bg.html">흰배경</a>
+      <a href="to-pdf.html">사진PDF</a>
     </nav>
   </div>
 </header>
@@ -58,17 +61,17 @@
         서버 업로드 없음 · 설치 없음 · 무료
       </span>
       <h1>사진은 <em>내 기기에서</em>,<br>필요한 편집만 빠르게</h1>
-      <p>압축 · 크기 조절 · 자르기 · 포맷 변환 · 워터마크까지 다섯 가지 도구를 한 곳에 모았습니다. 사진이 서버로 전송되지 않고, 내 기기 브라우저 안에서 바로 처리되고 저장됩니다.</p>
+      <p>압축 · 크기 조절 · 자르기 · 포맷 변환 · 워터마크 · HEIC 변환 · 흰 배경 제거 · 사진 PDF까지 여덟 가지 도구를 한 곳에 모았습니다. 사진이나 ZIP 파일을 올리면 서버를 거치지 않고 내 기기 브라우저 안에서 바로 처리되고 저장됩니다.</p>
     </section>
 
     <section class="quick" aria-labelledby="quick-title">
       <h2 id="quick-title" class="sr-only">사진 올려서 바로 시작하기</h2>
       <div class="quick-card">
-        <div class="drop drop-lg" id="home-drop" role="button" tabindex="0" aria-label="이미지 파일 선택">
+        <div class="drop drop-lg" id="home-drop" role="button" tabindex="0" aria-label="이미지 또는 ZIP 파일 선택">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg></span>
-          <strong>사진을 여기에 끌어다 놓으세요</strong>
-          <span class="hint">눌러서 파일 선택 · PC는 <b>Ctrl+V</b>로 붙여넣기 · JPG·PNG·WebP 여러 장 · 아이폰 HEIC는 JPG로 변환 후 올려 주세요</span>
-          <input type="file" id="home-input" accept="image/*" multiple>
+          <strong>사진이나 ZIP을 여기에 끌어다 놓으세요</strong>
+          <span class="hint">눌러서 파일 선택 · PC는 <b>Ctrl+V</b>로 붙여넣기 · JPG·PNG·WebP 여러 장 · <b>ZIP</b>은 안의 사진을 풀어서 넘깁니다 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a>으로</span>
+          <input type="file" id="home-input" accept="image/*,.zip,application/zip" multiple>
         </div>
 
         <div class="quick-files" id="home-files" hidden aria-live="polite"></div>
@@ -101,18 +104,30 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg>
               워터마크
             </button>
+            <button class="opt" type="button" data-tool="heic.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+              HEIC 변환
+            </button>
+            <button class="opt" type="button" data-tool="white-bg.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg>
+              흰 배경 제거
+            </button>
+            <button class="opt" type="button" data-tool="to-pdf.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+              사진 PDF
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="tools-title">
-      <h2 id="tools-title" class="sr-only">이미지 도구 5종</h2>
+      <h2 id="tools-title" class="sr-only">이미지 도구 8종</h2>
       <div class="tool-grid-home">
         <a class="tool-card" href="compress.html">
           <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span>
           <h3>이미지 압축</h3>
-          <p>품질을 조절해 용량을 줄입니다. 원본 대비 감소율과 화질을 비교해 확인하고 여러 장을 ZIP으로 받으세요.</p>
+          <p>품질 조절 또는 <b>100KB·200KB·500KB 목표 용량</b> 맞춤으로 용량을 줄입니다. 여러 장을 ZIP으로 받으세요.</p>
           <span class="go">용량 줄이기 →</span>
         </a>
         <a class="tool-card" href="resize.html">
@@ -139,6 +154,24 @@
           <p>문구 또는 로고 이미지로 워터마크를 넣습니다. 크기·색상·투명도·9개 위치·타일 반복, 여러 장 일괄 처리.</p>
           <span class="go">워터마크 넣기 →</span>
         </a>
+        <a class="tool-card" href="heic.html">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <h3>HEIC 변환</h3>
+          <p>아이폰 HEIC·HEIF 사진을 JPG·PNG로 바꿉니다. 여러 장과 ZIP을 한 번에 변환·다운로드.</p>
+          <span class="go">HEIC 바꾸기 →</span>
+        </a>
+        <a class="tool-card" href="white-bg.html">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span>
+          <h3>흰 배경 제거</h3>
+          <p>스캔한 도장·서명·로고의 흰 배경을 투명 PNG로 지웁니다. 오차·페더링 조절과 색 강조 옵션.</p>
+          <span class="go">투명하게 만들기 →</span>
+        </a>
+        <a class="tool-card" href="to-pdf.html">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+          <h3>사진 → PDF</h3>
+          <p>여러 장의 사진을 순서대로 한 파일 PDF로 만듭니다. A4 세로·가로·이미지 크기, 여백 선택.</p>
+          <span class="go">PDF 만들기 →</span>
+        </a>
       </div>
     </section>
 
@@ -147,18 +180,20 @@
       <ul class="feature-list">
         <li><b>사진이 밖으로 나가지 않음</b>업로드 없이 브라우저 메모리에서만 처리됩니다. 원본은 어디에도 저장되지 않습니다.</li>
         <li><b>올린 사진을 그대로</b>첫 화면에서 올린 사진을 고른 도구가 바로 받아 작업을 시작합니다.</li>
+        <li><b>ZIP도 그대로</b>사진을 ZIP으로 묶어 올리면 안쪽 사진을 모두 풀어 일괄 처리하고, 결과도 ZIP으로 받습니다.</li>
         <li><b>여러 장 한 번에</b>파일을 끌어다 놓으면 목록으로 처리하고, 한 장씩 또는 ZIP으로 한꺼번에 내려받습니다.</li>
         <li><b>설치·회원가입 없음</b>링크만 열면 바로 쓸 수 있습니다. 모바일·PC 모두 같은 화면으로 동작합니다.</li>
         <li><b>품질 그대로의 해상도</b>자르기·워터마크는 원본 해상도로 결과를 만듭니다.</li>
         <li><b>투명한 사진도 정확히</b>투명 PNG는 체커보드 배경 위에 보여 투명 영역이 한눈에 구분됩니다.</li>
+        <li><b>목표 용량에 딱 맞게</b>100KB·200KB·500KB처럼 정해진 용량 제한이 있는 곳에도 결과가 그 이하로 맞춰집니다.</li>
       </ul>
     </section>
 
     <section style="padding:30px 0 6px">
       <h2 style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">이용 방법</h2>
       <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9">
-        <li>첫 화면에서 사진을 끌어다 놓거나 <b>파일 선택</b>(또는 <b>Ctrl+V</b>)으로 올립니다.</li>
-        <li>압축 · 리사이즈 · 자르기 · 변환 · 워터마크 중 원하는 도구를 고릅니다. 올린 사진이 그대로 넘어갑니다.</li>
+        <li>첫 화면에서 사진(또는 ZIP)을 끌어다 놓거나 <b>파일 선택</b>(또는 <b>Ctrl+V</b>)으로 올립니다.</li>
+        <li>압축 · 리사이즈 · 자르기 · 변환 · 워터마크 · HEIC · 흰 배경 제거 · 사진 PDF 중 원하는 도구를 고릅니다. 올린 사진이 그대로 넘어갑니다.</li>
         <li>옵션을 조절하고 결과를 확인한 뒤 내려받습니다.</li>
       </ol>
     </section>
@@ -167,15 +202,19 @@
       <h2 style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">자주 묻는 질문</h2>
       <details>
         <summary>정말 사진이 서버로 전송되지 않나요?</summary>
-        <p>네. 이 사이트는 정적 페이지이고 이미지 처리는 모두 브라우저의 Canvas API로 실행됩니다. 파일이 네트워크로 나가는 코드가 없습니다. 첫 화면에서 도구로 사진을 넘길 때도 브라우저 안의 저장소(IndexedDB)만 씁니다.</p>
+        <p>네. 이 사이트는 정적 페이지이고 이미지 처리는 모두 브라우저의 Canvas API로 실행됩니다. 파일이 네트워크로 나가는 코드가 없습니다. 첫 화면에서 도구로 사진을 넘길 때도 브라우저 안의 저장소(IndexedDB)만 씁니다. HEIC 해독·ZIP 해제·PDF 생성 라이브러리도 이 사이트에서 직접 내려받아 쓰므로 사진을 외부로 보내지 않습니다.</p>
       </details>
       <details>
         <summary>아이폰에서 찍은 HEIC 사진은 왜 안 되나요?</summary>
-        <p>HEIC는 애플 전용 형식이라 브라우저가 바로 열지 못합니다. 아이폰 <b>설정 &gt; 카메라 &gt; 포맷</b>에서 ‘높은 호환성’을 선택하면 이후 사진이 JPG로 저장되고, 이미 찍은 HEIC 사진은 사진 앱에서 공유할 때 JPG로 변환하거나 PC에서 변환한 뒤 올리면 됩니다.</p>
+        <p>HEIC는 애플 전용 형식이라 브라우저가 바로 열지 못합니다. <a href="heic.html">HEIC 변환</a> 도구에서 JPG나 PNG로 바꾼 뒤 사용하세요. 아이폰 <b>설정 &gt; 카메라 &gt; 포맷</b>에서 ‘높은 호환성’을 고르면 이후 사진이 JPG로 저장됩니다.</p>
       </details>
       <details>
-        <summary>압축하면 화질이 얼마나 떨어지나요?</summary>
-        <p>품질 80% 정도면 눈으로 구분하기 어려운 경우가 많습니다. 인쇄용이라면 90% 이상, 웹 업로드용이라면 70~80%를 권합니다. 압축 화면의 <b>비교</b> 버튼으로 원본과 결과를 나란히 확대해 직접 확인할 수 있습니다. PNG는 무손실이라 압축 효과가 작으니 JPG·WebP 변환을 함께 쓰세요.</p>
+        <summary>ZIP 파일을 올려도 되나요?</summary>
+        <p>됩니다. 홈과 각 도구의 업로드 박스에 <b>.zip</b>을 올리면 브라우저에서 압축을 풀어 안쪽 이미지를 모두 목록에 넣습니다(하위 폴더 포함, <code>__MACOSX</code>·숨김 파일 제외). 결과를 ZIP으로 받을 때는 원래 폴더 구조를 유지합니다.</p>
+      </details>
+      <details>
+        <summary>사진 용량을 100KB나 200KB로 맞출 수 있나요?</summary>
+        <p><a href="compress.html">이미지 압축</a>에서 <b>목표 용량</b> 모드를 고르고 100KB·200KB·500KB·1MB 프리셋이나 직접 입력을 쓰면, 품질을 자동으로 조절해 결과가 목표 이하가 되도록 맞춥니다. 품질만으로 부족하면 해상도를 줄여 목표를 지킵니다.</p>
       </details>
       <details>
         <summary>한 번에 몇 장까지 가능한가요?</summary>
@@ -198,10 +237,14 @@
       <a href="crop.html">자르기</a>
       <a href="convert.html">포맷 변환</a>
       <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC 변환</a>
+      <a href="white-bg.html">흰 배경 제거</a>
+      <a href="to-pdf.html">사진 PDF</a>
     </nav>
   </div>
 </footer>
-<script src="assets/common.js?v=11"></script>
-<script src="assets/home.js?v=11"></script>
+<script src="assets/vendor/fflate.min.js?v=12"></script>
+<script src="assets/common.js?v=12"></script>
+<script src="assets/home.js?v=12"></script>
 </body>
 </html>

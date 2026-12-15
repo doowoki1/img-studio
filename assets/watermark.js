@@ -306,7 +306,7 @@
       state.base = null;
       els.status.hidden = true;
       els.previewWrap.hidden = true;
-      if (I.isHeic(item.file)) I.toast(I.HEIC_MSG, true, 8000);
+      if (I.isHeic(item.file)) I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION);
       else I.toast('이 사진을 열지 못했습니다. 다른 파일을 시도해 주세요.', true);
       updateDownload();
     }
@@ -341,7 +341,7 @@
     let added = 0;
     for (let i = 0; i < list.length; i++) {
       const file = list[i];
-      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); continue; }
+      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION); continue; }
       const item = makeItem(file);
       state.items.push(item);
       added++;
@@ -391,7 +391,7 @@
 
   async function loadLogo(file) {
     if (!file) return;
-    if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
+    if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION); return; }
     try {
       const img = await I.decodeImage(file);
       const c = I.makeCanvas(img.width, img.height);
@@ -454,7 +454,7 @@
         }
         const blob = await I.canvasToBlob(canvas, state.format, quality);
         entries.push({
-          name: I.uniqueName(I.baseName(item.name) + '-watermark.' + ext, used),
+          name: I.uniqueName(I.zipPath(item, I.baseName(item.name) + '-watermark.' + ext), used),
           blob: blob
         });
         setProgress((i + 1) / state.items.length);

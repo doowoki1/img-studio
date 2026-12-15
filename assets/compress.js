@@ -7,7 +7,10 @@
   const state = {
     items: [],
     seq: 0,
+    mode: 'quality',
     quality: 0.8,
+    targetKb: 100,
+    allowResize: true,
     type: 'keep',
     runToken: 0
   };
@@ -18,6 +21,14 @@
     quality: $('#quality'),
     qualityVal: $('#quality-val'),
     qualityNote: $('#quality-note'),
+    modeQuality: $('#mode-quality'),
+    modeTarget: $('#mode-target'),
+    segBtns: I.$$('.seg-btn'),
+    targetPresets: $('#target-presets'),
+    targetKb: $('#target-kb'),
+    targetVal: $('#target-val'),
+    targetNote: $('#target-note'),
+    allowResize: $('#allow-resize'),
     format: $('#format'),
     reset: $('#reset'),
     rows: $('#rows'),
@@ -172,12 +183,19 @@
     sub.appendChild(el('span', null, I.formatBytes(item.origSize) + ' → ' + I.formatBytes(item.outSize)));
 
     if (item.kept) {
-      const badge = el('span', 'save', '이미 최적 (원본 유지)');
-      sub.appendChild(badge);
+      sub.appendChild(el('span', 'save', item.targetBytes ? '이미 목표 이하 (원본 유지)' : '이미 최적 (원본 유지)'));
+    } else if (item.targetBytes) {
+      const met = item.outSize <= item.targetBytes;
+      sub.appendChild(el('span', met ? 'save' : 'grow',
+        met ? '목표 ' + I.formatBytes(item.targetBytes) + ' 이하' : '목표 초과 — 목표를 올리거나 해상도 줄이기를 켜 주세요'));
     } else {
       const pct = I.formatPercent(item.origSize, item.outSize);
       if (pct >= 0) sub.appendChild(el('span', 'save', pct + '% 감소'));
       else sub.appendChild(el('span', 'grow', Math.abs(pct) + '% 증가 · 다른 형식을 권장'));
+    }
+
+    if (item.targetBytes && item.detail) {
+      sub.appendChild(el('span', null, '· ' + item.detail));
     }
 
     if (item.outName && item.outName !== item.name) {
@@ -303,6 +321,98 @@
     }
   }
 
+  /* ── 목표 용량 모드 ────────────────────────────── */
+  function targetLabel(kb) {
+    return kb >= 1024 && kb % 1024 === 0 ? (kb / 1024) + 'MB' : Math.round(kb) + 'KB';
+  }
+
+  function targetTypeFor(item) {
+    if (state.type !== 'keep') return state.type;
+    const src = String(item.file.type || '').toLowerCase();
+    if (src === 'image/jpeg' || src === 'image/webp') return src;
+    if (I.supportsType('image/webp')) return 'image/webp';
+    return 'image/jpeg';
+  }
+
+  function encodeAt(canvas, type, q) {
+    const quality = (type === 'image/jpeg' || type === 'image/webp') ? q : undefined;
+    return I.canvasToBlob(canvas, type, quality);
+  }
+
+  /* 품질을 이진 탐색해 목표 이하이면서 가장 높은 품질을 찾는다 */
+  async function searchQuality(canvas, type, targetBytes, hint) {
+    let lo = 0.12;
+    let hi = 0.98;
+    let best = null;
+    const first = await encodeAt(canvas, type, hint);
+    if (first.size <= targetBytes) { best = { blob: first, q: hint }; lo = hint; }
+    else { hi = hint; }
+    for (let i = 0; i < 5; i++) {
+      const q = Math.round(((lo + hi) / 2) * 100) / 100;
+      if (q <= lo || q >= hi) break;
+      const blob = await encodeAt(canvas, type, q);
+      if (blob.size <= targetBytes) { best = { blob: blob, q: q }; lo = q; }
+      else hi = q;
+      if (best && targetBytes - best.blob.size < targetBytes * 0.03) break;
+    }
+    return best;
+  }
+
+  async function compressToTarget(item) {
+    const targetBytes = Math.round(state.targetKb * 1024);
+    const img = await I.decodeImage(item.file);
+    try {
+      item.width = img.width;
+      item.height = img.height;
+      if (!item.thumbSrc) item.thumbSrc = makeThumb(img);
+
+      /* 이미 목표보다 작으면 원본을 그대로 준다 */
+      if (item.file.size <= targetBytes) {
+        return {
+          blob: item.file, name: item.name, type: item.file.type, kept: true, targetBytes: targetBytes,
+          detail: '원본 ' + I.formatBytes(item.file.size) + ' ≤ 목표 ' + targetLabel(state.targetKb)
+        };
+      }
+
+      const type = targetTypeFor(item);
+      const tunable = type !== 'image/png';
+      const scales = state.allowResize ? [1, 0.8, 0.62, 0.48, 0.36, 0.27, 0.2, 0.14] : [1];
+
+      for (let s = 0; s < scales.length; s++) {
+        const scale = scales[s];
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = I.drawImageToCanvas(img, w, h, {
+          background: type === 'image/jpeg' ? '#ffffff' : null
+        });
+        let hit = null;
+        if (tunable) {
+          hit = await searchQuality(canvas, type, targetBytes, 0.82);
+        } else {
+          const blob = await encodeAt(canvas, type);
+          if (blob.size <= targetBytes) hit = { blob: blob, q: 1 };
+        }
+        if (hit) {
+          const resized = scale < 1;
+          const detail = tunable
+            ? '품질 ' + Math.round(hit.q * 100) + '%' + (resized ? ' · ' + w + '×' + h : '')
+            : (resized ? w + '×' + h : '무손실');
+          return {
+            blob: hit.blob,
+            name: I.baseName(item.name) + '-' + targetLabel(state.targetKb).toLowerCase() + '.' + I.mimeExt(type),
+            type: type,
+            kept: false,
+            targetBytes: targetBytes,
+            detail: detail
+          };
+        }
+      }
+      throw new Error(targetLabel(state.targetKb) + '까지 줄이지 못했습니다. 해상도 줄이기를 켜거나 목표를 올려 주세요.');
+    } finally {
+      img.release();
+    }
+  }
+
   async function run() {
     const token = ++state.runToken;
     const list = state.items.slice();
@@ -315,13 +425,15 @@
       item.status = 'working';
       updateRow(item);
       try {
-        const out = await compressOne(item);
+        const out = state.mode === 'target' ? await compressToTarget(item) : await compressOne(item);
         if (token !== state.runToken) return;
         item.blob = out.blob;
         item.outName = out.name;
         item.outSize = out.blob.size;
         item.outType = out.type;
         item.kept = out.kept;
+        item.targetBytes = out.targetBytes || 0;
+        item.detail = out.detail || '';
         item.status = 'done';
       } catch (err) {
         if (token !== state.runToken) return;
@@ -347,11 +459,12 @@
 
   function addFiles(files) {
     files.forEach(function (file) {
-      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
+      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION); return; }
       const item = {
         id: ++state.seq,
         file: file,
         name: file.name,
+        zipPath: file.imsZipPath || '',
         origSize: file.size,
         status: 'waiting',
         thumbSrc: null
@@ -363,12 +476,84 @@
     scheduleRun();
   }
 
+  /* ── 압축 방식 전환 ──────────────────────────── */
+  function setMode(mode) {
+    state.mode = mode === 'target' ? 'target' : 'quality';
+    els.segBtns.forEach(function (b) {
+      const on = b.dataset.mode === state.mode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    els.modeQuality.hidden = state.mode !== 'quality';
+    els.modeTarget.hidden = state.mode !== 'target';
+    state.items.forEach(function (item) {
+      item.targetBytes = 0;
+      item.detail = '';
+      item.kept = false;
+    });
+    scheduleRun();
+  }
+
+  function setTargetKb(kb) {
+    const v = Math.min(40960, Math.max(10, Math.round(kb)));
+    state.targetKb = v;
+    if (els.targetKb.value !== String(v)) els.targetKb.value = String(v);
+    els.targetVal.textContent = targetLabel(v);
+    if (els.targetNote) {
+      els.targetNote.textContent = '품질을 자동으로 조절해 결과가 ' + targetLabel(v) +
+        ' 이하가 되도록 맞춥니다. 목표를 지키기 위해 해상도를 줄인 경우 결과 목록에 표시됩니다.';
+    }
+    if (els.targetPresets) {
+      I.$$('.chip', els.targetPresets).forEach(function (chip) {
+        chip.setAttribute('aria-pressed', Number(chip.dataset.kb) === v ? 'true' : 'false');
+      });
+    }
+    scheduleRun();
+  }
+
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);
   I.consumeHandoff(function (files) {
     addFiles(files);
     I.toast('넘겨받은 사진 ' + files.length + '장으로 바로 시작합니다.');
   });
+
+  els.segBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+  });
+
+  if (els.targetPresets) {
+    I.$$('.chip', els.targetPresets).forEach(function (chip) {
+      chip.addEventListener('click', function () { setTargetKb(Number(chip.dataset.kb)); });
+    });
+  }
+
+  if (els.targetKb) {
+    els.targetKb.addEventListener('change', function () {
+      const v = parseFloat(els.targetKb.value);
+      setTargetKb(isFinite(v) && v > 0 ? v : state.targetKb);
+    });
+    els.targetKb.addEventListener('input', function () {
+      const v = parseFloat(els.targetKb.value);
+      if (isFinite(v) && v >= 10) {
+        state.targetKb = Math.round(v);
+        els.targetVal.textContent = targetLabel(state.targetKb);
+        if (els.targetPresets) {
+          I.$$('.chip', els.targetPresets).forEach(function (chip) {
+            chip.setAttribute('aria-pressed', Number(chip.dataset.kb) === state.targetKb ? 'true' : 'false');
+          });
+        }
+        scheduleRun();
+      }
+    });
+  }
+
+  if (els.allowResize) {
+    els.allowResize.addEventListener('change', function () {
+      state.allowResize = !!els.allowResize.checked;
+      scheduleRun();
+    });
+  }
 
   els.quality.addEventListener('input', function () {
     state.quality = Math.round(parseInt(els.quality.value, 10)) / 100;
@@ -405,7 +590,7 @@
     try {
       const used = {};
       const entries = done.map(function (x) {
-        return { name: I.uniqueName(x.outName, used), blob: x.blob };
+        return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob };
       });
       const zipBlob = await I.buildZip(entries);
       I.downloadBlob(zipBlob, 'img-studio-compressed.zip');

@@ -235,7 +235,7 @@
 
   function addFiles(files) {
     files.forEach(function (file) {
-      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
+      if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION); return; }
       const item = { id: ++state.seq, file: file, name: file.name, origSize: file.size, status: 'waiting', thumbSrc: null };
       state.items.push(item);
       mountRow(item);
@@ -314,7 +314,7 @@
     els.zip.textContent = 'ZIP 만드는 중…';
     try {
       const used = {};
-      const entries = done.map(function (x) { return { name: I.uniqueName(x.outName, used), blob: x.blob }; });
+      const entries = done.map(function (x) { return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob }; });
       const zipBlob = await I.buildZip(entries);
       I.downloadBlob(zipBlob, 'img-studio-resized.zip');
       I.toast('ZIP 파일을 만들었습니다.');
