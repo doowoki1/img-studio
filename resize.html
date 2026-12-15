@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 크기 조절 — 사진 리사이즈(픽셀·퍼센트, 무료) | IMG Studio</title>
+<meta name="description" content="사진 가로·세로 픽셀을 직접 입력하거나 25%·50%·75%로 줄이세요. 비율 고정으로 왜곡 없이 여러 장을 한 번에 처리하고 ZIP으로 받을 수 있습니다.">
+<link rel="canonical" href="https://doowoki1.github.io/img-studio/resize.html">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IMG Studio">
+<meta property="og:title" content="이미지 크기 조절 — 사진 리사이즈 | IMG Studio">
+<meta property="og:description" content="픽셀 입력 또는 25/50/75% 프리셋으로 사진 크기를 바꿉니다. 비율 고정·일괄 처리 지원.">
+<meta property="og:url" content="https://doowoki1.github.io/img-studio/resize.html">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg></span>
+      IMG Studio <small>이미지 도구</small>
+    </a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <a href="compress.html">압축</a>
+      <a href="resize.html" aria-current="page">리사이즈</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">변환</a>
+      <a href="watermark.html">워터마크</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">IMG Studio</a> › 크기 조절</p>
+    <h1>이미지 크기 조절</h1>
+    <p>가로·세로 픽셀을 직접 넣거나 퍼센트로 줄입니다. 비율을 고정하면 사진이 늘어나지 않습니다.</p>
+  </div>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>크기 설정</h2>
+
+        <div class="field">
+          <span class="field-label">조절 방식</span>
+          <div class="chips" id="mode-chips">
+            <button type="button" class="chip" data-mode="px" aria-pressed="true">픽셀 지정</button>
+            <button type="button" class="chip" data-mode="pct" aria-pressed="false">퍼센트</button>
+          </div>
+        </div>
+
+        <div class="field" id="px-fields">
+          <div class="field-label"><span>크기 (px)</span><span class="val" id="px-hint"></span></div>
+          <div class="two-col">
+            <input type="number" id="width" inputmode="numeric" min="1" max="20000" placeholder="가로" aria-label="가로 픽셀">
+            <input type="number" id="height" inputmode="numeric" min="1" max="20000" placeholder="세로" aria-label="세로 픽셀" disabled>
+          </div>
+          <label class="check" style="margin-top:10px">
+            <input type="checkbox" id="lock" checked>
+            가로세로 비율 고정
+          </label>
+          <p class="note" id="ratio-note">비율을 고정하면 가로 값에 맞춰 세로가 사진마다 자동으로 계산됩니다.</p>
+        </div>
+
+        <div class="field" id="pct-fields" hidden>
+          <span class="field-label"><span>축소 비율</span><span class="val" id="pct-val">50%</span></span>
+          <div class="chips" id="pct-chips">
+            <button type="button" class="chip" data-pct="25">25%</button>
+            <button type="button" class="chip" data-pct="50" aria-pressed="true">50%</button>
+            <button type="button" class="chip" data-pct="75">75%</button>
+            <button type="button" class="chip" data-pct="100">100%</button>
+          </div>
+          <p class="note">100%는 크기는 그대로 두고 형식·용량만 다시 저장할 때 씁니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="format">저장 형식</label>
+          <select id="format">
+            <option value="keep" selected>원본 형식 유지</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <button class="btn btn-ghost btn-block" id="reset" type="button">목록 비우기</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 파일 선택">
+          <span class="ico" aria-hidden="true">📐</span>
+          <strong>이미지를 끌어다 놓으세요</strong>
+          <span class="hint">또는 눌러서 파일 선택 · 여러 장을 같은 설정으로 한 번에</span>
+          <input type="file" id="file-input" accept="image/*" multiple>
+        </div>
+        <div class="progress" id="progress" hidden><i></i></div>
+      </div>
+
+      <div class="summary" id="summary" hidden>
+        <span>전체 <b id="sum-count">0</b>장</span>
+        <span><b id="sum-before">0</b> → <b id="sum-after">0</b></span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="zip" type="button">ZIP으로 모두 받기</button>
+      </div>
+
+      <div class="rows" id="rows">
+        <div class="empty" id="empty">아직 이미지가 없습니다. 사진을 끌어다 놓으면 결과가 여기에 표시됩니다.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <p style="margin:0">© 2026 IMG Studio · 모든 처리는 브라우저에서 실행됩니다.</p>
+    <nav class="foot-links" aria-label="바닥글 메뉴">
+      <a href="compress.html">이미지 압축</a>
+      <a href="resize.html">크기 조절</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">포맷 변환</a>
+      <a href="watermark.html">워터마크</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/resize.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 자르기 — 사진 크롭(1:1·4:3·16:9, 무료) | IMG Studio</title>
+<meta name="description" content="마우스나 손가락으로 드래그해 사진을 원하는 부분만 잘라냅니다. 1:1, 4:3, 16:9 비율 프리셋과 90° 회전 지원. 설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://doowoki1.github.io/img-studio/crop.html">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IMG Studio">
+<meta property="og:title" content="이미지 자르기 — 사진 크롭 | IMG Studio">
+<meta property="og:description" content="드래그로 원하는 부분만 자르고 1:1·4:3·16:9 비율로 맞추세요.">
+<meta property="og:url" content="https://doowoki1.github.io/img-studio/crop.html">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg></span>
+      IMG Studio <small>이미지 도구</small>
+    </a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <a href="compress.html">압축</a>
+      <a href="resize.html">리사이즈</a>
+      <a href="crop.html" aria-current="page">자르기</a>
+      <a href="convert.html">변환</a>
+      <a href="watermark.html">워터마크</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">IMG Studio</a> › 자르기</p>
+    <h1>이미지 자르기</h1>
+    <p>사진 위를 드래그해 남길 부분을 정하세요. 모서리를 끌어 크기를 조절하고, 상자 안을 끌면 위치가 옮겨집니다.</p>
+  </div>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>자르기 설정</h2>
+
+        <div class="field">
+          <span class="field-label">비율</span>
+          <div class="chips" id="ratio-chips">
+            <button type="button" class="chip" data-ratio="0" aria-pressed="true">자유</button>
+            <button type="button" class="chip" data-ratio="1">1:1</button>
+            <button type="button" class="chip" data-ratio="1.3333">4:3</button>
+            <button type="button" class="chip" data-ratio="1.7778">16:9</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">회전</span>
+          <div class="two-col">
+            <button class="btn btn-ghost btn-sm" id="rot-left" type="button" disabled>↺ 90°</button>
+            <button class="btn btn-ghost btn-sm" id="rot-right" type="button" disabled>↻ 90°</button>
+          </div>
+          <p class="note">회전하면 선택 영역이 초기화됩니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="summary" style="display:block;line-height:1.7">
+            <div>선택 영역 <b id="crop-size">-</b></div>
+            <div style="font-size:12.5px;opacity:.85">원본 <b id="orig-size">-</b></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <button class="btn btn-primary btn-block" id="apply" type="button" disabled>잘라내고 내려받기</button>
+          <button class="btn btn-ghost btn-block" id="reset-box" type="button" style="margin-top:8px" disabled>전체 선택</button>
+        </div>
+
+        <p class="note">결과는 원본 해상도의 잘라낸 영역으로 만들어집니다. JPG로 시작한 사진은 JPG로, PNG는 PNG로 저장됩니다.</p>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="자를 이미지 선택">
+          <span class="ico" aria-hidden="true">✂️</span>
+          <strong>자를 사진을 끌어다 놓으세요</strong>
+          <span class="hint">또는 눌러서 파일 선택 · 한 장씩 자릅니다</span>
+          <input type="file" id="file-input" accept="image/*">
+        </div>
+      </div>
+
+      <div class="stage" id="stage" hidden>
+        <div class="holder" id="holder">
+          <canvas id="work-img" role="img" aria-label="자르기 작업 영역"></canvas>
+          <div class="crop-overlay" id="overlay" aria-hidden="true">
+            <div class="crop-box" id="cropbox">
+              <span class="handle" data-h="nw"></span>
+              <span class="handle" data-h="ne"></span>
+              <span class="handle" data-h="sw"></span>
+              <span class="handle" data-h="se"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="result-panel" hidden>
+        <h2>자른 결과</h2>
+        <div class="row">
+          <img class="thumb" id="result-thumb" alt="">
+          <div class="meta">
+            <div class="name" id="result-name">-</div>
+            <div class="sub" id="result-sub">-</div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-sm" id="result-dl" type="button">다운로드</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <p style="margin:0">© 2026 IMG Studio · 모든 처리는 브라우저에서 실행됩니다.</p>
+    <nav class="foot-links" aria-label="바닥글 메뉴">
+      <a href="compress.html">이미지 압축</a>
+      <a href="resize.html">크기 조절</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">포맷 변환</a>
+      <a href="watermark.html">워터마크</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/crop.js"></script>
+</body>
+</html>

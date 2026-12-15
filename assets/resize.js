@@ -1,0 +1,324 @@
+/* 이미지 크기 조절 */
+(function () {
+  'use strict';
+  const I = window.IMS;
+  const $ = I.$;
+  const $$ = I.$$;
+
+  const state = {
+    items: [],
+    seq: 0,
+    mode: 'px',
+    width: null,
+    height: null,
+    lock: true,
+    pct: 50,
+    type: 'keep',
+    runToken: 0
+  };
+
+  const els = {
+    drop: $('#drop'),
+    input: $('#file-input'),
+    modeChips: $('#mode-chips'),
+    pxFields: $('#px-fields'),
+    pctFields: $('#pct-fields'),
+    width: $('#width'),
+    height: $('#height'),
+    lock: $('#lock'),
+    pxHint: $('#px-hint'),
+    ratioNote: $('#ratio-note'),
+    pctChips: $('#pct-chips'),
+    pctVal: $('#pct-val'),
+    format: $('#format'),
+    reset: $('#reset'),
+    rows: $('#rows'),
+    empty: $('#empty'),
+    summary: $('#summary'),
+    sumCount: $('#sum-count'),
+    sumBefore: $('#sum-before'),
+    sumAfter: $('#sum-after'),
+    zip: $('#zip'),
+    progress: $('#progress')
+  };
+
+  if (!I.supportsType('image/webp')) {
+    const opt = els.format.querySelector('option[value="image/webp"]');
+    if (opt) opt.disabled = true;
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function makeThumb(img) {
+    const size = 96;
+    const c = I.makeCanvas(size, size);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+    const s = Math.min(img.width, img.height);
+    ctx.drawImage(img.src, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+    return c.toDataURL('image/jpeg', 0.75);
+  }
+
+  function targetSize(ow, oh) {
+    if (state.mode === 'pct') {
+      const r = state.pct / 100;
+      return { w: Math.max(1, Math.round(ow * r)), h: Math.max(1, Math.round(oh * r)) };
+    }
+    const w = state.width;
+    const h = state.lock ? null : state.height;
+    if (w && h) return { w: w, h: h };
+    if (w && !h) return { w: w, h: Math.max(1, Math.round(oh * (w / ow))) };
+    if (!w && h) return { w: Math.max(1, Math.round(ow * (h / oh))), h: h };
+    return { w: ow, h: oh };
+  }
+
+  function mountRow(item) {
+    const row = el('div', 'row');
+    row.dataset.id = String(item.id);
+
+    const thumb = el('img', 'thumb');
+    thumb.alt = '';
+    const meta = el('div', 'meta');
+    const name = el('div', 'name', item.name);
+    name.title = item.name;
+    const sub = el('div', 'sub', '준비 중…');
+    meta.appendChild(name);
+    meta.appendChild(sub);
+
+    const actions = el('div', 'actions');
+    const dl = el('button', 'btn btn-ghost btn-sm', '다운로드');
+    dl.type = 'button';
+    dl.disabled = true;
+    const del = el('button', 'btn btn-ghost btn-sm', '✕');
+    del.type = 'button';
+    del.setAttribute('aria-label', item.name + ' 목록에서 빼기');
+    actions.appendChild(dl);
+    actions.appendChild(del);
+
+    row.appendChild(thumb);
+    row.appendChild(meta);
+    row.appendChild(actions);
+    els.rows.appendChild(row);
+    item.el = { row: row, thumb: thumb, sub: sub, dl: dl };
+
+    del.addEventListener('click', function () {
+      state.items = state.items.filter(function (x) { return x !== item; });
+      row.remove();
+      refresh();
+    });
+    dl.addEventListener('click', function () {
+      if (item.blob) I.downloadBlob(item.blob, item.outName);
+    });
+
+    if (els.empty) els.empty.hidden = true;
+  }
+
+  function updateRow(item) {
+    if (!item.el) return;
+    if (item.thumbSrc) item.el.thumb.src = item.thumbSrc;
+    const sub = item.el.sub;
+    sub.textContent = '';
+
+    if (item.status === 'error') {
+      sub.appendChild(el('span', null, '처리할 수 없습니다: ' + (item.error || '오류')));
+      item.el.dl.disabled = true;
+      return;
+    }
+    if (!item.blob || item.status === 'working') {
+      sub.appendChild(el('span', null, '처리 중…'));
+      item.el.dl.disabled = true;
+      return;
+    }
+    sub.appendChild(el('span', null,
+      item.origW + '×' + item.origH + ' → ' + item.w + '×' + item.h));
+    sub.appendChild(el('span', null,
+      I.formatBytes(item.origSize) + ' → ' + I.formatBytes(item.outSize)));
+    if (item.outName && item.outName !== item.name) sub.appendChild(el('span', null, '· ' + item.outName));
+    item.el.dl.disabled = false;
+  }
+
+  function refresh() {
+    const done = state.items.filter(function (x) { return x.status === 'done'; });
+    if (!state.items.length) {
+      els.summary.hidden = true;
+      if (els.empty) els.empty.hidden = false;
+      return;
+    }
+    if (els.empty) els.empty.hidden = true;
+    els.summary.hidden = false;
+    let before = 0, after = 0;
+    done.forEach(function (x) { before += x.origSize; after += x.outSize; });
+    els.sumCount.textContent = String(done.length);
+    els.sumBefore.textContent = I.formatBytes(before);
+    els.sumAfter.textContent = I.formatBytes(after);
+    els.zip.disabled = done.length === 0;
+    els.zip.textContent = done.length > 1 ? 'ZIP으로 모두 받기 (' + done.length + ')' : '결과 받기';
+  }
+
+  function showProgress(show, ratio) {
+    if (!els.progress) return;
+    els.progress.hidden = !show;
+    const bar = els.progress.querySelector('i');
+    if (bar) bar.style.width = Math.round((ratio || 0) * 100) + '%';
+  }
+
+  async function resizeOne(item) {
+    const type = state.type === 'keep'
+      ? (I.supportsType(item.file.type) ? item.file.type : 'image/png')
+      : state.type;
+    const outType = I.supportsType(type) ? type : 'image/jpeg';
+
+    const img = await I.decodeImage(item.file);
+    try {
+      if (!item.thumbSrc) item.thumbSrc = makeThumb(img);
+      item.origW = img.width;
+      item.origH = img.height;
+      const t = targetSize(img.width, img.height);
+      item.w = t.w;
+      item.h = t.h;
+
+      const canvas = I.drawImageToCanvas(img, t.w, t.h, {
+        background: outType === 'image/jpeg' ? '#ffffff' : null
+      });
+      const blob = await I.canvasToBlob(canvas, outType, outType === 'image/png' ? undefined : 0.92);
+      return {
+        blob: blob,
+        name: I.baseName(item.name) + '-' + t.w + 'x' + t.h + '.' + I.mimeExt(outType)
+      };
+    } finally {
+      img.release();
+    }
+  }
+
+  async function run() {
+    const token = ++state.runToken;
+    const list = state.items.slice();
+    if (!list.length) { showProgress(false); refresh(); return; }
+    showProgress(true, 0);
+    let done = 0;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      item.status = 'working';
+      updateRow(item);
+      try {
+        const out = await resizeOne(item);
+        if (token !== state.runToken) return;
+        item.blob = out.blob;
+        item.outName = out.name;
+        item.outSize = out.blob.size;
+        item.status = 'done';
+      } catch (err) {
+        if (token !== state.runToken) return;
+        item.status = 'error';
+        item.error = err && err.message ? err.message : String(err);
+      }
+      done++;
+      updateRow(item);
+      showProgress(true, done / list.length);
+      refresh();
+      if (done === 1 && item.origW) {
+        els.pxHint.textContent = '원본 ' + item.origW + '×' + item.origH;
+      }
+    }
+    if (token === state.runToken) { showProgress(false); refresh(); }
+  }
+
+  let timer = null;
+  function scheduleRun() {
+    clearTimeout(timer);
+    timer = setTimeout(run, 300);
+  }
+
+  I.setupDropzone(els.drop, function (files) {
+    files.forEach(function (file) {
+      const item = { id: ++state.seq, file: file, name: file.name, origSize: file.size, status: 'waiting', thumbSrc: null };
+      state.items.push(item);
+      mountRow(item);
+    });
+    refresh();
+    scheduleRun();
+  });
+
+  $$('.chip', els.modeChips).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.dataset.mode;
+      $$('.chip', els.modeChips).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      els.pxFields.hidden = state.mode !== 'px';
+      els.pctFields.hidden = state.mode !== 'pct';
+      scheduleRun();
+    });
+  });
+
+  $$('.chip', els.pctChips).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.pct = parseInt(btn.dataset.pct, 10);
+      $$('.chip', els.pctChips).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      els.pctVal.textContent = state.pct + '%';
+      scheduleRun();
+    });
+  });
+
+  els.width.addEventListener('input', function () {
+    state.width = Math.round(I.readNumber(els.width, 0)) || null;
+    scheduleRun();
+  });
+  els.height.addEventListener('input', function () {
+    state.height = Math.round(I.readNumber(els.height, 0)) || null;
+    scheduleRun();
+  });
+  els.lock.addEventListener('change', function () {
+    state.lock = els.lock.checked;
+    els.height.disabled = state.lock;
+    if (state.lock) {
+      els.height.value = '';
+      state.height = null;
+      els.ratioNote.textContent = '비율을 고정하면 가로 값에 맞춰 세로가 사진마다 자동으로 계산됩니다.';
+    } else {
+      els.ratioNote.textContent = '비율 고정을 풀면 입력한 가로·세로 크기 그대로 저장됩니다(사진이 늘어날 수 있음).';
+    }
+    scheduleRun();
+  });
+  els.format.addEventListener('change', function () {
+    state.type = els.format.value;
+    scheduleRun();
+  });
+  els.reset.addEventListener('click', function () {
+    state.runToken++;
+    state.items.forEach(function (item) { if (item.el) item.el.row.remove(); });
+    state.items = [];
+    refresh();
+  });
+
+  els.zip.addEventListener('click', async function () {
+    const done = state.items.filter(function (x) { return x.status === 'done' && x.blob; });
+    if (!done.length) return;
+    if (done.length === 1) { I.downloadBlob(done[0].blob, done[0].outName); return; }
+    els.zip.disabled = true;
+    const original = els.zip.textContent;
+    els.zip.textContent = 'ZIP 만드는 중…';
+    try {
+      const used = {};
+      const entries = done.map(function (x) { return { name: I.uniqueName(x.outName, used), blob: x.blob }; });
+      const zipBlob = await I.buildZip(entries);
+      I.downloadBlob(zipBlob, 'img-studio-resized.zip');
+      I.toast('ZIP 파일을 만들었습니다.');
+    } catch (err) {
+      I.toast('ZIP을 만들지 못했습니다.', true);
+    } finally {
+      els.zip.textContent = original;
+      els.zip.disabled = false;
+    }
+  });
+
+  refresh();
+})();
