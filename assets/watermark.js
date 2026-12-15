@@ -227,7 +227,7 @@
     const c = I.makeCanvas(size, size);
     const ctx = c.getContext('2d');
     ctx.drawImage(img.src, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-    return c.toDataURL('image/jpeg', 0.72);
+    return c.toDataURL('image/png');
   }
 
   function thumbOfCanvas(canvas) {
