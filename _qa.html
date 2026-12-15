@@ -62,8 +62,12 @@
       for (var i = 0; i < 25; i++) {
         dt.items.add(new File([blob], 'sim-' + (i + 1) + '.png', { type: 'image/png' }));
       }
-      d.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-      document.title = 'many:' + f.contentDocument.querySelectorAll('.row').length;
+      var zone = d.querySelector('.drop');
+      var ev = new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true });
+      zone.dispatchEvent(ev);
+      setTimeout(function () {
+        document.title = 'many:' + d.querySelectorAll('.row').length + '/dt:' + dt.files.length;
+      }, 300);
     });
   })();
 </script>
