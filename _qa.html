@@ -22,14 +22,14 @@
   <button type="button" data-p="watermark.html">워터마크</button>
   <button type="button" id="clip">이미지 복사</button>
 </div>
-<iframe id="f" title="mobile preview" src="compress.html"></iframe>
+<iframe id="f" title="mobile preview" src="compress.html?qa=1"></iframe>
 <script>
   (function () {
     var f = document.getElementById('f');
     document.getElementById('bar').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-p]') : null;
       if (!b) return;
-      f.src = b.getAttribute('data-p');
+      f.src = b.getAttribute('data-p') + '?qa=' + Date.now();
     });
     document.getElementById('clip').addEventListener('click', async function () {
       try {
