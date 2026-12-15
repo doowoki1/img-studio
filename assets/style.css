@@ -970,3 +970,11 @@ footer a:hover { color: var(--brand); }
   font-size: 12.5px;
   line-height: 1.5;
 }
+
+/* 색 지정 입력은 폭을 줄여 색 칩처럼 보이게(빈 막대처럼 보이지 않도록) */
+input[type="color"]#bg {
+  width: 88px;
+  height: 42px;
+  padding: 3px;
+  border-radius: 10px;
+}
