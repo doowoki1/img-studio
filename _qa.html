@@ -21,6 +21,7 @@
   <button type="button" data-p="convert.html">변환</button>
   <button type="button" data-p="watermark.html">워터마크</button>
   <button type="button" id="clip">이미지 복사</button>
+  <button type="button" id="many">25장 붙여넣기 시뮬레이션</button>
 </div>
 <iframe id="f" title="mobile preview" src="compress.html?qa=1"></iframe>
 <script>
@@ -47,6 +48,22 @@
       } catch (err) {
         document.title = 'copy-failed:' + err.name;
       }
+    });
+    document.getElementById('many').addEventListener('click', async function () {
+      var d = f.contentDocument;
+      if (!d) return;
+      var c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      var x = c.getContext('2d');
+      x.fillStyle = '#6366f1';
+      x.fillRect(0, 0, 64, 64);
+      var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
+      var dt = new DataTransfer();
+      for (var i = 0; i < 25; i++) {
+        dt.items.add(new File([blob], 'sim-' + (i + 1) + '.png', { type: 'image/png' }));
+      }
+      d.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+      document.title = 'many:' + f.contentDocument.querySelectorAll('.row').length;
     });
   })();
 </script>
