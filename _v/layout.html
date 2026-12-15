@@ -24,8 +24,9 @@
   const q = new URLSearchParams(location.search);
   const page = pages.indexOf(q.get('p')) >= 0 ? q.get('p') : 'index.html';
   const base = 'https://doowoki1.github.io/img-studio/';
-  document.getElementById('f390').src = base + page;
-  document.getElementById('f1280').src = base + page;
+  const bust = '?v=' + Date.now();
+  document.getElementById('f390').src = base + page + bust;
+  document.getElementById('f1280').src = base + page + bust;
   const bar = document.getElementById('bar');
   pages.forEach(function (p) {
     const a = document.createElement('a');

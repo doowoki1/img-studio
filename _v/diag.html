@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>diag</title>
+<style>
+  body{margin:0;background:#0b1220;color:#e2e8f0;font:12px/1.4 system-ui,sans-serif}
+  iframe{width:1000px;height:700px;border:1px solid #334155;margin:6px;background:#fff}
+</style>
+</head>
+<body>
+<div id="host"></div>
+<script>
+  const BASE = 'https://doowoki1.github.io/img-studio/';
+  const PAGES = ['index.html','compress.html','resize.html','crop.html','convert.html','watermark.html'];
+  const host = document.getElementById('host');
+  const frames = {};
+  PAGES.forEach(function (p) {
+    const f = document.createElement('iframe');
+    f.id = 'f_' + p.replace('.html','');
+    f.src = BASE + p + '?diag=' + Date.now();
+    host.appendChild(f);
+    frames[p] = f;
+  });
+
+  function initOk(p, d, w) {
+    try {
+      if (p === 'index.html') return d.querySelectorAll('.tool-card').length === 5;
+      if (p === 'compress.html') return !!d.getElementById('drop') && d.getElementById('summary').hidden === true && typeof w.IMS === 'object';
+      if (p === 'resize.html') return d.getElementById('pct-fields').hidden === true && !!d.getElementById('width');
+      if (p === 'crop.html') return d.getElementById('stage').hidden === true && d.getElementById('apply').disabled === true;
+      if (p === 'convert.html') return d.getElementById('bg-field').hidden === false && d.querySelectorAll('#type-chips .chip:not([disabled])').length >= 2;
+      if (p === 'watermark.html') return d.getElementById('preview-wrap').hidden === true && d.getElementById('download').disabled === true;
+      return false;
+    } catch (e) { return 'ERR:' + e.message; }
+  }
+
+  window.diag = function () {
+    const out = {};
+    PAGES.forEach(function (p) {
+      const f = frames[p];
+      const d = f.contentDocument;
+      const w = f.contentWindow;
+      let failed = [], res = [];
+      try {
+        res = w.performance.getEntriesByType('resource');
+        failed = res.filter(function (r) { return r.responseStatus && r.responseStatus >= 400; })
+                   .map(function (r) { return r.name.split('/').slice(3).join('/') + ' ' + r.responseStatus; });
+      } catch (e) { failed = ['ERR']; }
+      out[p] = {
+        title: d.title,
+        ims: typeof w.IMS,
+        initOk: initOk(p, d, w),
+        resourceCount: res.length,
+        failed: failed,
+        h1: d.querySelector('h1') ? d.querySelector('h1').textContent.trim() : null,
+        desc: (d.querySelector('meta[name=description]') || {}).content ? d.querySelector('meta[name=description]').content.slice(0, 40) : null,
+        jsErrors: (w.__errs || []).slice(0, 3)
+      };
+    });
+    return out;
+  };
+</script>
+</body>
+</html>
