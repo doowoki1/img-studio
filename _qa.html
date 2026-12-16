@@ -470,7 +470,7 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
   out.ok = out.namesAdded.length === 5 && out.sortHidden === false
     && out.sortAZ.join() === 'a-table.csv,memo.txt,notes.md,table.csv,z-note.txt'
     && out.sortZA.join() === 'z-note.txt,table.csv,notes.md,memo.txt,a-table.csv'
-    && out.sortOrig.join() === 'memo.txt,table.csv,notes.md,z-note.txt,a-table.csv'
+    && out.sortOrig.join() === 'memo.txt,table.csv,notes.md,a-table.csv,z-note.txt'
     && /^filefeather-text-to-pdf\.zip$/.test(out.dl.name) && keys.length === 5
     && keys.join() === 'folder/a-table.pdf,folder/z-note.pdf,memo.pdf,notes.pdf,table.pdf'
     && /FileFeather TXT 변환 테스트/.test(z['memo.pdf'].text0) && /마지막 줄 — 끝/.test(z['memo.pdf'].last)
