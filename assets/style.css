@@ -756,6 +756,9 @@ footer a:hover { color: var(--brand); }
   font-size: 13.5px;
 }
 .prose a { color: var(--brand); }
+/* 본문 안의 버튼 링크는 버튼 색을 따른다(보라 배경에 보라 글자가 되지 않도록) */
+.prose a.btn { color: #fff; text-decoration: none; }
+.prose a.btn-ghost { color: var(--ink); }
 .prose code {
   background: #f1f3f9;
   border-radius: 5px;
