@@ -234,7 +234,8 @@ async function runOne(name, page, fn, width){
   const t0=Date.now();
   let f=null;
   try{
-    f=await openPage(page, width||1000, 1000);
+    const openTarget = name.indexOf('pdf-ocr')===0 ? '_qa_ocr_fresh.html' : page;
+    f=await openPage(openTarget, width||1000, 1000);
     const win=f.contentWindow, doc=win.document;
     if(win.IMF) await patchDownload(win);
     const detail=await fn(win, doc, f);
@@ -590,6 +591,82 @@ async function runFunc(only){
   }
 }
 
+
+const SHOT_PREPS = {
+  'home-dd': async (win, doc) => { doc.querySelectorAll('.nav-dd-btn')[1].click(); await sleep(100); },
+  'home-img-dd': async (win, doc) => { doc.querySelectorAll('.nav-dd-btn')[0].click(); await sleep(100); },
+  'home-pdf': async (win, doc) => { doc.querySelector('.tab[data-tab="pdf"]').click(); await sleep(100); },
+  'home-pipe': async (win, doc) => { const el2=doc.querySelector('.pipe-quiet'); el2.scrollIntoView({block:'center'}); await sleep(150); },
+  'merge-run': async (win, doc) => {
+    await patchDownload(win);
+    await addFiles(win, [{url:FX+'two.zip', name:'two.zip', type:'application/zip'}]);
+    await waitFor(()=>doc.querySelectorAll('#rows .row').length===2, 8000);
+    doc.querySelector('#run').click(); await waitQueueDone(win, 60000); await sleep(300);
+  },
+  'sign-draw': async (win, doc) => {
+    await patchDownload(win);
+    await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+    await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+    await waitFor(()=>!el(win,'#preview-wrap').hidden && el(win,'#preview-canvas').width>0, 8000);
+    const pad=el(win,'#sig-pad'); const r=pad.getBoundingClientRect();
+    const PE=win.PointerEvent||win.MouseEvent;
+    const fire=(el2,type,x,y)=>el2.dispatchEvent(new PE(type,{bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:7,button:0}));
+    fire(pad,'pointerdown', r.left+r.width*0.2, r.top+r.height*0.5);
+    for(let i=1;i<=8;i++) fire(pad,'pointermove', r.left+r.width*(0.2+i*0.07), r.top+r.height*(0.5+Math.sin(i*1.2)*0.18));
+    fire(pad,'pointerup', r.left+r.width*0.76, r.top+r.height*0.5);
+    await sleep(200);
+    const ov=el(win,'#sig-overlay'); const orr=ov.getBoundingClientRect();
+    fire(ov,'pointerdown', orr.left+orr.width/2, orr.top+orr.height/2);
+    fire(ov,'pointermove', orr.left+orr.width/2-80, orr.top+orr.height/2-60);
+    fire(ov,'pointerup', orr.left+orr.width/2-80, orr.top+orr.height/2-60);
+    await sleep(150);
+  },
+  'redact-box': async (win, doc) => {
+    await patchDownload(win);
+    await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+    await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+    await waitFor(()=>!el(win,'#preview-wrap').hidden && el(win,'#preview-canvas').width>0, 8000);
+    const stage=el(win,'#preview-stage'); const r=stage.getBoundingClientRect(); const PE=win.PointerEvent||win.MouseEvent;
+    const fire=(type,fx,fy)=>stage.dispatchEvent(new PE(type,{bubbles:true,cancelable:true,clientX:r.left+r.width*fx,clientY:r.top+r.height*fy,pointerId:9,button:0}));
+    fire('pointerdown',0.15,0.10); fire('pointermove',0.35,0.13); fire('pointermove',0.62,0.18); fire('pointerup',0.62,0.18);
+    await sleep(150);
+  },
+  'ocr-run': async (win, doc) => {
+    await patchDownload(win);
+    await addFiles(win, [{url:FX+'scan-ko.png', name:'scan-ko.png', type:'image/png'}]);
+    await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+    setVal(win,'#lang','kor+eng'); setVal(win,'#out-type','both');
+    doc.querySelector('#run').click(); await waitQueueDone(win, 180000); await sleep(400);
+  },
+  'watermark-run': async (win, doc) => {
+    await patchDownload(win);
+    await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+    await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+    setVal(win,'#text','대외비'); setVal(win,'#op','0.4');
+    doc.querySelector('#run').click(); await waitQueueDone(win, 60000); await sleep(300);
+  }
+};
+
+async function runShot(){
+  const p=new URLSearchParams(location.search);
+  const page=p.get('page')||'index.html';
+  const w=parseInt(p.get('w')||'1280',10), h=parseInt(p.get('h')||'900',10);
+  const prep=p.get('prep')||'';
+  const target=page==='pdf-ocr.html' ? '_qa_ocr_fresh.html' : page;
+  document.getElementById('out').style.display='none';
+  document.body.style.margin='0';
+  const f=await openPage(target, w, h);
+  f.style.cssText='display:block;border:0;width:'+w+'px;height:'+h+'px;position:relative;z-index:1';
+  document.getElementById('frames').style.cssText='position:static;opacity:1;pointer-events:auto;z-index:1;left:auto;top:auto';
+  const win=f.contentWindow, doc=f.contentDocument;
+  if(prep && SHOT_PREPS[prep]) await SHOT_PREPS[prep](win, doc);
+  const sel=p.get('sel');
+  if(sel){ const el2=doc.querySelector(sel); if(el2) el2.scrollIntoView({block:'start'}); await sleep(200); }
+  const y=parseInt(p.get('y')||'0',10); if(y) win.scrollTo(0,y);
+  await sleep(200);
+  document.title='SHOT-READY';
+}
+
 (async ()=>{
   try{
     const p=new URLSearchParams(location.search);
@@ -598,6 +675,7 @@ async function runFunc(only){
     if(mode==='layout') await runLayout();
     else if(mode==='func') await runFunc(only);
     else if(mode==='all'){ await runLayout(); await runFunc(only); }
+    else if(mode==='shot'){ await runShot(); }
   }catch(e){
     log('[fatal] '+(e && e.stack || e));
   }
