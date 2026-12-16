@@ -654,9 +654,57 @@ async function diagFont(){
   removeFrame(f);
 }
 
+async function diagFont2(){
+  const f = await openPage('text-to-pdf.html', 900, 700);
+  const win = f.contentWindow;
+  const out = {};
+  try {
+    const res = await fetch('assets/vendor/fonts/noto-sans-kr-subset.ttf');
+    const fb = new win.Uint8Array(await res.arrayBuffer());
+    const pw = await getPdfJsWin(win);
+    if (pw.pdfjsLib.GlobalWorkerOptions) pw.pdfjsLib.GlobalWorkerOptions.workerSrc = new pw.URL('assets/vendor/pdf.worker.min.js?v=19', pw.location.href).href;
+    const S = '이것은 아주 긴 한 줄 테스트입니다. TXT 변환 테스트 123';
+    async function build(mode) {
+      try {
+        const doc = await win.PDFLib.PDFDocument.create();
+        doc.registerFontkit(win.fontkit);
+        const font = await doc.embedFont(fb.slice(0), { subset: mode !== 'B' });
+        const page = doc.addPage();
+        if (mode === 'B') {
+          let x = 46; const size = 11;
+          S.split(/(\s+)/).forEach(function (tok) {
+            if (!tok) return;
+            page.drawText(tok, { x: x, y: 700, size: size, font: font });
+            x += font.widthOfTextAtSize(tok, size);
+          });
+          page.drawText('가나다', { x: 46, y: 650, size: 11, font: font });
+        } else {
+          page.drawText(S, { x: 46, y: 700, size: 11, font: font });
+        }
+        const bytes = await doc.save();
+        const blob = new win.Blob([bytes], { type: 'application/pdf' });
+        const pdf = await pw.pdfjsLib.getDocument({ data: new pw.Uint8Array(await blob.arrayBuffer()) }).promise;
+        const p = await pdf.getPage(1); const vp = p.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas'); canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+        const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await p.render({ canvasContext: ctx, viewport: vp }).promise;
+        const img = ctx.getImageData(0, 80, canvas.width, 120).data; let dark = 0, maxX = 0;
+        for (let py = 0; py < 120; py++) for (let px = 0; px < canvas.width; px++) { const i = (py * canvas.width + px) * 4; if (img[i] < 160) { dark++; if (px > maxX) maxX = px; } }
+        const tc = await p.getTextContent();
+        const raw = tc.items.map(it => it.str || '').join('');
+        out[mode] = { size: bytes.length, dark: dark, maxX: maxX, canvasW: canvas.width, raw: raw.slice(0, 90), codes: Array.from(raw.slice(14, 28)).map(c => c.codePointAt(0).toString(16)).join(' ') };
+        pdf.destroy();
+      } catch (e) { out[mode] = { err: String(e && e.stack || e).slice(0, 300) }; }
+    }
+    await build('A'); await build('B'); await build('C');
+  } catch (e) { out.err = String(e && e.stack || e); }
+  window.__qaOut.results = out;
+  removeFrame(f);
+}
+
 (async function(){
   try {
-    if (params.get('mode') === 'diagfont') { await diagFont(); finish(); return; } else if (params.get('demo')) { await startDemo(params.get('demo'), parseInt(params.get('w') || '1280', 10)); finish(); return; }
+    if (params.get('mode') === 'diagfont2') { await diagFont2(); finish(); return; } else if (params.get('mode') === 'diagfont') { await diagFont(); finish(); return; } else if (params.get('demo')) { await startDemo(params.get('demo'), parseInt(params.get('w') || '1280', 10)); finish(); return; }
     const mode = params.get('mode') || 'layout';
     if (mode === 'layout') await runLayout();
     else if (mode === 'func') await runFunc();
