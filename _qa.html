@@ -202,7 +202,7 @@ function dlSummary(win){
 }
 async function pdfInfo(win, blob){
   const buf=await blob.arrayBuffer();
-  const doc=await win.PDFLib.PDFDocument.load(new Uint8Array(buf.slice(0)),{ignoreEncryption:true, updateMetadata:false});
+  const doc=await win.PDFLib.PDFDocument.load(new win.Uint8Array(buf.slice(0)),{ignoreEncryption:true, updateMetadata:false});
   const pages=doc.getPages().map(p=>({rot:p.getRotation().angle, w:Math.round(p.getWidth()), h:Math.round(p.getHeight())}));
   let title, author, creator, subject;
   try{ title=doc.getTitle(); }catch(e){}
@@ -214,7 +214,7 @@ async function pdfInfo(win, blob){
 async function pdfText(win, blob){
   if(win.pdfjsLib) win.pdfjsLib.GlobalWorkerOptions.workerSrc = new win.URL('assets/vendor/pdf.worker.min.js?v=18', win.location.href).href;
   const buf=await blob.arrayBuffer();
-  const pdf=await win.pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  const pdf=await win.pdfjsLib.getDocument({data:new win.Uint8Array(buf.slice(0))}).promise;
   let text='';
   for(let i=1;i<=pdf.numPages;i++){
     const page=await pdf.getPage(i); const tc=await page.getTextContent();
@@ -224,7 +224,7 @@ async function pdfText(win, blob){
   return text;
 }
 async function zipEntries(win, blob){
-  const data=new Uint8Array(await blob.arrayBuffer());
+  const data=new win.Uint8Array(await blob.arrayBuffer());
   return win.fflate.unzipSync(data);
 }
 function el(win, sel){ return win.document.querySelector(sel); }
@@ -326,7 +326,7 @@ FUNC_TESTS.push(['pdf-watermark','pdf-watermark.html', async (win, doc)=>{
   await sleep(300);
   const dl=win.__dl[0];
   const info=await pdfInfo(win, dl.blob);
-  const buf=new Uint8Array(await dl.blob.arrayBuffer());
+  const buf=new win.Uint8Array(await dl.blob.arrayBuffer());
   const raw=new TextDecoder('latin1').decode(buf);
   const hasImage = /\/Subtype\s*\/Image/.test(raw);
   return {ok: dl.name==='report.pdf' && info.pageCount===3 && hasImage && dl.size>15000, dlName:dl.name, size:dl.size, hasImage, info, notes:rowNotes(win)};
@@ -351,7 +351,7 @@ FUNC_TESTS.push(['pdf-metadata','pdf-metadata.html', async (win, doc)=>{
   await sleep(300);
   const dl=win.__dl[0];
   const info=await pdfInfo(win, dl.blob);
-  const raw=new TextDecoder('utf-8').decode(new Uint8Array(await dl.blob.arrayBuffer()));
+  const raw=new TextDecoder('utf-8').decode(new win.Uint8Array(await dl.blob.arrayBuffer()));
   const leftover=['테스트 제목','홍길동','FileFeather QA Generator'].filter(s=>raw.indexOf(s)>=0);
   const notes=rowNotes(win);
   return {ok: dl.name==='report.pdf' && info.pageCount===3 && !info.title && !info.author && !info.creator && leftover.length===0 && notes.join(' ').indexOf('0건')>=0, dlName:dl.name, info, leftover, notes};
@@ -383,7 +383,7 @@ FUNC_TESTS.push(['pdf-sign','pdf-sign.html', async (win, doc)=>{
   await sleep(300);
   const dl=win.__dl[0];
   const info=await pdfInfo(win, dl.blob);
-  const raw=new TextDecoder('latin1').decode(new Uint8Array(await dl.blob.arrayBuffer()));
+  const raw=new TextDecoder('latin1').decode(new win.Uint8Array(await dl.blob.arrayBuffer()));
   const hasImage=/\/Subtype\s*\/Image/.test(raw);
   return {ok: dl.name==='report.pdf' && info.pageCount===3 && afterDraw.hidden===false && afterDraw.hasSrc && hasImage, dlName:dl.name, afterDraw, moved, hasImage, info, notes:rowNotes(win)};
 }]);
@@ -408,7 +408,7 @@ FUNC_TESTS.push(['pdf-redact','pdf-redact.html', async (win, doc)=>{
   // 출력 PDF 1페이지를 그려 박스 위치 픽셀이 검은지 확인
   win.pdfjsLib.GlobalWorkerOptions.workerSrc = new win.URL('assets/vendor/pdf.worker.min.js?v=18', win.location.href).href;
   const buf=await dl.blob.arrayBuffer();
-  const pdf=await win.pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  const pdf=await win.pdfjsLib.getDocument({data:new win.Uint8Array(buf.slice(0))}).promise;
   const page=await pdf.getPage(1); const vp=page.getViewport({scale:1});
   const c=win.document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
