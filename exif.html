@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제(무료) | ImgFeather</title>
+<title>EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제(무료) | FileFeather</title>
 <meta name="description" content="사진에 숨은 GPS 위치·카메라 기종·촬영 시각을 브라우저에서 지웁니다. 올리면 무엇이 들어 있는지 먼저 보여 주고, 처리한 결과를 다시 스캔해 메타데이터 0건인지 확인합니다. ZIP 일괄·폴더 구조 유지.">
 <link rel="canonical" href="https://doowoki1.github.io/img-studio/exif.html">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ImgFeather">
-<meta property="og:title" content="EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제 | ImgFeather">
+<meta property="og:site_name" content="FileFeather">
+<meta property="og:title" content="EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제 | FileFeather">
 <meta property="og:description" content="GPS 위치·카메라 기종·촬영 시각을 지우고 메타데이터 0건을 재확인합니다. ZIP 일괄 처리.">
 <meta property="og:url" content="https://doowoki1.github.io/img-studio/exif.html">
-<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=17">
-<meta property="og:image:alt" content="ImgFeather — EXIF 메타데이터 제거">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=18">
+<meta property="og:image:alt" content="FileFeather — EXIF 메타데이터 제거">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,34 +68,23 @@
 </script>
 </head>
 <body>
-<div class="topline"><div class="wrap"><span>사진이 서버로 전송되지 않습니다</span><span class="dot" aria-hidden="true">·</span><span class="opt-hide">설치·회원가입 없음</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">목표 용량 <b>100KB · 200KB · 500KB · 1MB</b></span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">제출용 파이프라인 · 13개 도구</span></div></div>
+<div class="topline"><div class="wrap"><span>파일이 서버로 전송되지 않습니다</span><span class="dot" aria-hidden="true">·</span><span class="opt-hide">설치·회원가입 없음</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">이미지 · PDF 도구 <b>24종</b></span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">ZIP 일괄 처리 · 무료</span></div></div>
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="brand" href="./">
       <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
-      ImgFeather <small>이미지 도구</small>
+      FileFeather <small>이미지 · PDF 도구</small>
     </a>
     <nav class="nav-links" aria-label="도구 메뉴">
-      <a href="pipeline.html" class="nav-primary">파이프라인</a>
-      <a href="compress.html">압축</a>
-      <a href="resize.html">리사이즈</a>
-      <a href="crop.html">자르기</a>
-      <a href="convert.html">변환</a>
-      <a href="watermark.html">워터마크</a>
-      <a href="heic.html">HEIC</a>
-      <a href="white-bg.html">흰배경</a>
-      <a href="to-pdf.html">사진PDF</a>
-      <a href="exif.html" aria-current="page">EXIF</a>
-      <a href="rotate.html">회전</a>
-      <a href="merge.html">합치기</a>
-      <a href="pdf-to-img.html">PDF→IMG</a>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">이미지 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title">이미지 도구</p><div class="dd-grid"><a href="compress.html">이미지 압축</a><a href="resize.html">크기 조절</a><a href="crop.html">자르기</a><a href="convert.html">포맷 변환</a><a href="watermark.html">워터마크</a><a href="heic.html">HEIC 변환</a><a href="white-bg.html">흰 배경 제거</a><a href="exif.html" aria-current="page">EXIF 제거</a><a href="rotate.html">회전·뒤집기</a><a href="merge.html">이미지 합치기</a><a href="to-pdf.html">사진 → PDF</a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDF 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title">PDF 도구</p><div class="dd-grid"><a href="pdf-merge.html">PDF 합치기</a><a href="pdf-split.html">PDF 나누기</a><a href="pdf-compress.html">PDF 압축</a><a href="pdf-rotate.html">PDF 회전</a><a href="pdf-delete.html">페이지 삭제</a><a href="pdf-watermark.html">PDF 워터마크</a><a href="pdf-page-number.html">페이지 번호</a><a href="pdf-metadata.html">PDF 메타데이터 제거</a><a href="pdf-sign.html">서명 넣기</a><a href="pdf-redact.html">개인정보 가리기</a><a href="pdf-ocr.html">OCR 문자 인식</a><a href="pdf-text.html">텍스트 추출</a><a href="pdf-to-img.html">PDF → 이미지</a></div></div></div>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <div class="page-head">
-    <p class="crumbs"><a href="./">ImgFeather</a> › EXIF 제거</p>
+    <p class="crumbs"><a href="./">FileFeather</a> › EXIF 제거</p>
     <h1>EXIF 메타데이터 제거</h1>
     <p>사진 한 장에는 촬영 장소와 기기 정보가 함께 저장됩니다. 올리면 무엇이 들어 있는지 먼저 보여 주고, 다시 인코딩해 지운 뒤 결과에서 0건인지 확인합니다.</p>
   </div>
@@ -190,22 +179,13 @@
 <footer class="site-footer">
   <div class="wrap foot-inner">
     <div class="foot-row">
-      <p style="margin:0">© 2026 ImgFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
-            <nav class="foot-links" aria-label="바닥글 메뉴">
-        <a href="pipeline.html">제출용 파이프라인</a>
-        <a href="compress.html">이미지 압축</a>
-        <a href="resize.html">크기 조절</a>
-        <a href="crop.html">자르기</a>
-        <a href="convert.html">포맷 변환</a>
-        <a href="watermark.html">워터마크</a>
-        <a href="heic.html">HEIC 변환</a>
-        <a href="white-bg.html">흰 배경 제거</a>
-        <a href="to-pdf.html">사진 PDF</a>
-        <a href="exif.html">EXIF 제거</a>
-        <a href="rotate.html">회전·뒤집기</a>
-        <a href="merge.html">이미지 합치기</a>
-        <a href="pdf-to-img.html">PDF → 이미지</a>
-      </nav>
+      <p style="margin:0">© 2026 FileFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+      <div class="foot-cols">
+        <div class="foot-col"><p class="foot-title">이미지 도구</p>
+          <nav class="foot-links" aria-label="이미지 도구"><a href="compress.html">이미지 압축</a><a href="resize.html">크기 조절</a><a href="crop.html">자르기</a><a href="convert.html">포맷 변환</a><a href="watermark.html">워터마크</a><a href="heic.html">HEIC 변환</a><a href="white-bg.html">흰 배경 제거</a><a href="exif.html">EXIF 제거</a><a href="rotate.html">회전·뒤집기</a><a href="merge.html">이미지 합치기</a><a href="to-pdf.html">사진 → PDF</a></nav></div>
+        <div class="foot-col"><p class="foot-title">PDF 도구</p>
+          <nav class="foot-links" aria-label="PDF 도구"><a href="pdf-merge.html">PDF 합치기</a><a href="pdf-split.html">PDF 나누기</a><a href="pdf-compress.html">PDF 압축</a><a href="pdf-rotate.html">PDF 회전</a><a href="pdf-delete.html">페이지 삭제</a><a href="pdf-watermark.html">PDF 워터마크</a><a href="pdf-page-number.html">페이지 번호</a><a href="pdf-metadata.html">PDF 메타데이터 제거</a><a href="pdf-sign.html">서명 넣기</a><a href="pdf-redact.html">개인정보 가리기</a><a href="pdf-ocr.html">OCR 문자 인식</a><a href="pdf-text.html">텍스트 추출</a><a href="pdf-to-img.html">PDF → 이미지</a></nav></div>
+      </div>
     </div>
     <nav class="foot-links foot-legal" aria-label="정책 메뉴">
       <a href="privacy.html">개인정보처리방침</a>
@@ -216,10 +196,10 @@
     </nav>
   </div>
 </footer>
-
-<script src="assets/vendor/fflate.min.js?v=17"></script>
-<script src="assets/i18n.js?v=17"></script>
-<script src="assets/common.js?v=17"></script>
-<script src="assets/exif.js?v=17"></script>
+<script src="assets/vendor/fflate.min.js?v=18"></script>
+<script src="assets/i18n.js?v=18"></script>
+<script src="assets/common.js?v=18"></script>
+<script src="assets/exif.js?v=18"></script>
+<script src="assets/nav.js?v=18"></script>
 </body>
 </html>

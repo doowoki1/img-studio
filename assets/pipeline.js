@@ -1,4 +1,4 @@
-/* ImgFeather — 제출용 파이프라인
+/* FileFeather — 제출용 파이프라인
    1) 리사이즈(긴 변 최대) → 2) 목표 용량 압축(품질 이진 탐색) → 3) EXIF 메타데이터 제거
    Canvas 재인코딩만으로 결과를 만들기 때문에 메타데이터는 파일에 남지 않는다.
    처리 후 결과 파일을 다시 검사해 남은 흔적이 0건인지 화면에 표시한다. */
@@ -635,7 +635,7 @@
           return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob };
         });
         const zipBlob = await I.buildZip(entries);
-        I.downloadBlob(zipBlob, 'imgfeather-submit.zip');
+        I.downloadBlob(zipBlob, 'filefeather-submit.zip');
         I.toast(t('common.zip.created'));
       } catch (err) {
         I.toast(t('common.zip.failedDetail', { error: err && err.message ? err.message : err }), true);

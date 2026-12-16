@@ -130,5 +130,18 @@
     });
   }
 
+  /* 도구 탭: 전체 / 이미지 도구 / PDF 도구 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tool-panel[data-panel]'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var mode = tab.dataset.tab;
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+      panels.forEach(function (panel) {
+        panel.hidden = !(mode === 'all' || panel.dataset.panel === mode);
+      });
+    });
+  });
+
   render();
 })();

@@ -345,7 +345,7 @@
       const used = {};
       const entries = done.map(function (x) { return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob }; });
       const zipBlob = await I.buildZip(entries);
-      I.downloadBlob(zipBlob, 'imgfeather-resized.zip');
+      I.downloadBlob(zipBlob, 'filefeather-resized.zip');
       I.toast(t('common.zip.created'));
     } catch (err) {
       I.toast(t('common.zip.failed'), true);

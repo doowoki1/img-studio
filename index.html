@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ImgFeather — 서류 제출용 사진 파이프라인 · 100KB·200KB 압축 · ZIP 일괄 처리</title>
-<meta name="description" content="제출처가 정한 규격(200KB 이하·1200px 이하)에 맞춰 리사이즈 → 목표 용량 압축 → EXIF 제거를 한 번에 끝내는 제출용 파이프라인. ZIP 통째 일괄 처리와 폴더 구조 유지, 도장·서명 투명화, HEIC 변환, 사진 PDF까지. 사진이 서버로 전송되지 않고 내 기기 브라우저에서 처리됩니다.">
+<title>FileFeather — 이미지·PDF 도구 24종 · 서버 전송 없는 무료 파일 도구</title>
+<meta name="description" content="이미지 압축·자르기·변환·HEIC·EXIF 제거부터 PDF 합치기·나누기·압축·서명·개인정보 가리기·OCR·텍스트 추출까지 24종 도구를 한 곳에서. 사진과 PDF는 서버로 전송되지 않고 내 기기 브라우저 안에서만 처리됩니다.">
 <link rel="canonical" href="https://doowoki1.github.io/img-studio/">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ImgFeather">
-<meta property="og:title" content="ImgFeather — 제출용 사진 파이프라인 · 목표 용량 압축">
-<meta property="og:description" content="리사이즈 → 목표 용량(100KB·200KB·500KB) 압축 → EXIF 제거를 한 흐름으로. ZIP 통째 일괄 처리, 도장·서명 투명화, 사진 PDF. 브라우저에서 바로.">
+<meta property="og:site_name" content="FileFeather">
+<meta property="og:title" content="FileFeather — 이미지·PDF 도구 24종 · 서버 전송 없는 무료 파일 도구">
+<meta property="og:description" content="이미지 압축·자르기·변환부터 PDF 합치기·나누기·서명·OCR까지 24종. ZIP 일괄 처리, 브라우저에서 바로, 서버 전송 없음.">
 <meta property="og:url" content="https://doowoki1.github.io/img-studio/">
-<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=17">
-<meta property="og:image:alt" content="ImgFeather — 제출용 사진 파이프라인과 이미지 도구">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=18">
+<meta property="og:image:alt" content="FileFeather — 이미지·PDF 도구 24종과 제출용 파이프라인">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ImgFeather — 제출용 사진 파이프라인 · 목표 용량 압축">
-<meta name="twitter:description" content="리사이즈 → 200KB 압축 → EXIF 제거를 한 번에. ZIP 일괄 처리, 도장·서명 투명화, 사진 PDF.">
-<meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=17">
+<meta name="twitter:title" content="FileFeather — 이미지·PDF 도구 24종">
+<meta name="twitter:description" content="이미지 12종 + PDF 12종 도구를 한 곳에서. ZIP 일괄 처리, 서버 전송 없음.">
+<meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=18">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,26 +30,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "제출처에서 '200KB 이하, 긴 변 1200px 이하'라고 하면 어떻게 맞추나요?",
+      "name": "이미지와 PDF 도구는 모두 무료인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "제출용 파이프라인에서 '이력서·관공서 200KB 이하(최대 1200px)' 프리셋을 누르면 긴 변 1200px로 줄인 뒤 결과가 200KB 이하가 되도록 품질을 자동으로 맞춥니다. 목표를 지키기 위해 해상도를 더 줄인 경우 결과 목록에 최종 크기가 표시됩니다."
+        "text": "네. FileFeather의 이미지 도구 10종, 사진↔PDF 변환 2종, PDF 도구 12종을 회원가입이나 설치 없이 무료로 쓸 수 있습니다. 하루 횟수나 용량 제한도 없습니다."
       }
     },
     {
       "@type": "Question",
-      "name": "사진의 위치·촬영정보(EXIF)도 지워지나요?",
+      "name": "파일이 서버로 전송되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "파이프라인의 3단계에서 자동으로 지워집니다. 결과 이미지는 브라우저 Canvas로 새로 인코딩되므로 GPS 좌표, 카메라 기종, 촬영 시각, XMP 같은 메타데이터가 파일에 남지 않습니다. 처리 전후의 메타데이터 상태와 파일 크기를 결과 목록에서 함께 보여 드립니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "정말 사진이 서버로 전송되지 않나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 이 사이트는 정적 페이지이고 이미지 처리는 모두 브라우저의 Canvas API로 실행됩니다. 파일이 네트워크로 나가는 코드가 없습니다. 첫 화면에서 도구로 사진을 넘길 때도 브라우저 안의 저장소(IndexedDB)만 씁니다. ZIP 해제·HEIC 해독·PDF 생성 라이브러리도 이 사이트에서 직접 내려받아 쓰므로 사진을 외부로 보내지 않습니다."
+        "text": "아니요. 이미지는 브라우저의 Canvas API로, PDF는 사이트에 함께 둔 pdf-lib·pdf.js·Tesseract.js로 처리합니다. 파일이 네트워크로 나가는 코드가 없고, 첫 화면에서 도구로 파일을 넘길 때도 브라우저 안의 저장소(IndexedDB)만 씁니다."
       }
     },
     {
@@ -57,15 +49,31 @@
       "name": "ZIP 파일을 올려도 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "됩니다. 업로드 박스에 .zip을 올리면 브라우저에서 압축을 풀어 안쪽 이미지를 모두 목록에 넣습니다(하위 폴더 포함, __MACOSX·숨김 파일 제외). 결과를 ZIP으로 받을 때는 원래 폴더 구조를 그대로 유지하므로, 제출처가 요구하는 폴더 이름을 바꾸지 않아도 됩니다."
+        "text": "됩니다. 업로드 박스에 .zip을 올리면 브라우저에서 압축을 풀어 안쪽 파일을 모두 목록에 넣습니다(하위 폴더 포함, __MACOSX·숨김 파일 제외). 결과를 ZIP으로 받을 때는 원래 폴더 구조를 그대로 유지하고, ZIP 이름은 filefeather-로 시작합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "스캔한 도장·서명의 흰 배경을 투명하게 만들 수 있나요?",
+      "name": "제출처에서 '200KB 이하, 긴 변 1200px 이하'라고 하면 어떻게 맞추나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "흰 배경 제거 도구에서 스캔한 도장·서명 이미지를 올리고 오차 값을 조절하면 배경이 투명한 PNG로 바뀝니다. 계약서·신청서 양식에 얹어 쓸 때 배경 사각형이 남지 않습니다."
+        "text": "첫 화면 아래 부가 도구 영역의 제출용 파이프라인에서 '이력서·관공서 200KB 이하(최대 1200px)' 프리셋을 누르면 긴 변 1200px로 줄인 뒤 결과가 200KB 이하가 되도록 품질을 자동으로 맞춥니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진의 위치·촬영정보(EXIF)도 지워지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EXIF 제거 도구나 제출용 파이프라인에서 지워집니다. 결과 이미지는 Canvas로 새로 인코딩되므로 GPS 좌표, 카메라 기종, 촬영 시각, XMP 같은 메타데이터가 남지 않습니다. PDF는 PDF 메타데이터 제거 도구로 제목·작성자·XMP를 지울 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과 파일 이름은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원본 파일 이름을 그대로 유지합니다. 형식이 바뀔 때만 확장자를 바꿉니다(예: photo.jpg → photo.png, 보고서.pdf → 보고서.txt). 결과가 여러 개면 filefeather-로 시작하는 이름의 ZIP 하나로 받습니다."
       }
     },
     {
@@ -73,7 +81,7 @@
       "name": "아이폰에서 찍은 HEIC 사진은 왜 안 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HEIC는 애플 전용 형식이라 브라우저가 바로 열지 못합니다. HEIC 변환 도구에서 JPG나 PNG로 바꾼 뒤 사용하세요. 아이폰 설정 > 카메라 > 포맷에서 '높은 호환성'을 고르면 이후 사진이 JPG로 저장됩니다."
+        "text": "HEIC는 애플 전용 형식이라 브라우저가 바로 열지 못합니다. HEIC 변환 도구에서 JPG나 PNG로 바꾼 뒤 사용하세요. 아이폰 설정 > 카메라 > 포맷에서 ‘높은 호환성’을 고르면 이후 사진이 JPG로 저장됩니다."
       }
     }
   ]
@@ -83,88 +91,217 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "ImgFeather",
-  "alternateName": ["이미지페더", "ImgFeather Image Tools"],
+  "name": "FileFeather",
+  "alternateName": [
+    "파일페더",
+    "FileFeather Image & PDF Tools"
+  ],
   "url": "https://doowoki1.github.io/img-studio/",
   "inLanguage": "ko",
-  "description": "제출용 사진 파이프라인(리사이즈·목표 용량 압축·EXIF 제거)과 이미지 압축, 크기 조절, 자르기, 포맷 변환, 워터마크, HEIC 변환, 흰 배경 제거, 사진 PDF, EXIF 제거, 회전·뒤집기, 이미지 합치기, PDF → 이미지를 브라우저에서 무료로 처리하는 도구 모음"
+  "description": "이미지 압축·리사이즈·자르기·포맷 변환·워터마크·HEIC 변환·흰 배경 제거·EXIF 제거·회전·합치기와 PDF 합치기·나누기·압축·회전·페이지 삭제·워터마크·페이지 번호·메타데이터 제거·서명·개인정보 가리기·OCR·텍스트 추출, 사진↔PDF 변환을 브라우저에서 무료로 처리하는 도구 모음"
 }
 </script>
 </head>
 <body>
-<div class="topline"><div class="wrap"><span>사진이 서버로 전송되지 않습니다</span><span class="dot" aria-hidden="true">·</span><span class="opt-hide">설치·회원가입 없음</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">목표 용량 <b>100KB · 200KB · 500KB · 1MB</b></span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">제출용 파이프라인 · 13개 도구</span></div></div>
+<div class="topline"><div class="wrap"><span>파일이 서버로 전송되지 않습니다</span><span class="dot" aria-hidden="true">·</span><span class="opt-hide">설치·회원가입 없음</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">이미지 · PDF 도구 <b>24종</b></span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">ZIP 일괄 처리 · 무료</span></div></div>
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="brand" href="./">
       <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
-      ImgFeather <small>이미지 도구</small>
+      FileFeather <small>이미지 · PDF 도구</small>
     </a>
     <nav class="nav-links" aria-label="도구 메뉴">
-      <a href="pipeline.html" class="nav-primary">파이프라인</a>
-      <a href="compress.html">압축</a>
-      <a href="resize.html">리사이즈</a>
-      <a href="crop.html">자르기</a>
-      <a href="convert.html">변환</a>
-      <a href="watermark.html">워터마크</a>
-      <a href="heic.html">HEIC</a>
-      <a href="white-bg.html">흰배경</a>
-      <a href="to-pdf.html">사진PDF</a>
-      <a href="exif.html">EXIF</a>
-      <a href="rotate.html">회전</a>
-      <a href="merge.html">합치기</a>
-      <a href="pdf-to-img.html">PDF→IMG</a>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">이미지 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title">이미지 도구</p><div class="dd-grid"><a href="compress.html">이미지 압축</a><a href="resize.html">크기 조절</a><a href="crop.html">자르기</a><a href="convert.html">포맷 변환</a><a href="watermark.html">워터마크</a><a href="heic.html">HEIC 변환</a><a href="white-bg.html">흰 배경 제거</a><a href="exif.html">EXIF 제거</a><a href="rotate.html">회전·뒤집기</a><a href="merge.html">이미지 합치기</a><a href="to-pdf.html">사진 → PDF</a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDF 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title">PDF 도구</p><div class="dd-grid"><a href="pdf-merge.html">PDF 합치기</a><a href="pdf-split.html">PDF 나누기</a><a href="pdf-compress.html">PDF 압축</a><a href="pdf-rotate.html">PDF 회전</a><a href="pdf-delete.html">페이지 삭제</a><a href="pdf-watermark.html">PDF 워터마크</a><a href="pdf-page-number.html">페이지 번호</a><a href="pdf-metadata.html">PDF 메타데이터 제거</a><a href="pdf-sign.html">서명 넣기</a><a href="pdf-redact.html">개인정보 가리기</a><a href="pdf-ocr.html">OCR 문자 인식</a><a href="pdf-text.html">텍스트 추출</a><a href="pdf-to-img.html">PDF → 이미지</a></div></div></div>
     </nav>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-
-    <section class="hero2">
-      <div class="hero-copy">
-        <p class="eyebrow">ImgFeather Workbench</p>
-        <h1>서류에 올릴 사진,<br><em>한 번의 흐름</em>으로 끝냅니다</h1>
-        <p class="lead">리사이즈 → 목표 용량 압축 → EXIF 제거를 한 화면에서 이어 붙였습니다. 제출처가 정한 <b>200KB 이하 · 1200px 이하</b> 같은 규격에 맞춰, 여러 장을 ZIP째 넣고 ZIP째 받으세요. 사진은 서버를 거치지 않고 내 기기 브라우저 안에서만 처리됩니다.</p>
-        <ul class="hero-badges">
-          <li>100KB · 200KB · 500KB</li>
-          <li>ZIP 통째 일괄 처리</li>
-          <li>EXIF 자동 제거</li>
-          <li>서버 전송 없음</li>
-        </ul>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="pipeline.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M4 12h6M4 18h9"/><path d="M17 8v10M17 18l3-3M17 18l-3-3"/></svg>
-            제출용 파이프라인 시작
-          </a>
-          <a class="btn btn-ghost btn-lg" href="compress.html">이미지 압축만</a>
-          <p class="note">설치·회원가입 없음 · 결과는 바로 다운로드</p>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-label="파이프라인 흐름 예시">
-        <div class="hv-head"><b>PIPELINE</b><span>3 STEPS · 1 PASS</span></div>
-        <div class="flow">
-          <div class="flow-step">
-            <span class="fs-num">01</span>
-            <span class="fs-body"><b>리사이즈</b><span>긴 변 최대 1200px · 비율 유지</span></span>
-          </div>
-          <div class="flow-arrow"><i></i><span>▼</span></div>
-          <div class="flow-step">
-            <span class="fs-num">02</span>
-            <span class="fs-body"><b>목표 용량 압축</b><span>200KB 이하로 품질 자동 탐색</span></span>
-          </div>
-          <div class="flow-arrow"><i></i><span>▼</span></div>
-          <div class="flow-step">
-            <span class="fs-num">03</span>
-            <span class="fs-body"><b>EXIF 제거</b><span>GPS · 기종 · 촬영시각 삭제</span></span>
-          </div>
-        </div>
-        <p class="flow-out"><b>OUT</b> — photo-200kb.jpg · 1,842KB → 196KB · 메타데이터 0건<br><b>ZIP</b> — 폴더 구조 그대로 imgfeather-submit.zip</p>
-      </div>
+    <section class="hero-compact">
+      <p class="eyebrow">FileFeather Workbench</p>
+      <h1>이미지와 PDF, 필요한 도구를 <em>바로</em> 꺼내 씁니다</h1>
+      <p class="lead">압축·자르기·변환부터 PDF 합치기·나누기·서명·OCR까지 24종. 사진과 PDF는 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+      <ul class="hero-badges">
+        <li>이미지 도구 10종</li>
+        <li>사진 ↔ PDF 2종</li>
+        <li>PDF 도구 12종</li>
+        <li>서버 전송 없음</li>
+      </ul>
     </section>
 
-    <section class="quick" aria-labelledby="quick-title">
-      <h2 id="quick-title" class="sr-only">사진 올려서 바로 시작하기</h2>
+    <section class="tools-main" aria-labelledby="tools-title">
+      <div class="tools-head">
+        <h2 id="tools-title"><span class="n">01</span>도구</h2>
+        <div class="tabs" role="tablist" aria-label="도구 분류">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-tab="all">전체</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="image">이미지 도구</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pdf">PDF 도구</button>
+        </div>
+      </div>
+      <div class="tool-panel" data-panel="image">
+        <p class="group-title">이미지 도구 <span class="cnt">11</span></p>
+        <div class="tool-grid-home">
+            <a class="tool-card" href="compress.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span>
+              <h3>이미지 압축</h3>
+              <p>품질 조절 또는 <b>100KB·200KB·500KB 목표 용량</b> 맞춤. 여러 장을 ZIP으로 받으세요.</p>
+              <span class="go">용량 줄이기 →</span>
+            </a>
+            <a class="tool-card" href="resize.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
+              <h3>크기 조절</h3>
+              <p>가로·세로 픽셀 지정 또는 25·50·75% 프리셋. 비율 고정으로 왜곡 없이 일괄 처리.</p>
+              <span class="go">리사이즈 →</span>
+            </a>
+            <a class="tool-card" href="crop.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span>
+              <h3>이미지 자르기</h3>
+              <p>드래그로 원하는 부분만 잘라냅니다. 1:1·4:3·16:9 비율, 90° 회전, 여러 장은 저장하면 다음 사진이 이어집니다.</p>
+              <span class="go">자르기 →</span>
+            </a>
+            <a class="tool-card" href="convert.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span>
+              <h3>포맷 변환</h3>
+              <p>JPG · PNG · WebP를 서로 바꿉니다. 투명 PNG를 JPG로 바꿀 때 배경색을 지정할 수 있습니다.</p>
+              <span class="go">포맷 바꾸기 →</span>
+            </a>
+            <a class="tool-card" href="watermark.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span>
+              <h3>워터마크 넣기</h3>
+              <p>문구 또는 로고 이미지로 워터마크를 넣습니다. 크기·색상·투명도·9개 위치·타일 반복.</p>
+              <span class="go">워터마크 넣기 →</span>
+            </a>
+            <a class="tool-card" href="heic.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+              <h3>HEIC 변환</h3>
+              <p>아이폰 HEIC·HEIF 사진을 JPG·PNG로. 여러 장과 ZIP을 한 번에 변환·다운로드.</p>
+              <span class="go">HEIC 바꾸기 →</span>
+            </a>
+            <a class="tool-card" href="white-bg.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span>
+              <h3>흰 배경 제거 · 도장/서명</h3>
+              <p>스캔한 도장·서명·로고의 흰 배경을 투명 PNG로. 신청서·계약서 양식에 얹어 쓰세요.</p>
+              <span class="go">투명하게 만들기 →</span>
+            </a>
+            <a class="tool-card" href="exif.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <h3>EXIF 제거</h3>
+              <p>GPS 위치·카메라 기종·촬영 시각을 지우고, 결과를 다시 스캔해 <b>메타데이터 0건</b>인지 확인합니다. ZIP 일괄.</p>
+              <span class="go">메타데이터 지우기 →</span>
+            </a>
+            <a class="tool-card" href="rotate.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span>
+              <h3>회전 · 뒤집기</h3>
+              <p>90° 왼쪽·오른쪽, 180°, 좌우·상하 반전. 미리보기로 확인하고 여러 장을 같은 각도로 한 번에.</p>
+              <span class="go">돌리고 뒤집기 →</span>
+            </a>
+            <a class="tool-card" href="merge.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span>
+              <h3>이미지 합치기</h3>
+              <p>가로·세로 이어붙이기와 2~4열 그리드. 간격·배경색을 정하고 순서를 바꿔 한 장으로 저장합니다.</p>
+              <span class="go">사진 합치기 →</span>
+            </a>
+            <a class="tool-card" href="to-pdf.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+              <h3>사진 → PDF</h3>
+              <p>여러 장의 사진이나 ZIP을 순서대로 한 파일 PDF로. A4 세로·가로·이미지 크기, 여백 선택.</p>
+              <span class="go">PDF 만들기 →</span>
+            </a>
+        </div>
+      </div>
+      <div class="tool-panel" data-panel="pdf">
+        <p class="group-title">PDF 도구 <span class="cnt">13</span></p>
+        <div class="tool-grid-home">
+            <a class="tool-card" href="pdf-merge.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span>
+              <h3>PDF 합치기</h3>
+              <p>여러 PDF를 순서대로 하나로 합칩니다. 순서 바꾸기와 ZIP 입력을 지원합니다.</p>
+              <span class="go">PDF 합치기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-split.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span>
+              <h3>PDF 나누기</h3>
+              <p>페이지 범위(<code>1-3, 5</code>)마다 또는 페이지마다 나누어 ZIP으로 받습니다.</p>
+              <span class="go">PDF 나누기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-compress.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span>
+              <h3>PDF 압축</h3>
+              <p>목표 용량(100KB·500KB·1MB 등)에 맞춰 PDF를 줄입니다. 여러 파일 일괄 처리.</p>
+              <span class="go">PDF 줄이기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-rotate.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span>
+              <h3>PDF 회전</h3>
+              <p>모든 페이지를 90°·180°·270° 돌립니다. 여러 PDF를 한 번에.</p>
+              <span class="go">PDF 돌리기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-delete.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span>
+              <h3>페이지 삭제</h3>
+              <p>필요 없는 페이지만 골라 지웁니다. 예: <code>2, 4-6</code>.</p>
+              <span class="go">페이지 지우기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-watermark.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span>
+              <h3>PDF 워터마크</h3>
+              <p>한글 문구도 되는 텍스트 워터마크를 대각선으로 넣습니다. 투명도·크기 선택.</p>
+              <span class="go">워터마크 넣기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-page-number.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span>
+              <h3>페이지 번호</h3>
+              <p>아래·위, 가운데·오른쪽에 페이지 번호를 넣습니다. 형식 3가지.</p>
+              <span class="go">번호 넣기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-metadata.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span>
+              <h3>PDF 메타데이터 제거</h3>
+              <p>제목·작성자·생성 프로그램 등 문서 정보와 XMP 메타데이터를 지웁니다.</p>
+              <span class="go">메타데이터 지우기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-sign.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span>
+              <h3>서명 넣기</h3>
+              <p>손으로 그린 서명을 미리보기에서 끌어 원하는 위치·페이지에 넣습니다.</p>
+              <span class="go">서명 넣기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-redact.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span>
+              <h3>개인정보 가리기</h3>
+              <p>검은 박스로 가리고 이미지로 평탄화해 가린 내용을 복원·검색할 수 없게 합니다.</p>
+              <span class="go">가리기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-ocr.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span>
+              <h3>OCR 문자 인식</h3>
+              <p>스캔 PDF·사진에서 한국어·영어 글자를 뽑아 txt 또는 검색 가능한 PDF로.</p>
+              <span class="go">글자 인식 →</span>
+            </a>
+            <a class="tool-card" href="pdf-text.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
+              <h3>텍스트 추출</h3>
+              <p>PDF의 글자를 페이지 구분과 함께 txt로 추출합니다.</p>
+              <span class="go">텍스트 뽑기 →</span>
+            </a>
+            <a class="tool-card" href="pdf-to-img.html">
+              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span>
+              <h3>PDF → 이미지</h3>
+              <p>PDF 페이지를 JPG·PNG·WebP로 꺼냅니다. 페이지 선택, 1x·2x 배율, ZIP 일괄 저장.</p>
+              <span class="go">PDF 꺼내기 →</span>
+            </a>
+        </div>
+      </div>
+      <p class="tools-note">도구를 누르면 바로 시작합니다. 여러 파일은 ZIP으로 받고, 결과 파일 이름은 원본 그대로 유지됩니다.</p>
+    </section>
+
+    <section class="quick quick-sec" aria-labelledby="quick-title">
+      <div class="sec-head">
+        <h2 id="quick-title"><span class="n">02</span>사진을 먼저 올리고 도구 고르기</h2>
+        <p>올린 사진을 고른 이미지 도구로 바로 넘겨 시작합니다</p>
+      </div>
       <div class="quick-card">
         <div class="drop drop-lg" id="home-drop" role="button" tabindex="0" aria-label="이미지 또는 ZIP 파일 선택">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
@@ -183,220 +320,60 @@
         <div class="tool-choose" id="home-choose" hidden>
           <p>올린 사진으로 무엇을 할까요? 고르면 그대로 넘어가 바로 시작됩니다.</p>
           <div class="opts" id="home-opts">
-            <button class="opt" type="button" data-tool="pipeline.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M4 12h6M4 18h9"/><path d="M17 8v10M17 18l3-3M17 18l-3-3"/></svg>
-              제출용 파이프라인
-            </button>
-            <button class="opt" type="button" data-tool="compress.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg>
-              압축
-            </button>
-            <button class="opt" type="button" data-tool="resize.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
-              리사이즈
-            </button>
-            <button class="opt" type="button" data-tool="crop.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg>
-              자르기
-            </button>
-            <button class="opt" type="button" data-tool="convert.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg>
-              변환
-            </button>
-            <button class="opt" type="button" data-tool="watermark.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg>
-              워터마크
-            </button>
-            <button class="opt" type="button" data-tool="heic.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg>
-              HEIC 변환
-            </button>
-            <button class="opt" type="button" data-tool="white-bg.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg>
-              흰 배경 제거
-            </button>
-            <button class="opt" type="button" data-tool="to-pdf.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-              사진 PDF
-            </button>
-            <button class="opt" type="button" data-tool="exif.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              EXIF 제거
-            </button>
-            <button class="opt" type="button" data-tool="rotate.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg>
-              회전 · 뒤집기
-            </button>
-            <button class="opt" type="button" data-tool="merge.html">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg>
-              이미지 합치기
-            </button>
+            <button class="opt" type="button" data-tool="compress.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg>이미지 압축</button>
+            <button class="opt" type="button" data-tool="resize.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크기 조절</button>
+            <button class="opt" type="button" data-tool="crop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg>이미지 자르기</button>
+            <button class="opt" type="button" data-tool="convert.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg>포맷 변환</button>
+            <button class="opt" type="button" data-tool="watermark.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg>워터마크 넣기</button>
+            <button class="opt" type="button" data-tool="heic.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg>HEIC 변환</button>
+            <button class="opt" type="button" data-tool="white-bg.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg>흰 배경 제거 · 도장/서명</button>
+            <button class="opt" type="button" data-tool="exif.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>EXIF 제거</button>
+            <button class="opt" type="button" data-tool="rotate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg>회전 · 뒤집기</button>
+            <button class="opt" type="button" data-tool="merge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg>이미지 합치기</button>
+            <button class="opt" type="button" data-tool="to-pdf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>사진 → PDF</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="pipe-title">
+    <section aria-labelledby="why-title" style="padding-top:22px">
       <div class="sec-head">
-        <h2 id="pipe-title"><span class="n">01</span>제출용 파이프라인</h2>
-        <p>설정 한 번으로 세 단계가 순서대로 이어집니다</p>
-      </div>
-      <div class="pipeline-spot">
-        <div class="spot-card">
-          <span class="spot-num">STEP 01</span>
-          <h3>리사이즈</h3>
-          <p>긴 변 최대 길이를 정하면 비율을 지켜 줄입니다. <code>1200px</code> <code>1000px</code> 같은 제출 규격에 맞춰 한 번에.</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-num">STEP 02</span>
-          <h3>목표 용량 압축</h3>
-          <p>품질을 자동으로 탐색해 <code>100KB</code> <code>200KB</code> <code>500KB</code> <code>1MB</code> 이하로 맞춥니다. 품질만으로 부족하면 해상도를 더 줄입니다.</p>
-        </div>
-        <div class="spot-card">
-          <span class="spot-num">STEP 03</span>
-          <h3>EXIF 제거</h3>
-          <p>GPS·카메라 기종·촬영 시각 같은 메타데이터를 지웁니다. 처리 전후 상태를 결과마다 보여 드립니다.</p>
-        </div>
-      </div>
-      <div class="spot-cta">
-        <p><b>프리셋</b> — 이력서·관공서 200KB 이하(최대 1200px) / 스마트스토어 1000×1000 / 초경량 웹 업로드 100KB 이하 / 사용자 지정</p>
-        <a class="btn btn-primary" href="pipeline.html">파이프라인 열기</a>
-      </div>
-    </section>
-
-    <section aria-labelledby="tools-title">
-      <div class="sec-head">
-        <h2 id="tools-title"><span class="n">02</span>도구</h2>
-        <p>한 가지만 필요할 때는 단독 도구로</p>
-      </div>
-
-      <div class="tool-groups">
-        <div class="tool-group">
-          <p class="group-title">제출 · 용량</p>
-          <div class="tool-grid-home">
-            <a class="tool-card is-primary" href="pipeline.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h6M4 18h9"/><path d="M17 8v10M17 18l3-3M17 18l-3-3"/></svg></span>
-              <h3>제출용 파이프라인</h3>
-              <p>리사이즈 · 목표 용량 압축 · EXIF 제거를 한 화면에서. 목적별 프리셋으로 원클릭 처리.</p>
-              <span class="go">한 번에 처리하기 →</span>
-            </a>
-            <a class="tool-card" href="compress.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span>
-              <h3>이미지 압축</h3>
-              <p>품질 조절 또는 <b>100KB·200KB·500KB 목표 용량</b> 맞춤. 여러 장을 ZIP으로 받으세요.</p>
-              <span class="go">용량 줄이기 →</span>
-            </a>
-            <a class="tool-card" href="resize.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
-              <h3>크기 조절</h3>
-              <p>가로·세로 픽셀을 직접 입력하거나 75%·50%·25% 축소로 줄입니다. 비율 고정으로 왜곡 없이 일괄 처리.</p>
-              <span class="go">리사이즈 →</span>
-            </a>
-            <a class="tool-card" href="crop.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span>
-              <h3>이미지 자르기</h3>
-              <p>드래그로 원하는 부분만 잘라냅니다. 1:1·4:3·16:9 비율 프리셋, 90° 회전, 여러 장은 저장하면 다음 사진이 이어집니다.</p>
-              <span class="go">자르기 →</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <p class="group-title">변환 · 문서 · 도장</p>
-          <div class="tool-grid-home">
-            <a class="tool-card" href="white-bg.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span>
-              <h3>흰 배경 제거 · 도장/서명</h3>
-              <p>스캔한 도장·서명·로고의 흰 배경을 투명 PNG로. 신청서·계약서 양식에 얹어 쓰세요.</p>
-              <span class="go">투명하게 만들기 →</span>
-            </a>
-            <a class="tool-card" href="to-pdf.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-              <h3>사진 → PDF</h3>
-              <p>여러 장의 사진을 순서대로 한 파일 PDF로. A4 세로·가로·이미지 크기, 여백 선택.</p>
-              <span class="go">PDF 만들기 →</span>
-            </a>
-            <a class="tool-card" href="convert.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span>
-              <h3>포맷 변환</h3>
-              <p>JPG · PNG · WebP를 서로 바꿉니다. 투명 PNG를 JPG로 바꿀 때 배경색을 지정할 수 있습니다.</p>
-              <span class="go">포맷 바꾸기 →</span>
-            </a>
-            <a class="tool-card" href="heic.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
-              <h3>HEIC 변환</h3>
-              <p>아이폰 HEIC·HEIF 사진을 JPG·PNG로. 여러 장과 ZIP을 한 번에 변환·다운로드.</p>
-              <span class="go">HEIC 바꾸기 →</span>
-            </a>
-            <a class="tool-card" href="watermark.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span>
-              <h3>워터마크 넣기</h3>
-              <p>문구 또는 로고 이미지로 워터마크를 넣습니다. 크기·색상·투명도·9개 위치·타일 반복.</p>
-              <span class="go">워터마크 넣기 →</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <p class="group-title">정리 · 추출</p>
-          <div class="tool-grid-home">
-            <a class="tool-card" href="exif.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-              <h3>EXIF 제거</h3>
-              <p>GPS 위치·카메라 기종·촬영 시각을 지우고, 결과를 다시 스캔해 <b>메타데이터 0건</b>인지 확인합니다. ZIP 일괄.</p>
-              <span class="go">메타데이터 지우기 →</span>
-            </a>
-            <a class="tool-card" href="rotate.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span>
-              <h3>회전 · 뒤집기</h3>
-              <p>90° 왼쪽·오른쪽, 180°, 좌우·상하 반전. 미리보기로 확인하고 여러 장을 같은 각도로 한 번에.</p>
-              <span class="go">돌리고 뒤집기 →</span>
-            </a>
-            <a class="tool-card" href="merge.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span>
-              <h3>이미지 합치기</h3>
-              <p>가로·세로 이어붙이기와 2~4열 그리드. 간격·배경색을 정하고 순서를 바꿔 한 장으로 저장합니다.</p>
-              <span class="go">사진 합치기 →</span>
-            </a>
-            <a class="tool-card" href="pdf-to-img.html">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-              <h3>PDF → 이미지</h3>
-              <p>PDF 페이지를 JPG·PNG·WebP로 꺼냅니다. 페이지 선택(1-3, 5), 1x·2x 배율, ZIP 일괄 저장.</p>
-              <span class="go">PDF 꺼내기 →</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="why-title">
-      <div class="sec-head">
-        <h2 id="why-title"><span class="n">03</span>제출 작업에서 다른 점</h2>
-        <p>규격이 정해진 곳에 올리는 일을 기준으로 만들었습니다</p>
+        <h2 id="why-title"><span class="n">03</span>FileFeather의 원칙</h2>
+        <p>파일이 기기 밖으로 나가지 않는다는 점을 기준으로 만들었습니다</p>
       </div>
       <ul class="feature-list">
-        <li><b>목표 용량에 정확히</b>100KB·200KB·500KB·1MB처럼 정해진 제한에 맞춰 결과가 그 이하로 떨어집니다.</li>
-        <li><b>ZIP 통째, 폴더 그대로</b>ZIP을 풀어 일괄 처리하고, 결과 ZIP은 원래 폴더 구조와 파일명 순서를 유지합니다.</li>
-        <li><b>메타데이터까지 정리</b>GPS·기종·촬영 시각을 지운 뒤, 처리 전후 메타데이터 상태를 결과에서 확인할 수 있습니다.</li>
-        <li><b>사진이 밖으로 나가지 않음</b>업로드 없이 브라우저 메모리에서만 처리합니다. 원본은 어디에도 저장되지 않습니다.</li>
+        <li><b>서버 전송 없음</b>이미지는 Canvas로, PDF는 pdf-lib·pdf.js·Tesseract.js로 브라우저 안에서만 처리합니다. 원본은 어디에도 저장되지 않습니다.</li>
+        <li><b>원본 파일 이름 유지</b>결과 파일은 원본 이름 그대로 저장하고, 형식이 바뀔 때만 확장자를 바꿉니다.</li>
+        <li><b>ZIP 통째, 폴더 그대로</b>ZIP을 풀어 일괄 처리하고 결과 ZIP에서는 원래 폴더 구조를 유지합니다. ZIP 이름은 <code>filefeather-</code>로 시작합니다.</li>
+        <li><b>한국어 OCR</b>스캔 PDF·사진에서 한국어·영어 글자를 인식해 txt나 검색 가능한 PDF로 만듭니다.</li>
+        <li><b>PDF 개인정보 가리기</b>검은 박스로 덮고 이미지로 평탄화해 가린 글자를 복원·검색할 수 없게 합니다.</li>
+        <li><b>목표 용량에 정확히</b>이미지와 PDF 모두 목표 용량(100KB·200KB·500KB·1MB 등)에 맞춰 줄입니다.</li>
         <li><b>도장·서명은 투명 PNG로</b>스캔본의 흰 배경을 지워 양식 위에 자연스럽게 얹습니다.</li>
-        <li><b>올린 사진 그대로 이어서</b>첫 화면에서 올린 사진을 고른 도구가 바로 받아 작업을 시작합니다.</li>
-        <li><b>투명한 사진도 정확히</b>투명 PNG는 체커보드 배경 위에 보여 투명 영역이 한눈에 구분됩니다.</li>
         <li><b>설치·회원가입 없음</b>링크만 열면 모바일·PC 모두 같은 화면으로 동작합니다.</li>
       </ul>
     </section>
 
-    <section aria-labelledby="how-title">
+    <section aria-labelledby="how-title" style="padding-top:22px">
       <div class="sec-head">
         <h2 id="how-title"><span class="n">04</span>사용법</h2>
-        <p>파이프라인은 네 단계면 끝납니다</p>
+        <p>도구를 고르고 파일을 올리면 세 단계면 끝납니다</p>
       </div>
       <ol class="how">
-        <li><b>사진 또는 ZIP 올리기</b>첫 화면의 업로드 박스에 끌어다 놓거나(PC는 Ctrl+V) 파일을 고릅니다. ZIP은 안의 사진을 풀어 목록에 담습니다.</li>
-        <li><b>프리셋 고르기</b>파이프라인에서 용도에 맞는 프리셋(관공서 200KB·스마트스토어 1000×1000·초경량 100KB)을 고르거나 직접 설정합니다.</li>
-        <li><b>세 단계 확인 후 처리</b>리사이즈 최대 크기 → 목표 용량 → EXIF 제거가 순서대로 실행되고, 결과마다 크기·해상도·메타데이터 상태가 표시됩니다.</li>
-        <li><b>내려받기</b>한 장은 바로, 여러 장은 폴더 구조를 유지한 ZIP 하나로 받습니다.</li>
+        <li><b>도구 고르기</b>위의 <b>전체 · 이미지 도구 · PDF 도구</b> 탭이나 상단 메뉴에서 필요한 도구를 누릅니다.</li>
+        <li><b>파일 올리기</b>드롭존에 파일을 끌어다 놓거나 눌러서 고릅니다. ZIP은 안의 파일을 풀어 목록에 담습니다.</li>
+        <li><b>설정 후 실행</b>옵션을 고르고 <b>실행하고 다운로드</b>를 누릅니다. 한 파일은 바로, 여러 파일은 ZIP으로 받습니다.</li>
       </ol>
+    </section>
+
+    <section class="pipe-quiet" aria-labelledby="pipe-title">
+      <div class="pipe-quiet-card">
+        <div>
+          <p class="eyebrow">부가 도구</p>
+          <h2 id="pipe-title">제출용 파이프라인</h2>
+          <p>리사이즈 → 목표 용량 압축 → EXIF 제거를 한 번에. 서류 제출 규격(<code>200KB 이하 · 1200px 이하</code>)에 맞출 때 쓰는 보조 도구입니다.</p>
+        </div>
+        <a class="btn btn-ghost" href="pipeline.html">파이프라인 열기</a>
+      </div>
     </section>
 
     <section class="faq" aria-labelledby="faq-title">
@@ -404,28 +381,32 @@
         <h2 id="faq-title"><span class="n">05</span>자주 묻는 질문</h2>
       </div>
       <details open>
-        <summary>제출처에서 '200KB 이하, 긴 변 1200px 이하'라고 하면 어떻게 맞추나요?</summary>
-        <p><a href="pipeline.html">제출용 파이프라인</a>에서 <b>이력서·관공서 200KB 이하(최대 1200px)</b> 프리셋을 누르면 긴 변 1200px로 줄인 뒤 결과가 200KB 이하가 되도록 품질을 자동으로 맞춥니다. 목표를 지키기 위해 해상도를 더 줄인 경우 결과 목록에 최종 크기가 표시됩니다.</p>
+        <summary>이미지와 PDF 도구는 모두 무료인가요?</summary>
+        <p>네. FileFeather의 이미지 도구 10종, 사진↔PDF 변환 2종, PDF 도구 12종을 회원가입이나 설치 없이 무료로 쓸 수 있습니다. 하루 횟수나 용량 제한도 없습니다.</p>
       </details>
       <details>
-        <summary>사진의 위치·촬영정보(EXIF)도 지워지나요?</summary>
-        <p>파이프라인의 <b>3단계</b>에서 자동으로 지워집니다. 결과 이미지는 브라우저 Canvas로 새로 인코딩되므로 GPS 좌표, 카메라 기종, 촬영 시각, XMP 같은 메타데이터가 파일에 남지 않습니다. 처리 전후의 메타데이터 상태와 파일 크기를 결과 목록에서 함께 보여 드립니다.</p>
-      </details>
-      <details>
-        <summary>정말 사진이 서버로 전송되지 않나요?</summary>
-        <p>네. 이 사이트는 정적 페이지이고 이미지 처리는 모두 브라우저의 Canvas API로 실행됩니다. 파일이 네트워크로 나가는 코드가 없습니다. 첫 화면에서 도구로 사진을 넘길 때도 브라우저 안의 저장소(IndexedDB)만 씁니다. ZIP 해제·HEIC 해독·PDF 생성 라이브러리도 이 사이트에서 직접 내려받아 쓰므로 사진을 외부로 보내지 않습니다.</p>
+        <summary>파일이 서버로 전송되나요?</summary>
+        <p>아니요. 이미지는 브라우저의 Canvas API로, PDF는 사이트에 함께 둔 pdf-lib·pdf.js·Tesseract.js로 처리합니다. 파일이 네트워크로 나가는 코드가 없고, 첫 화면에서 도구로 파일을 넘길 때도 브라우저 안의 저장소(IndexedDB)만 씁니다.</p>
       </details>
       <details>
         <summary>ZIP 파일을 올려도 되나요?</summary>
-        <p>됩니다. 업로드 박스에 <b>.zip</b>을 올리면 브라우저에서 압축을 풀어 안쪽 이미지를 모두 목록에 넣습니다(하위 폴더 포함, <code>__MACOSX</code>·숨김 파일 제외). 결과를 ZIP으로 받을 때는 원래 폴더 구조를 그대로 유지하므로, 제출처가 요구하는 폴더 이름을 바꾸지 않아도 됩니다.</p>
+        <p>됩니다. 업로드 박스에 .zip을 올리면 브라우저에서 압축을 풀어 안쪽 파일을 모두 목록에 넣습니다(하위 폴더 포함, __MACOSX·숨김 파일 제외). 결과를 ZIP으로 받을 때는 원래 폴더 구조를 그대로 유지하고, ZIP 이름은 filefeather-로 시작합니다.</p>
       </details>
       <details>
-        <summary>스캔한 도장·서명의 흰 배경을 투명하게 만들 수 있나요?</summary>
-        <p><a href="white-bg.html">흰 배경 제거</a> 도구에서 스캔한 도장·서명 이미지를 올리고 오차 값을 조절하면 배경이 투명한 PNG로 바뀝니다. 계약서·신청서 양식에 얹어 쓸 때 배경 사각형이 남지 않습니다.</p>
+        <summary>제출처에서 '200KB 이하, 긴 변 1200px 이하'라고 하면 어떻게 맞추나요?</summary>
+        <p>첫 화면 아래 부가 도구 영역의 제출용 파이프라인에서 '이력서·관공서 200KB 이하(최대 1200px)' 프리셋을 누르면 긴 변 1200px로 줄인 뒤 결과가 200KB 이하가 되도록 품질을 자동으로 맞춥니다.</p>
+      </details>
+      <details>
+        <summary>사진의 위치·촬영정보(EXIF)도 지워지나요?</summary>
+        <p>EXIF 제거 도구나 제출용 파이프라인에서 지워집니다. 결과 이미지는 Canvas로 새로 인코딩되므로 GPS 좌표, 카메라 기종, 촬영 시각, XMP 같은 메타데이터가 남지 않습니다. PDF는 PDF 메타데이터 제거 도구로 제목·작성자·XMP를 지울 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>결과 파일 이름은 어떻게 되나요?</summary>
+        <p>원본 파일 이름을 그대로 유지합니다. 형식이 바뀔 때만 확장자를 바꿉니다(예: photo.jpg → photo.png, 보고서.pdf → 보고서.txt). 결과가 여러 개면 filefeather-로 시작하는 이름의 ZIP 하나로 받습니다.</p>
       </details>
       <details>
         <summary>아이폰에서 찍은 HEIC 사진은 왜 안 되나요?</summary>
-        <p>HEIC는 애플 전용 형식이라 브라우저가 바로 열지 못합니다. <a href="heic.html">HEIC 변환</a> 도구에서 JPG나 PNG로 바꾼 뒤 사용하세요. 아이폰 <b>설정 &gt; 카메라 &gt; 포맷</b>에서 ‘높은 호환성’을 고르면 이후 사진이 JPG로 저장됩니다.</p>
+        <p>HEIC는 애플 전용 형식이라 브라우저가 바로 열지 못합니다. HEIC 변환 도구에서 JPG나 PNG로 바꾼 뒤 사용하세요. 아이폰 설정 > 카메라 > 포맷에서 ‘높은 호환성’을 고르면 이후 사진이 JPG로 저장됩니다.</p>
       </details>
     </section>
   </div>
@@ -434,22 +415,13 @@
 <footer class="site-footer">
   <div class="wrap foot-inner">
     <div class="foot-row">
-      <p style="margin:0">© 2026 ImgFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
-            <nav class="foot-links" aria-label="바닥글 메뉴">
-        <a href="pipeline.html">제출용 파이프라인</a>
-        <a href="compress.html">이미지 압축</a>
-        <a href="resize.html">크기 조절</a>
-        <a href="crop.html">자르기</a>
-        <a href="convert.html">포맷 변환</a>
-        <a href="watermark.html">워터마크</a>
-        <a href="heic.html">HEIC 변환</a>
-        <a href="white-bg.html">흰 배경 제거</a>
-        <a href="to-pdf.html">사진 PDF</a>
-        <a href="exif.html">EXIF 제거</a>
-        <a href="rotate.html">회전·뒤집기</a>
-        <a href="merge.html">이미지 합치기</a>
-        <a href="pdf-to-img.html">PDF → 이미지</a>
-      </nav>
+      <p style="margin:0">© 2026 FileFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+      <div class="foot-cols">
+        <div class="foot-col"><p class="foot-title">이미지 도구</p>
+          <nav class="foot-links" aria-label="이미지 도구"><a href="compress.html">이미지 압축</a><a href="resize.html">크기 조절</a><a href="crop.html">자르기</a><a href="convert.html">포맷 변환</a><a href="watermark.html">워터마크</a><a href="heic.html">HEIC 변환</a><a href="white-bg.html">흰 배경 제거</a><a href="exif.html">EXIF 제거</a><a href="rotate.html">회전·뒤집기</a><a href="merge.html">이미지 합치기</a><a href="to-pdf.html">사진 → PDF</a></nav></div>
+        <div class="foot-col"><p class="foot-title">PDF 도구</p>
+          <nav class="foot-links" aria-label="PDF 도구"><a href="pdf-merge.html">PDF 합치기</a><a href="pdf-split.html">PDF 나누기</a><a href="pdf-compress.html">PDF 압축</a><a href="pdf-rotate.html">PDF 회전</a><a href="pdf-delete.html">페이지 삭제</a><a href="pdf-watermark.html">PDF 워터마크</a><a href="pdf-page-number.html">페이지 번호</a><a href="pdf-metadata.html">PDF 메타데이터 제거</a><a href="pdf-sign.html">서명 넣기</a><a href="pdf-redact.html">개인정보 가리기</a><a href="pdf-ocr.html">OCR 문자 인식</a><a href="pdf-text.html">텍스트 추출</a><a href="pdf-to-img.html">PDF → 이미지</a></nav></div>
+      </div>
     </div>
     <nav class="foot-links foot-legal" aria-label="정책 메뉴">
       <a href="privacy.html">개인정보처리방침</a>
@@ -460,9 +432,10 @@
     </nav>
   </div>
 </footer>
-<script src="assets/vendor/fflate.min.js?v=17"></script>
-<script src="assets/i18n.js?v=17"></script>
-<script src="assets/common.js?v=17"></script>
-<script src="assets/home.js?v=17"></script>
+<script src="assets/vendor/fflate.min.js?v=18"></script>
+<script src="assets/i18n.js?v=18"></script>
+<script src="assets/common.js?v=18"></script>
+<script src="assets/home.js?v=18"></script>
+<script src="assets/nav.js?v=18"></script>
 </body>
 </html>
