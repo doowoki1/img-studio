@@ -263,12 +263,13 @@
           if (!rect) continue;
           const jsPage = await pdf.getPage(i + 1);
           const vp = jsPage.getViewport({ scale: 1 });
+          /* pdf.js convertToPdfPoint 는 [x, y] 배열을 돌려준다 */
           const p1 = vp.convertToPdfPoint(rect.x * vp.width, rect.y * vp.height);
           const p2 = vp.convertToPdfPoint((rect.x + rect.w) * vp.width, (rect.y + rect.h) * vp.height);
-          const x = Math.min(p1.x, p2.x);
-          const y = Math.min(p1.y, p2.y);
-          const w = Math.abs(p2.x - p1.x);
-          const h = Math.abs(p2.y - p1.y);
+          const x = Math.min(p1[0], p2[0]);
+          const y = Math.min(p1[1], p2[1]);
+          const w = Math.abs(p2[0] - p1[0]);
+          const h = Math.abs(p2[1] - p1[1]);
           if (w < 1 || h < 1) { skipped++; continue; }
           pages[i].setMediaBox(x, y, w, h);
           pages[i].setCropBox(x, y, w, h);

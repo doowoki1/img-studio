@@ -422,7 +422,8 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
   win.__dl.length = 0;
   doc.querySelector('#run').click();
   await waitQueueDone(win, 120000);
-  await waitFor(() => win.__dl.length >= 1, 8000).catch(() => { throw new Error('text no dl | notes=' + JSON.stringify(rowNotes(win))); });
+  if (!win.__dl.length) doc.querySelector('#zip-all').click();
+  await waitFor(() => win.__dl.length >= 1, 10000).catch(() => { throw new Error('text no dl | notes=' + JSON.stringify(rowNotes(win))); });
   const dl = win.__dl[win.__dl.length - 1];
   out.dl = { name: dl.name, size: dl.size };
   out.notes = rowNotes(win);

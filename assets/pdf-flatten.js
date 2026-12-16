@@ -34,7 +34,7 @@
       try {
         const total = pdf.numPages;
         for (let i = 1; i <= total; i++) {
-          if (helpers && helpers.setNote) helpers.setNote(t('pdftool.flatten.pageWork', { i: i, total: total, dpi: dpi }));
+          if (helpers && helpers.setNote) helpers.setNote(item, t('pdftool.flatten.pageWork', { i: i, total: total, dpi: dpi }));
           const pg = await P.renderPage(pdf, i, scale);
           const jpg = await P.canvasBlob(pg.canvas, 'image/jpeg', 0.92);
           const img = await out.embedJpg(await jpg.arrayBuffer());

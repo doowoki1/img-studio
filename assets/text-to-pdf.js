@@ -399,10 +399,6 @@
     return 'txt';
   }
 
-  function pasteAscii(text) {
-    return String(text || '').trim();
-  }
-
   if (tpAdd) {
     tpAdd.addEventListener('click', function () {
       const text = tpText ? tpText.value : '';
