@@ -1772,3 +1772,7 @@ input[type="color"]#bg {
 @media (max-width: 420px) {
   .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 좁은 칸에서도 버튼 글자가 줄바꿈되지 않게 */
+.input-row .btn,
+.two-col .btn { flex: 0 0 auto; white-space: nowrap; }
