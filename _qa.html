@@ -261,19 +261,22 @@ async function inspectPdf(win, blob, opts){
 const FX = '_qa/fx/';
 async function runOne(name, page, fn, width){
   const t0 = Date.now();
-  let f = null;
+  let f = null, winRef = null;
   try {
     f = await openPage(page, width || 1100, 1000);
     const win = f.contentWindow, doc = win.document;
+    winRef = win;
     if (win.IMF) await patchDownload(win);
     const detail = await fn(win, doc, f);
     const res = { name: name, ok: !!(detail && detail.ok !== false), ms: Date.now() - t0, detail: detail };
     window.__qaOut.results.push(res);
     log('[test] ' + name + ' → ' + JSON.stringify(res).slice(0, 900));
   } catch (e) {
-    const res = { name: name, ok: false, error: String(e && e.stack || e) };
+    const extra = {};
+    try { extra.notes = rowNotes(winRef); extra.status = (winRef.document.querySelector('#queue-status') || {}).textContent; extra.dl = dlSummary(winRef); } catch (e2) {}
+    const res = { name: name, ok: false, error: String(e && e.message || e), stack: String(e && e.stack || e).slice(0, 500), extra: extra };
     window.__qaOut.results.push(res);
-    log('[test-fail] ' + name + ' → ' + res.error.slice(0, 600));
+    log('[test-fail] ' + name + ' → ' + JSON.stringify(res).slice(0, 900));
   } finally { if (f) removeFrame(f); }
 }
 
@@ -350,7 +353,7 @@ FUNC_TESTS.push(['pdf-crop', 'pdf-crop.html', async (win, doc) => {
   win.__dl.length = 0;
   doc.querySelector('#run').click();
   await waitQueueDone(win, 30000);
-  await waitFor(() => win.__dl.length >= 1, 8000);
+  await waitFor(() => win.__dl.length >= 1, 8000).catch(() => { throw new Error('crop-all no dl | notes=' + JSON.stringify(rowNotes(win))); });
   const dl = win.__dl[0];
   const info = await inspectPdf(win, dl.blob);
   out.allRun = { name: dl.name, notes: rowNotes(win), boxes: info.boxes, texts: info.texts.map(t => t.slice(0, 40)) };
@@ -373,7 +376,7 @@ FUNC_TESTS.push(['pdf-crop', 'pdf-crop.html', async (win, doc) => {
   win.__dl.length = 0;
   doc.querySelector('#run').click();
   await waitQueueDone(win, 30000);
-  await waitFor(() => win.__dl.length >= 1, 8000);
+  await waitFor(() => win.__dl.length >= 1, 8000).catch(() => { throw new Error('crop-current no dl | notes=' + JSON.stringify(rowNotes(win))); });
   const dl2 = win.__dl[0];
   const info2 = await inspectPdf(win, dl2.blob);
   out.currentRun = { notes: rowNotes(win), boxes: info2.boxes, texts: info2.texts.map(t => t.slice(0, 40)) };
@@ -395,7 +398,7 @@ FUNC_TESTS.push(['pdf-flatten', 'pdf-flatten.html', async (win, doc) => {
   win.__dl.length = 0;
   doc.querySelector('#run').click();
   await waitQueueDone(win, 90000);
-  await waitFor(() => win.__dl.length >= 1, 8000);
+  await waitFor(() => win.__dl.length >= 1, 8000).catch(() => { throw new Error('flatten no dl | notes=' + JSON.stringify(rowNotes(win))); });
   const dl = win.__dl[0];
   const info = await inspectPdf(win, dl.blob);
   const out = { name: dl.name, size: dl.size, pages: info.pageCount, boxes: info.boxes, notes: rowNotes(win), textLens: info.texts.map(t => t.length) };
@@ -419,7 +422,7 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
   win.__dl.length = 0;
   doc.querySelector('#run').click();
   await waitQueueDone(win, 120000);
-  await waitFor(() => win.__dl.length >= 1, 8000);
+  await waitFor(() => win.__dl.length >= 1, 8000).catch(() => { throw new Error('text no dl | notes=' + JSON.stringify(rowNotes(win))); });
   const dl = win.__dl[win.__dl.length - 1];
   out.dl = { name: dl.name, size: dl.size };
   out.notes = rowNotes(win);
@@ -443,7 +446,7 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
   win.__dl.length = 0;
   doc.querySelector('#run').click();
   await waitQueueDone(win, 90000);
-  await waitFor(() => win.__dl.length >= 1, 8000);
+  await waitFor(() => win.__dl.length >= 1, 8000).catch(() => { throw new Error('text-paste no dl | notes=' + JSON.stringify(rowNotes(win))); });
   const pdl = win.__dl[0];
   const pInfo = await inspectPdf(win, pdl.blob);
   out.paste = { name: pdl.name, pages: pInfo.pageCount, text0: (pInfo.texts[0] || '').slice(0, 140), notes: rowNotes(win) };
@@ -473,34 +476,36 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
 FUNC_TESTS.push(['regress-compress', 'compress.html', async (win, doc) => {
   await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
   await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  await waitFor(() => { const z = doc.querySelector('#zip'); return z && !z.disabled && doc.querySelectorAll('#rows .row button').length >= 2; }, 60000);
   win.__dl.length = 0;
-  doc.querySelector('#run').click();
-  await waitQueueDone(win, 60000);
+  doc.querySelector('#zip').click();
   await waitFor(() => win.__dl.length >= 1, 8000);
   const dl = win.__dl[0];
-  return { ok: dl.name === 'photo-a.jpg' && dl.size < 241831, dlName: dl.name, size: dl.size, notes: rowNotes(win) };
+  return { ok: dl.name === 'photo-a.jpg' && dl.size < 241831, dlName: dl.name, size: dl.size, type: dl.type };
 }]);
 FUNC_TESTS.push(['regress-convert', 'convert.html', async (win, doc) => {
   await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
   await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
   doc.querySelector('.chip[data-type="image/png"]').click();
+  await sleep(500);
+  await waitFor(() => { const z = doc.querySelector('#zip'); return z && !z.disabled && doc.querySelectorAll('#rows .row button').length >= 2; }, 60000);
   win.__dl.length = 0;
-  doc.querySelector('#run').click();
-  await waitQueueDone(win, 60000);
+  doc.querySelector('#zip').click();
   await waitFor(() => win.__dl.length >= 1, 8000);
   const dl = win.__dl[0];
-  return { ok: dl.name === 'photo-a.png' && dl.type === 'image/png', dlName: dl.name, size: dl.size, type: dl.type, notes: rowNotes(win) };
+  return { ok: dl.name === 'photo-a.png' && dl.type === 'image/png', dlName: dl.name, size: dl.size, type: dl.type };
 }]);
 FUNC_TESTS.push(['regress-to-pdf', 'to-pdf.html', async (win, doc) => {
   await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
-  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  await waitFor(() => doc.querySelectorAll('#order-list .order-item').length === 1, 8000);
   win.__dl.length = 0;
-  doc.querySelector('#run').click();
-  await waitQueueDone(win, 60000);
+  doc.querySelector('#make').click();
+  await waitFor(() => win.__dl.length >= 1 || !doc.querySelector('#result').hidden, 30000);
+  if (!win.__dl.length) doc.querySelector('#result-dl').click();
   await waitFor(() => win.__dl.length >= 1, 8000);
   const dl = win.__dl[0];
   const info = await inspectPdf(win, dl.blob, { text: false });
-  return { ok: dl.name === 'photo-a.pdf' && info.pageCount === 1, dlName: dl.name, pages: info.pageCount, notes: rowNotes(win) };
+  return { ok: dl.name === 'photo-a.pdf' && info.pageCount === 1, dlName: dl.name, pages: info.pageCount };
 }]);
 FUNC_TESTS.push(['regress-pdf-merge', 'pdf-merge.html', async (win, doc) => {
   await addFiles(win, [{ url: FX + 'qa-pages.pdf', name: 'qa-pages.pdf', type: 'application/pdf' }, { url: FX + 'qa-crop.pdf', name: 'qa-crop.pdf', type: 'application/pdf' }]);
@@ -511,7 +516,7 @@ FUNC_TESTS.push(['regress-pdf-merge', 'pdf-merge.html', async (win, doc) => {
   await waitFor(() => win.__dl.length >= 1, 8000);
   const dl = win.__dl[0];
   const info = await inspectPdf(win, dl.blob);
-  return { ok: dl.name === 'filefeather-merged.pdf' && info.pageCount === 6 && /PAGE 1/.test(info.texts[0]) && /SECOND PAGE CONTENT/.test(info.texts[5]), dlName: dl.name, pages: info.pageCount, notes: rowNotes(win) };
+  return { ok: dl.name === 'filefeather-merged.pdf' && info.pageCount === 6 && /PAGE 1/.test(info.texts[0] || '') && /SECOND PAGE CONTENT/.test(info.texts[5] || ''), dlName: dl.name, pages: info.pageCount, texts: info.texts.map(t => t.slice(0, 40)) };
 }]);
 FUNC_TESTS.push(['regress-pdf-rotate', 'pdf-rotate.html', async (win, doc) => {
   await addFiles(win, [{ url: FX + 'qa-crop.pdf', name: 'qa-crop.pdf', type: 'application/pdf' }]);
