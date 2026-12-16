@@ -291,18 +291,18 @@
 
   /* ── 사진 목록 ─────────────────────────────────── */
   function statusText(item) {
-    if (item.id === state.currentId) return t('crop.queue.st.current');
     if (item.status === 'done') return t('crop.queue.st.done');
     if (item.status === 'skipped') return t('crop.queue.st.skipped');
     if (item.status === 'error') return t('crop.queue.st.error');
+    if (item.id === state.currentId) return t('crop.queue.st.current');
     return t('crop.queue.st.waiting');
   }
 
   function statusClass(item) {
-    if (item.id === state.currentId) return 'is-cur';
     if (item.status === 'done') return 'is-done';
     if (item.status === 'skipped') return 'is-skip';
     if (item.status === 'error') return 'is-err';
+    if (item.id === state.currentId) return 'is-cur';
     return 'is-wait';
   }
 
