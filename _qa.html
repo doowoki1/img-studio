@@ -267,6 +267,20 @@ async function inspectPdf(win, blob, opts){
   return { pageCount: doc.getPageCount(), boxes: boxes, texts: texts };
 }
 
+async function renderInk(win, blob){
+  const pw = await getPdfJsWin(win);
+  if (pw.pdfjsLib.GlobalWorkerOptions) pw.pdfjsLib.GlobalWorkerOptions.workerSrc = new pw.URL('assets/vendor/pdf.worker.min.js?v=19', pw.location.href).href;
+  const pdf = await pw.pdfjsLib.getDocument({ data: new pw.Uint8Array(await blob.arrayBuffer()) }).promise;
+  const p = await pdf.getPage(1); const vp = p.getViewport({ scale: 1 });
+  const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  await p.render({ canvasContext: ctx, viewport: vp }).promise;
+  const data = ctx.getImageData(0, 0, c.width, c.height).data; let dark = 0;
+  for (let i = 0; i < data.length; i += 4) { if (data[i] < 120 && data[i + 1] < 120 && data[i + 2] < 120) dark++; }
+  try { pdf.destroy(); } catch (e) {}
+  return dark;
+}
+
 const FX = '_qa/fx/';
 async function runOne(name, page, fn, width){
   const t0 = Date.now();
@@ -444,6 +458,10 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
       const fi = await inspectPdf(win, b);
       out.zip[k] = { pages: fi.pageCount, text0: (fi.texts[0] || '').slice(0, 160), text1: (fi.texts[1] || '').slice(0, 120), last: (fi.texts[fi.texts.length - 1] || '').slice(-70), box0: fi.boxes[0] };
     }
+    out.ink = {};
+    for (const k2 of ['memo.pdf', 'table.pdf', 'notes.pdf']) {
+      out.ink[k2] = await renderInk(win, new win.Blob([entries[k2]], { type: 'application/pdf' }));
+    }
   }
   /* 직접 붙여넣기 */
   doc.querySelector('#reset').click(); await sleep(300);
@@ -478,6 +496,7 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
     && /홍길동/.test(z['table.pdf'].text0) && z['table.pdf'].pages >= 2 && /번호 이름 부서/.test(z['table.pdf'].text1)
     && /회의록/.test(z['notes.pdf'].text0) && z['notes.pdf'].text0.indexOf('**') < 0
     && /Alice/.test(z['folder/a-table.pdf'].text0) && /Z 노트/.test(z['folder/z-note.pdf'].text0)
+    && out.ink && out.ink['memo.pdf'] > 2000 && out.ink['table.pdf'] > 2000 && out.ink['notes.pdf'] > 1000
     && out.pasteItem === '붙여넣기표.csv' && out.paste.name === '붙여넣기표.pdf' && /홍길동/.test(out.paste.text0) && /점수/.test(out.paste.text0)
     && out.rejectImageRows === 0;
   return out;
