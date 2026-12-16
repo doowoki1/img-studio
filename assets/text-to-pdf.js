@@ -36,7 +36,8 @@
     try {
       if (!window.fontkit) throw new Error('fontkit');
       doc.registerFontkit(window.fontkit);
-      font = await doc.embedFont(await loadFontBytes(), { subset: false });
+      /* subset:true — 서브셋 임베드로 용량을 줄이고, 한글 뒤 공백이 넓은 글리프로 치환되지 않게 한다 */
+      font = await doc.embedFont(await loadFontBytes(), { subset: true });
     } catch (e) {
       console.warn('FileFeather text-to-pdf font fallback', e);
       font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);

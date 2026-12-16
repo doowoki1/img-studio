@@ -241,8 +241,10 @@ async function getPdfJsWin(win){
 }
 async function inspectPdf(win, blob, opts){
   opts = opts || {};
+  const pw0 = await getPdfJsWin(win);
+  const PL = win.PDFLib || pw0.PDFLib;
   const buf = await blob.arrayBuffer();
-  const doc = await win.PDFLib.PDFDocument.load(new win.Uint8Array(buf.slice(0)), { ignoreEncryption: true, updateMetadata: false });
+  const doc = await PL.PDFDocument.load(new pw0.Uint8Array(buf.slice(0)), { ignoreEncryption: true, updateMetadata: false });
   const round = v => Math.round(v * 100) / 100;
   const boxes = doc.getPages().map(p => {
     const mb = p.getMediaBox(), cb = p.getCropBox();
@@ -469,11 +471,12 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
     && out.sortZA.join() === 'z-note.txt,table.csv,notes.md,memo.txt,a-table.csv'
     && out.sortOrig.join() === 'memo.txt,table.csv,notes.md,z-note.txt,a-table.csv'
     && /^filefeather-text-to-pdf\.zip$/.test(out.dl.name) && keys.length === 5
-    && keys.join() === 'a-table.pdf,memo.pdf,notes.pdf,table.pdf,z-note.pdf'
-    && /FileFeather TXT/.test(z['memo.pdf'].text0) && /마지막 줄/.test(z['memo.pdf'].last)
-    && /홍길동/.test(z['table.pdf'].text0) && z['table.pdf'].pages >= 2 && /번호/.test(z['table.pdf'].text1)
+    && keys.join() === 'folder/a-table.pdf,folder/z-note.pdf,memo.pdf,notes.pdf,table.pdf'
+    && /FileFeather TXT 변환 테스트/.test(z['memo.pdf'].text0) && /마지막 줄 — 끝/.test(z['memo.pdf'].last)
+    && z['memo.pdf'].text0.indexOf('\u2FA9') < 0
+    && /홍길동/.test(z['table.pdf'].text0) && z['table.pdf'].pages >= 2 && /번호 이름 부서/.test(z['table.pdf'].text1)
     && /회의록/.test(z['notes.pdf'].text0) && z['notes.pdf'].text0.indexOf('**') < 0
-    && /Alice/.test(z['a-table.pdf'].text0) && /Z 노트/.test(z['z-note.pdf'].text0)
+    && /Alice/.test(z['folder/a-table.pdf'].text0) && /Z 노트/.test(z['folder/z-note.pdf'].text0)
     && out.pasteItem === '붙여넣기표.csv' && out.paste.name === '붙여넣기표.pdf' && /홍길동/.test(out.paste.text0) && /점수/.test(out.paste.text0)
     && out.rejectImageRows === 0;
   return out;
