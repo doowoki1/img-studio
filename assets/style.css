@@ -663,12 +663,24 @@ footer.site-footer {
 }
 footer .foot-inner {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+footer .foot-row {
+  display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
   align-items: center;
   justify-content: space-between;
 }
 footer .foot-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+footer .foot-legal {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 12.5px;
+}
+footer .foot-legal a { font-weight: 600; }
 footer a { color: var(--muted); text-decoration: none; }
 footer a:hover { color: var(--brand); }
 
@@ -710,6 +722,49 @@ footer a:hover { color: var(--brand); }
 }
 .faq summary { font-weight: 700; cursor: pointer; font-size: 14.5px; }
 .faq details p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+
+/* ── 정책·안내 페이지 ───────────────────────────────── */
+.prose {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 28px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 26px;
+}
+.prose h2 {
+  margin: 28px 0 10px;
+  font-size: 17px;
+  letter-spacing: -.01em;
+}
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.prose p { margin: 0 0 10px; }
+.prose ul, .prose ol { margin: 0 0 12px; padding-left: 20px; }
+.prose li { margin-bottom: 5px; }
+.prose .meta { color: var(--muted); font-size: 13px; }
+.prose .callout {
+  background: var(--brand-soft);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin: 14px 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.prose a { color: var(--brand); }
+.prose code {
+  background: #f1f3f9;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 12.5px;
+}
+@media (max-width: 640px) {
+  .prose { padding: 20px 18px 24px; }
+}
 
 /* ── 아이콘 ─────────────────────────────────────────── */
 .tool-icon svg { width: 22px; height: 22px; display: block; }

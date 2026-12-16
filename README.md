@@ -22,12 +22,26 @@
 | `heic.html` | 아이폰 **HEIC/HEIF → JPG·PNG**, JPG 품질, ZIP 입력·ZIP 다운로드, 해독 엔진 로컬 번들(이 페이지만 로드) |
 | `white-bg.html` | **흰 배경 제거(투명 PNG)**, 허용 오차·페더링 슬라이더, 도장/서명 색 강조(원본·빨강·검정), 테두리 연결 흰색만 지우기, 체커보드 실시간 미리보기, ZIP 입출력 |
 | `to-pdf.html` | **사진 → PDF**(표준 PDF 1.4 직접 생성), 순서 위·아래 이동, A4 세로·가로·이미지 크기, 여백 없음·보통, 가로 페이지에서 세로 사진 자동 회전 |
+| `privacy.html` | 개인정보처리방침 — 이미지가 서버로 전송되지 않고 브라우저(Canvas/WASM)에서만 처리됨을 명시, 브라우저 임시 저장·쿠키·광고 안내 |
+| `terms.html` | 이용약관 — 무료 클라이언트 사이드 도구의 이용 조건, 보증과 책임의 한계 |
+| `contact.html` | 문의하기 — GitHub 이슈로 버그·제안 접수(개인 이메일·전화번호는 안내하지 않음) |
 | `404.html` | 없는 페이지 안내 |
 
-`assets/` — 공통 스타일(`style.css`), 공통 유틸(`common.js`: 디코딩·Blob·무의존 Store ZIP 생성·
-**ZIP 입력 해제**·HEIC 안내·`Ctrl+V`·IndexedDB 전달), 첫 화면 스크립트(`home.js`), 페이지별 스크립트,
-`vendor/fflate.min.js`(ZIP 해제, 약 32KB), `vendor/heic2any.min.js`(HEIC 해독, `heic.html`에서만 로드).
+`assets/` — 공통 스타일(`style.css`), **다국어 사전·헬퍼(`i18n.js`)**, 공통 유틸(`common.js`: 디코딩·
+Blob·무의존 Store ZIP 생성·**ZIP 입력 해제**·HEIC 안내·`Ctrl+V`·IndexedDB 전달), 첫 화면 스크립트
+(`home.js`), 페이지별 스크립트, `vendor/fflate.min.js`(ZIP 해제, 약 32KB),
+`vendor/heic2any.min.js`(HEIC 해독, `heic.html`에서만 로드).
 `sitemap.xml`, `robots.txt`, `favicon.svg`, `assets/og.png` 포함.
+
+## 다국어(i18n)
+
+- `assets/i18n.js`가 `ko` · `en` · `ja` 사전을 들고 있고, 모든 페이지가 `common.js`보다 먼저 읽습니다.
+- 언어는 `<html lang>` 으로 정해지며, 값이 없거나 지원하지 않는 언어면 `ko`로 동작합니다.
+  (`ko-KR`처럼 지역이 붙어도 기본 언어로 인식)
+- 도구 스크립트의 버튼·토스트·진행률·오류 문구는 모두 `t('key')` / `t('key', { 변수 })` 로 읽습니다.
+  (`IMS.t` 로도 같은 함수를 씁니다.)
+- 정적 HTML 문구는 아직 한국어 그대로이고, 다음 단계에서 `/en/`, `/ja/` 페이지를 만들 때
+  `data-i18n` 속성과 `IMS_I18N.apply()` 를 씁니다.
 
 ## 로컬에서 보기
 

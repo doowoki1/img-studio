@@ -4,6 +4,7 @@
   const I = window.IMS;
   const $ = I.$;
   const $$ = I.$$;
+  const t = I.t;
 
   const PREVIEW_MAX = 1400;
 
@@ -28,8 +29,8 @@
   };
 
   const SIZE = {
-    text: { min: 2, max: 20, def: 6, label: '글자 크기', note: '사진 가로폭 대비 비율입니다. 큰 사진에서도 같은 비율로 들어갑니다.' },
-    logo: { min: 5, max: 60, def: 18, label: '로고 크기', note: '사진 가로폭 대비 로고 너비 비율입니다. 15~25%가 무난합니다.' }
+    text: { min: 2, max: 20, def: 6, label: 'watermark.sizeTextLabel', note: 'watermark.sizeTextNote' },
+    logo: { min: 5, max: 60, def: 18, label: 'watermark.sizeLogoLabel', note: 'watermark.sizeLogoNote' }
   };
 
   const els = {
@@ -172,9 +173,7 @@
   }
 
   function posLabel(pos) {
-    const v = { t: '위', m: '가운데', b: '아래' }[pos.charAt(0)];
-    const h = { l: '왼쪽', c: '가운데', r: '오른쪽' }[pos.charAt(1)];
-    return h + ' ' + v;
+    return t('watermark.pos.' + pos);
   }
 
   function updateStatus() {
@@ -182,26 +181,26 @@
     const idx = state.items.indexOf(state.selected);
     const parts = [state.width + ' × ' + state.height + ' px'];
     parts.push(state.format === 'image/png' ? 'PNG' : 'JPG');
-    if (state.items.length > 1 && idx >= 0) parts.push('사진 ' + (idx + 1) + '/' + state.items.length);
+    if (state.items.length > 1 && idx >= 0) parts.push(t('watermark.status.photoIndex', { i: idx + 1, n: state.items.length }));
     if (state.mode === 'text') {
-      if (!(state.text || '').trim()) parts.push('문구를 입력하면 워터마크가 표시됩니다');
-      else parts.push(state.tile ? '텍스트 · 타일 반복' : '텍스트 · ' + posLabel(state.pos));
+      if (!(state.text || '').trim()) parts.push(t('watermark.status.enterText'));
+      else parts.push(state.tile ? t('watermark.status.textTile') : t('watermark.status.textPos', { pos: posLabel(state.pos) }));
     } else if (!state.logo) {
-      parts.push('로고 이미지를 선택하세요');
+      parts.push(t('watermark.status.pickLogo'));
     } else {
-      parts.push(state.tile ? '로고 · 타일 반복' : '로고 · ' + posLabel(state.pos));
+      parts.push(state.tile ? t('watermark.status.logoTile') : t('watermark.status.logoPos', { pos: posLabel(state.pos) }));
     }
     els.status.hidden = false;
     els.statusText.textContent = parts.join(' · ');
   }
 
   function markReady() {
-    if (!state.items.length) return { ok: false, why: '사진을 올리면 저장할 수 있습니다.' };
+    if (!state.items.length) return { ok: false, why: t('watermark.why.noItems') };
     if (state.mode === 'text' && !(state.text || '').trim()) {
-      return { ok: false, why: '문구가 비어 있어 저장할 수 없습니다. 사진에 찍을 문구를 입력하세요.' };
+      return { ok: false, why: t('watermark.why.noText') };
     }
     if (state.mode === 'logo' && !state.logo) {
-      return { ok: false, why: '로고 이미지를 먼저 선택하면 저장할 수 있습니다.' };
+      return { ok: false, why: t('watermark.why.noLogo') };
     }
     return { ok: true, why: '' };
   }
@@ -212,12 +211,12 @@
     els.download.disabled = !r.ok || state.busy;
     if (!state.busy) {
       els.download.textContent = n > 1
-        ? '전체 ' + n + '장 워터마크 넣어 내려받기'
-        : '워터마크 넣어 내려받기';
+        ? t('watermark.dl.all', { n: n })
+        : t('watermark.dl.one');
     }
     if (!r.ok) els.dlNote.textContent = r.why;
-    else if (n > 1) els.dlNote.textContent = '올린 ' + n + '장에 같은 워터마크를 넣어 ZIP 파일 하나로 내려받습니다.';
-    else els.dlNote.textContent = '원본 해상도로 워터마크를 넣어 내려받습니다.';
+    else if (n > 1) els.dlNote.textContent = t('watermark.dlNote.multi', { n: n });
+    else els.dlNote.textContent = t('watermark.dlNote.one');
   }
 
   /* ── 목록 ───────────────────────────────────────── */
@@ -244,7 +243,7 @@
     if (!els.listPanel) return;
     els.listPanel.hidden = state.items.length === 0;
     els.wmList.textContent = '';
-    els.listCount.textContent = state.items.length ? '(' + state.items.length + '장)' : '';
+    els.listCount.textContent = state.items.length ? t('watermark.listCount', { n: state.items.length }) : '';
     state.items.forEach(function (item) {
       const wrap = document.createElement('div');
       wrap.className = 'wm-item';
@@ -254,7 +253,7 @@
       pick.type = 'button';
       pick.className = 'pick';
       pick.title = item.name;
-      pick.setAttribute('aria-label', item.name + ' 미리보기');
+      pick.setAttribute('aria-label', t('watermark.aria.preview', { name: item.name }));
       const img = document.createElement('img');
       img.alt = '';
       if (item.thumbSrc) img.src = item.thumbSrc;
@@ -267,7 +266,7 @@
       x.type = 'button';
       x.className = 'x';
       x.textContent = '✕';
-      x.setAttribute('aria-label', item.name + ' 빼기');
+      x.setAttribute('aria-label', t('watermark.aria.remove', { name: item.name }));
       x.addEventListener('click', function (e) {
         e.stopPropagation();
         removeItem(item);
@@ -307,7 +306,7 @@
       els.status.hidden = true;
       els.previewWrap.hidden = true;
       if (I.isHeic(item.file)) I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION);
-      else I.toast('이 사진을 열지 못했습니다. 다른 파일을 시도해 주세요.', true);
+      else I.toast(t('watermark.openFail'), true);
       updateDownload();
     }
   }
@@ -332,7 +331,7 @@
   }
 
   function makeItem(file) {
-    return { id: ++state.seq, file: file, name: file.name || '사진', thumbSrc: '' };
+    return { id: ++state.seq, file: file, name: file.name || t('watermark.photo'), thumbSrc: '' };
   }
 
   async function addFiles(files) {
@@ -356,7 +355,7 @@
     if (added) {
       if (!state.selected) selectItem(state.items[0]);
       else render();
-      I.toast('사진 ' + added + '장을 올렸습니다.');
+      I.toast(t('watermark.uploaded', { n: added }));
     }
   }
 
@@ -369,13 +368,13 @@
     els.textFields.hidden = mode !== 'text';
     els.logoFields.hidden = mode !== 'logo';
     const cfg = SIZE[mode];
-    els.sizeLabel.textContent = cfg.label;
+    els.sizeLabel.textContent = t(cfg.label);
     els.size.min = String(cfg.min);
     els.size.max = String(cfg.max);
     const v = sizeValue();
     els.size.value = String(v);
     els.sizeVal.textContent = v + '%';
-    els.sizeNote.textContent = cfg.note;
+    els.sizeNote.textContent = t(cfg.note);
     render();
     updateDownload();
   }
@@ -407,9 +406,9 @@
       els.logoSub.textContent = c.width + ' × ' + c.height + ' px';
       render();
       updateDownload();
-      I.toast('로고 이미지를 불러왔습니다.');
+      I.toast(t('watermark.logoLoaded'));
     } catch (err) {
-      I.toast('로고 이미지를 열지 못했습니다. 투명 PNG 파일을 사용해 보세요.', true);
+      I.toast(t('watermark.logoFail'), true);
     }
   }
 
@@ -427,7 +426,7 @@
 
     state.busy = true;
     updateDownload();
-    els.download.textContent = '만드는 중…';
+    els.download.textContent = t('watermark.making');
     setProgress(0.01);
 
     const ext = I.mimeExt(state.format);
@@ -460,17 +459,17 @@
         setProgress((i + 1) / state.items.length);
       }
 
-      if (!entries.length) throw new Error('결과가 없습니다.');
+      if (!entries.length) throw new Error(t('watermark.noResult'));
       if (entries.length === 1) {
         I.downloadBlob(entries[0].blob, entries[0].name);
-        I.toast('워터마크를 넣은 이미지를 내려받았습니다.');
+        I.toast(t('watermark.oneDone'));
       } else {
         const zipBlob = await I.buildZip(entries);
         I.downloadBlob(zipBlob, 'img-studio-watermark.zip');
-        I.toast(entries.length + '장을 ZIP 파일로 내려받았습니다.');
+        I.toast(t('watermark.manyDone', { n: entries.length }));
       }
     } catch (err) {
-      I.toast('워터마크를 만들지 못했습니다: ' + (err && err.message ? err.message : err), true);
+      I.toast(t('watermark.fail', { error: err && err.message ? err.message : err }), true);
     } finally {
       state.busy = false;
       setProgress(0);
@@ -493,8 +492,8 @@
   els.text.addEventListener('input', function () {
     state.text = els.text.value;
     els.textNote.textContent = (state.text || '').trim()
-      ? '사진에 이 문구가 그대로 찍힙니다. 미리보기로 위치와 크기를 확인하세요.'
-      : '사진에 찍힐 문구를 직접 입력하세요. 비어 있으면 저장되지 않습니다.';
+      ? t('watermark.textNote.filled')
+      : t('watermark.textNote.empty');
     render();
     updateDownload();
   });

@@ -2,6 +2,12 @@
 (function () {
   'use strict';
 
+  /* i18n.js 를 먼저 읽으므로 그 헬퍼를 쓴다. 없을 때를 대비해 키를 그대로 돌려주는 함수로 대체한다. */
+  const t = (window.IMS_I18N && typeof window.IMS_I18N.t === 'function')
+    ? window.IMS_I18N.t
+    : function (key) { return key; };
+  function uiLang() { return (window.IMS_I18N && window.IMS_I18N.lang) || 'ko'; }
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
 
@@ -67,7 +73,7 @@
     if (action && action.href) {
       const link = document.createElement('a');
       link.href = action.href;
-      link.textContent = action.label || '이동';
+      link.textContent = action.label || t('common.action.goto');
       link.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;' +
         'background:rgba(255,255,255,.22);color:#fff;font-weight:700;text-decoration:underline;pointer-events:auto';
       el.appendChild(link);
@@ -89,8 +95,8 @@
     return /\.(heic|heif)$/i.test(String((file && file.name) || ''));
   }
 
-  const HEIC_MSG = '아이폰 HEIC 사진은 일반 도구에서 바로 열 수 없습니다. HEIC 변환 도구에서 JPG·PNG로 바꾼 뒤 사용하세요.';
-  const HEIC_ACTION = { label: 'HEIC 변환 도구로 이동', href: 'heic.html' };
+  function heicMessage() { return t('common.heic.msg'); }
+  function heicAction() { return { label: t('common.heic.action'), href: 'heic.html' }; }
 
   /* 너무 많거나 큰 업로드는 기기 메모리를 크게 쓴다 — 부드럽게 한 번만 권한다 */
   const MEM_COUNT = 20;
@@ -98,13 +104,13 @@
   function adviseMemory(files) {
     if (!files || !files.length) return;
     if (files.length > MEM_COUNT) {
-      toast(files.length + '장을 한 번에 처리하면 기기 메모리가 부족해 느려지거나 멈출 수 있어요. 10~20장씩 나눠 처리하는 편이 안전합니다.', false, 7000);
+      toast(t('common.memory.count', { count: files.length }), false, 7000);
       return;
     }
     let bytes = 0;
     for (let i = 0; i < files.length; i++) bytes += files[i].size || 0;
     if (bytes > MEM_BYTES) {
-      toast('고른 사진이 모두 ' + formatBytes(bytes) + '입니다. 20장 이하 또는 80MB 이하로 나눠 처리하면 더 안정적이에요.', false, 7000);
+      toast(t('common.memory.bytes', { size: formatBytes(bytes) }), false, 7000);
     }
   }
 
@@ -125,7 +131,7 @@
       const img = await new Promise(function (resolve, reject) {
         const i = new Image();
         i.onload = function () { resolve(i); };
-        i.onerror = function () { reject(new Error('이미지를 열 수 없습니다.')); };
+        i.onerror = function () { reject(new Error(t('common.error.decode'))); };
         i.src = url;
       });
       return {
@@ -176,7 +182,7 @@
       if (canvas.toBlob) {
         canvas.toBlob(function (blob) {
           if (blob) resolve(blob);
-          else reject(new Error('결과 파일을 만들지 못했습니다.'));
+          else reject(new Error(t('common.error.encode')));
         }, type, quality);
       } else {
         try {
@@ -256,19 +262,19 @@
   async function unzipImages(file) {
     const lib = window.fflate;
     if (!lib || typeof lib.unzipSync !== 'function') {
-      throw new Error('ZIP 해제 모듈을 불러오지 못했습니다. 페이지를 새로 고친 뒤 다시 시도해 주세요.');
+      throw new Error(t('common.error.zipLib'));
     }
     let buf;
     try {
       buf = new Uint8Array(await file.arrayBuffer());
     } catch (e) {
-      throw new Error('ZIP 파일을 읽지 못했습니다.');
+      throw new Error(t('common.error.zipRead'));
     }
     let entries;
     try {
       entries = lib.unzipSync(buf);
     } catch (e) {
-      throw new Error('ZIP을 풀지 못했습니다. 암호가 걸렸거나 손상된 ZIP일 수 있습니다.');
+      throw new Error(t('common.error.zipUnzip'));
     }
     const out = [];
     Object.keys(entries).forEach(function (path) {
@@ -285,7 +291,7 @@
       } catch (e) { }
     });
     out.sort(function (a, b) {
-      return String(a.imsZipPath || a.name).localeCompare(String(b.imsZipPath || b.name), 'ko', { numeric: true });
+      return String(a.imsZipPath || a.name).localeCompare(String(b.imsZipPath || b.name), uiLang(), { numeric: true });
     });
     return out;
   }
@@ -452,15 +458,15 @@
           lastErr = (err && err.message) ? err.message : String(err);
         }
       }
-      if (emptyZips) toast('ZIP 안에 쓸 수 있는 이미지가 없습니다.', true);
+      if (emptyZips) toast(t('common.zip.empty'), true);
       if (lastErr) toast(lastErr, true, 7000);
       if (extracted && opts.zipToast !== false) {
-        toast('ZIP에서 사진 ' + extracted + '장을 꺼냈습니다.');
+        toast(t('common.zip.extracted', { count: extracted }));
       }
     }
 
-    if (heicRejected) toast(HEIC_MSG, true, 9000, HEIC_ACTION);
-    if (parts.others.length) toast('이미지 파일과 ZIP만 사용할 수 있어요. (JPG · PNG · WebP · GIF · HEIC · ZIP)', true);
+    if (heicRejected) toast(heicMessage(), true, 9000, heicAction());
+    if (parts.others.length) toast(t('common.files.onlyImages'), true);
 
     if (images.length) {
       adviseMemory(images);
@@ -471,7 +477,7 @@
 
   function acceptFiles(fileList, onFiles, opts) {
     return collectFiles(fileList, onFiles, opts).catch(function (err) {
-      toast('파일을 읽지 못했습니다: ' + ((err && err.message) ? err.message : err), true);
+      toast(t('common.files.readFail', { error: (err && err.message) ? err.message : err }), true);
       return [];
     });
   }
@@ -559,7 +565,7 @@
       });
       adviseMemory(named);
       onFiles(named);
-      if (!silent) toast('붙여넣은 이미지 ' + named.length + '장을 추가했습니다.');
+      if (!silent) toast(t('common.paste.added', { count: named.length }));
     });
   }
 
@@ -570,7 +576,7 @@
 
   function openHandoffDb() {
     return new Promise(function (resolve, reject) {
-      if (!window.indexedDB) { reject(new Error('이 브라우저는 IndexedDB를 지원하지 않습니다.')); return; }
+      if (!window.indexedDB) { reject(new Error(t('common.idb.unsupported'))); return; }
       let req;
       try { req = window.indexedDB.open(HANDOFF_DB, 1); }
       catch (err) { reject(err); return; }
@@ -579,7 +585,7 @@
         if (!db.objectStoreNames.contains(HANDOFF_STORE)) db.createObjectStore(HANDOFF_STORE, { keyPath: 'id' });
       };
       req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error || new Error('저장소를 열지 못했습니다.')); };
+      req.onerror = function () { reject(req.error || new Error(t('common.idb.openFail'))); };
     });
   }
 
@@ -593,8 +599,8 @@
         let out;
         try { out = run(store); } catch (err) { db.close(); reject(err); return; }
         tx.oncomplete = function () { db.close(); resolve(out && out.result); };
-        tx.onerror = function () { db.close(); reject(tx.error || new Error('저장소 오류')); };
-        tx.onabort = function () { db.close(); reject(tx.error || new Error('저장소 오류')); };
+        tx.onerror = function () { db.close(); reject(tx.error || new Error(t('common.idb.error'))); };
+        tx.onabort = function () { db.close(); reject(tx.error || new Error(t('common.idb.error'))); };
       });
     });
   }
@@ -669,12 +675,12 @@
     } catch (err) { }
     return handoffGet(id).then(function (entries) {
       if (!entries || !entries.length) {
-        toast('넘겨받은 사진을 찾지 못했습니다. 파일을 다시 올려 주세요.', true);
+        toast(t('common.handoff.notFound'), true);
         return false;
       }
       const files = entries.map(function (entry) { return restorePath(entryToFile(entry), entry); }).filter(Boolean);
       if (!files.length) {
-        toast('넘겨받은 사진을 열지 못했습니다. 파일을 다시 올려 주세요.', true);
+        toast(t('common.handoff.openFail'), true);
         return false;
       }
       adviseMemory(files);
@@ -682,7 +688,7 @@
       handoffDelete(id);
       return true;
     }).catch(function () {
-      toast('넘겨받은 사진을 불러오지 못했습니다. 파일을 다시 올려 주세요.', true);
+      toast(t('common.handoff.loadFail'), true);
       return false;
     });
   }
@@ -695,6 +701,8 @@
   window.IMS = {
     $: $,
     $$: $$,
+    t: t,
+    get lang() { return uiLang(); },
     formatBytes: formatBytes,
     baseName: baseName,
     extName: extName,
@@ -702,8 +710,11 @@
     formatPercent: formatPercent,
     toast: toast,
     isHeic: isHeic,
-    HEIC_MSG: HEIC_MSG,
-    HEIC_ACTION: HEIC_ACTION,
+    heicMessage: heicMessage,
+    heicAction: heicAction,
+    /* 기존 도구들이 I.HEIC_MSG / I.HEIC_ACTION 으로 읽던 값을 현재 언어로 돌려준다 */
+    get HEIC_MSG() { return heicMessage(); },
+    get HEIC_ACTION() { return heicAction(); },
     isZip: isZip,
     guessImageMime: guessImageMime,
     unzipImages: unzipImages,

@@ -4,6 +4,7 @@
   const I = window.IMS;
   const $ = I.$;
   const $$ = I.$$;
+  const t = I.t;
 
   const state = {
     items: [],
@@ -85,17 +86,17 @@
     const meta = el('div', 'meta');
     const name = el('div', 'name', item.name);
     name.title = item.name;
-    const sub = el('div', 'sub', '준비 중…');
+    const sub = el('div', 'sub', t('common.row.preparing'));
     meta.appendChild(name);
     meta.appendChild(sub);
 
     const actions = el('div', 'actions');
-    const dl = el('button', 'btn btn-ghost btn-sm', '다운로드');
+    const dl = el('button', 'btn btn-ghost btn-sm', t('common.btn.download'));
     dl.type = 'button';
     dl.disabled = true;
     const del = el('button', 'btn btn-ghost btn-sm', '✕');
     del.type = 'button';
-    del.setAttribute('aria-label', item.name + ' 목록에서 빼기');
+    del.setAttribute('aria-label', t('common.btn.removeAria', { name: item.name }));
     actions.appendChild(dl);
     actions.appendChild(del);
 
@@ -124,12 +125,12 @@
     sub.textContent = '';
 
     if (item.status === 'error') {
-      sub.appendChild(el('span', null, '처리할 수 없습니다: ' + (item.error || '오류')));
+      sub.appendChild(el('span', null, t('common.row.failed', { error: item.error || t('common.error.unknown') })));
       item.el.dl.disabled = true;
       return;
     }
     if (!item.blob || item.status === 'working') {
-      sub.appendChild(el('span', null, '처리 중…'));
+      sub.appendChild(el('span', null, t('common.working.short')));
       item.el.dl.disabled = true;
       return;
     }
@@ -156,7 +157,7 @@
     els.sumBefore.textContent = I.formatBytes(before);
     els.sumAfter.textContent = I.formatBytes(after);
     els.zip.disabled = done.length === 0;
-    els.zip.textContent = done.length > 1 ? 'ZIP으로 모두 받기 (' + done.length + ')' : '결과 받기';
+    els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('common.zipOne');
   }
 
   function showProgress(show, ratio) {
@@ -221,7 +222,7 @@
       showProgress(true, done / list.length);
       refresh();
       if (done === 1 && item.origW) {
-        els.pxHint.textContent = '원본 ' + item.origW + '×' + item.origH;
+        els.pxHint.textContent = t('resize.pxHint', { w: item.origW, h: item.origH });
       }
     }
     if (token === state.runToken) { showProgress(false); refresh(); }
@@ -248,7 +249,7 @@
   I.enablePaste(addFiles);
   I.consumeHandoff(function (files) {
     addFiles(files);
-    I.toast('넘겨받은 사진 ' + files.length + '장으로 바로 시작합니다.');
+    I.toast(t('common.handoff.started', { count: files.length }));
   });
 
   $$('.chip', els.modeChips).forEach(function (btn) {
@@ -288,9 +289,9 @@
     if (state.lock) {
       els.height.value = '';
       state.height = null;
-      els.ratioNote.textContent = '비율을 고정하면 가로 값에 맞춰 세로가 사진마다 자동으로 계산됩니다.';
+      els.ratioNote.textContent = t('resize.ratioLocked');
     } else {
-      els.ratioNote.textContent = '비율 고정을 풀면 입력한 가로·세로 크기 그대로 저장됩니다(사진이 늘어날 수 있음).';
+      els.ratioNote.textContent = t('resize.ratioFree');
     }
     scheduleRun();
   });
@@ -311,15 +312,15 @@
     if (done.length === 1) { I.downloadBlob(done[0].blob, done[0].outName); return; }
     els.zip.disabled = true;
     const original = els.zip.textContent;
-    els.zip.textContent = 'ZIP 만드는 중…';
+    els.zip.textContent = t('common.zip.making');
     try {
       const used = {};
       const entries = done.map(function (x) { return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob }; });
       const zipBlob = await I.buildZip(entries);
       I.downloadBlob(zipBlob, 'img-studio-resized.zip');
-      I.toast('ZIP 파일을 만들었습니다.');
+      I.toast(t('common.zip.created'));
     } catch (err) {
-      I.toast('ZIP을 만들지 못했습니다.', true);
+      I.toast(t('common.zip.failed'), true);
     } finally {
       els.zip.textContent = original;
       els.zip.disabled = false;

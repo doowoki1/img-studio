@@ -4,6 +4,7 @@
   const I = window.IMS;
   const $ = I.$;
   const $$ = I.$$;
+  const t = I.t;
 
   const state = {
     base: null,
@@ -262,7 +263,7 @@
       showLoaded();
     } catch (err) {
       if (I.isHeic(file)) I.toast(I.HEIC_MSG, true, 8000);
-      else I.toast('이미지를 열 수 없습니다. 다른 파일을 시도해 주세요.', true);
+      else I.toast(t('crop.openFail'), true);
     }
   }
 
@@ -271,14 +272,14 @@
     const file = files[0];
     if (I.isHeic(file)) { I.toast(I.HEIC_MSG, true, 8000); return; }
     loadFile(file);
-    if (files.length > 1) I.toast('자르기는 한 장씩 작업합니다. 첫 번째 사진을 열었습니다.', false, 5200);
+    if (files.length > 1) I.toast(t('crop.oneAtATime'), false, 5200);
   }
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);
   I.consumeHandoff(function (files) {
     addFiles(files);
-    if (files.length) I.toast('넘겨받은 사진을 바로 열었습니다.');
+    if (files.length) I.toast(t('crop.handoffOpened'));
   });
 
   $$('.chip', els.ratioChips).forEach(function (btn) {
@@ -349,7 +350,7 @@
     }
 
     els.apply.disabled = true;
-    els.apply.textContent = '자르는 중…';
+    els.apply.textContent = t('crop.applying');
     try {
       const blob = await I.canvasToBlob(canvas, type, type === 'image/png' ? undefined : 0.95);
       if (state.outUrl) URL.revokeObjectURL(state.outUrl);
@@ -363,12 +364,12 @@
       els.resultPanel.hidden = false;
 
       I.downloadBlob(blob, state.outName);
-      I.toast('자른 이미지를 내려받았습니다.');
+      I.toast(t('crop.done'));
     } catch (err) {
-      I.toast('자른 이미지를 만들지 못했습니다.', true);
+      I.toast(t('crop.fail'), true);
     } finally {
       els.apply.disabled = false;
-      els.apply.textContent = '잘라내고 내려받기';
+      els.apply.textContent = t('crop.apply');
     }
   });
 

@@ -3,6 +3,7 @@
   'use strict';
   const I = window.IMS;
   const $ = I.$;
+  const t = I.t;
 
   const A4 = { w: 595.28, h: 841.89 };
   const MARGIN = 28.35;          /* 10mm */
@@ -182,7 +183,7 @@
     if (!state.items.length) {
       const empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = '아직 사진이 없습니다. PDF로 묶을 사진을 올려 주세요. 위·아래 버튼으로 순서를 바꿀 수 있습니다.';
+      empty.textContent = t('pdf.empty');
       els.list.appendChild(empty);
       els.summary.hidden = true;
       return;
@@ -212,19 +213,19 @@
       up.type = 'button';
       up.className = 'icon-btn';
       up.textContent = '↑';
-      up.setAttribute('aria-label', item.name + ' 위로 옮기기');
+      up.setAttribute('aria-label', t('pdf.moveUp', { name: item.name }));
       up.disabled = index === 0;
       const down = document.createElement('button');
       down.type = 'button';
       down.className = 'icon-btn';
       down.textContent = '↓';
-      down.setAttribute('aria-label', item.name + ' 아래로 옮기기');
+      down.setAttribute('aria-label', t('pdf.moveDown', { name: item.name }));
       down.disabled = index === state.items.length - 1;
       const del = document.createElement('button');
       del.type = 'button';
       del.className = 'icon-btn';
       del.textContent = '✕';
-      del.setAttribute('aria-label', item.name + ' 목록에서 빼기');
+      del.setAttribute('aria-label', t('pdf.removeAria', { name: item.name }));
       mv.appendChild(up);
       mv.appendChild(down);
       mv.appendChild(del);
@@ -264,7 +265,7 @@
     els.sumCount.textContent = String(state.items.length);
     els.sumPages.textContent = String(state.items.length);
     const bytes = state.items.reduce(function (n, x) { return n + (x.size || 0); }, 0);
-    els.sumSize.textContent = '원본 ' + I.formatBytes(bytes);
+    els.sumSize.textContent = t('pdf.sumSize', { size: I.formatBytes(bytes) });
     els.make.disabled = state.busy;
     if (scrollY) window.scrollTo(0, scrollY);
   }
@@ -333,7 +334,7 @@
     state.busy = true;
     els.make.disabled = true;
     const label = els.make.textContent;
-    els.make.textContent = 'PDF 만드는 중…';
+    els.make.textContent = t('pdf.making');
     showProgress(true, 0);
     const opts = {
       mode: els.pageSize.value,
@@ -349,16 +350,16 @@
       }
       const blob = buildPdf(pages);
       const base = I.baseName(items[0].name) || 'photos';
-      const name = base + (items.length > 1 ? '-외' + (items.length - 1) + '장' : '') + '.pdf';
+      const name = base + (items.length > 1 ? t('pdf.nameSuffix', { n: items.length - 1 }) : '') + '.pdf';
       state.result = { blob: blob, name: name };
       els.result.hidden = false;
       els.resultName.textContent = name;
-      els.resultMeta.textContent = pages.length + '쪽 · ' + I.formatBytes(blob.size) + ' · PDF 1.4';
+      els.resultMeta.textContent = t('pdf.resultMeta', { pages: pages.length, size: I.formatBytes(blob.size) });
       showProgress(true, 1);
       I.downloadBlob(blob, name);
-      I.toast(pages.length + '쪽 PDF를 만들었습니다. (' + I.formatBytes(blob.size) + ')');
+      I.toast(t('pdf.done', { pages: pages.length, size: I.formatBytes(blob.size) }));
     } catch (err) {
-      I.toast('PDF를 만들지 못했습니다: ' + ((err && err.message) ? err.message : err), true);
+      I.toast(t('pdf.fail', { error: (err && err.message) ? err.message : err }), true);
       state.result = null;
       els.result.hidden = true;
     } finally {
@@ -373,7 +374,7 @@
   I.enablePaste(addFiles);
   I.consumeHandoff(function (files) {
     addFiles(files);
-    I.toast('넘겨받은 사진 ' + files.length + '장으로 바로 시작합니다.');
+    I.toast(t('common.handoff.started', { count: files.length }));
   });
 
   els.make.addEventListener('click', generate);

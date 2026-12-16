@@ -3,6 +3,7 @@
   'use strict';
   const I = window.IMS;
   const $ = I.$;
+  const t = I.t;
 
   const state = {
     items: [],
@@ -97,7 +98,7 @@
   async function convertOne(item) {
     if (item.isHeic) {
       if (!engineReady()) {
-        throw new Error('HEIC 변환 엔진을 불러오지 못했습니다. 페이지를 새로 고친 뒤 다시 시도해 주세요.');
+        throw new Error(t('heic.engineError'));
       }
       let out;
       try {
@@ -109,10 +110,10 @@
         });
       } catch (err) {
         const msg = (err && (err.message || err.code)) ? (err.message || err.code) : String(err);
-        throw new Error('HEIC 사진을 읽지 못했습니다. (' + msg + ')');
+        throw new Error(t('heic.readFail', { error: msg }));
       }
       const blob = Array.isArray(out) ? out[0] : out;
-      if (!blob || !blob.size) throw new Error('변환 결과가 비어 있습니다.');
+      if (!blob || !blob.size) throw new Error(t('heic.emptyResult'));
       if (blob.type === state.type) return blob;
       return reencode(blob, state.type);
     }
@@ -127,16 +128,16 @@
     const meta = el('div', 'meta');
     const name = el('div', 'name', item.name);
     name.title = item.name;
-    const sub = el('div', 'sub', '준비 중…');
+    const sub = el('div', 'sub', t('common.row.preparing'));
     meta.appendChild(name);
     meta.appendChild(sub);
     const actions = el('div', 'actions');
-    const dl = el('button', 'btn btn-ghost btn-sm', '다운로드');
+    const dl = el('button', 'btn btn-ghost btn-sm', t('common.btn.download'));
     dl.type = 'button';
     dl.disabled = true;
     const del = el('button', 'btn btn-ghost btn-sm', '✕');
     del.type = 'button';
-    del.setAttribute('aria-label', item.name + ' 목록에서 빼기');
+    del.setAttribute('aria-label', t('common.btn.removeAria', { name: item.name }));
     actions.appendChild(dl);
     actions.appendChild(del);
     row.appendChild(thumb);
@@ -162,21 +163,23 @@
     const sub = item.el.sub;
     sub.textContent = '';
     if (item.status === 'error') {
-      sub.appendChild(el('span', null, '변환할 수 없습니다: ' + (item.error || '알 수 없는 오류')));
+      sub.appendChild(el('span', null, t('common.row.failedConvert', { error: item.error || t('common.error.unknown') })));
       item.el.dl.disabled = true;
       return;
     }
     if (item.status === 'working' || !item.blob) {
-      sub.appendChild(el('span', null, I.formatBytes(item.size) + ' · 변환 중…'));
+      sub.appendChild(el('span', null, t('heic.working', { size: I.formatBytes(item.size) })));
       item.el.dl.disabled = true;
       return;
     }
     sub.appendChild(el('span', null, I.formatBytes(item.size) + ' → ' + I.formatBytes(item.blob.size)));
     sub.appendChild(el('span', item.blob.size <= item.size ? 'save' : 'grow',
-      item.blob.size <= item.size ? I.formatPercent(item.size, item.blob.size) + '% 감소' : '용량 증가'));
+      item.blob.size <= item.size
+        ? t('common.percent.decrease', { pct: I.formatPercent(item.size, item.blob.size) })
+        : t('heic.sizeIncrease')));
     if (item.outName && item.outName !== item.name) sub.appendChild(el('span', null, '· ' + item.outName));
     item.el.dl.disabled = false;
-    item.el.dl.textContent = '다운로드';
+    item.el.dl.textContent = t('common.btn.download');
   }
 
   function refresh() {
@@ -194,7 +197,7 @@
     els.sumBefore.textContent = I.formatBytes(before);
     els.sumAfter.textContent = I.formatBytes(after);
     els.zip.disabled = !done.length;
-    els.zip.textContent = done.length > 1 ? 'ZIP으로 모두 받기 (' + done.length + ')' : '결과 받기';
+    els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('common.zipOne');
   }
 
   function showProgress(show, ratio) {
@@ -209,7 +212,7 @@
     if (!list.length) { showProgress(false); refresh(); return; }
     showProgress(true, 0);
     if (list.some(function (x) { return x.isHeic; }) && !engineReady()) {
-      showNotice('HEIC 해독 엔진을 불러오지 못했습니다. 네트워크를 확인한 뒤 페이지를 새로 고쳐 주세요. (JPG·PNG 파일 변환은 그대로 됩니다.)');
+      showNotice(t('heic.notice'));
     }
     let done = 0;
     for (let i = 0; i < list.length; i++) {
@@ -260,7 +263,7 @@
     });
     if (!added) return;
     if (heicCount && !engineReady()) {
-      showNotice('HEIC 해독 엔진을 불러오지 못했습니다. 네트워크를 확인한 뒤 페이지를 새로 고쳐 주세요. (JPG·PNG 파일 변환은 그대로 됩니다.)');
+      showNotice(t('heic.notice'));
     } else if (heicCount) {
       showNotice('');
     }
@@ -302,7 +305,7 @@
     if (done.length === 1) { I.downloadBlob(done[0].blob, done[0].outName); return; }
     els.zip.disabled = true;
     const before = els.zip.textContent;
-    els.zip.textContent = 'ZIP 만드는 중…';
+    els.zip.textContent = t('common.zip.making');
     try {
       const used = {};
       const entries = done.map(function (x) {
@@ -310,9 +313,9 @@
       });
       const zipBlob = await I.buildZip(entries);
       I.downloadBlob(zipBlob, 'img-studio-heic-jpg.zip');
-      I.toast('ZIP 파일을 만들었습니다.');
+      I.toast(t('common.zip.created'));
     } catch (err) {
-      I.toast('ZIP을 만들지 못했습니다: ' + ((err && err.message) ? err.message : err), true);
+      I.toast(t('common.zip.failedDetail', { error: (err && err.message) ? err.message : err }), true);
     } finally {
       els.zip.textContent = before;
       els.zip.disabled = false;
@@ -321,8 +324,8 @@
 
   if (els.engineNote) {
     els.engineNote.textContent = engineReady()
-      ? 'HEIC 해독 엔진이 준비되었습니다. 첫 변환은 1~2초 더 걸릴 수 있습니다.'
-      : 'HEIC 해독 엔진을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.';
+      ? t('heic.engineReady')
+      : t('heic.engineLoading');
   }
 
   refresh();

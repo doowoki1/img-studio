@@ -3,6 +3,7 @@
   'use strict';
   const I = window.IMS;
   const $ = I.$;
+  const t = I.t;
 
   const SHOW_MAX = 8;
 
@@ -47,12 +48,12 @@
     if (file._url) img.src = file._url;
 
     const label = document.createElement('span');
-    label.textContent = file.name || ('사진 ' + (index + 1));
+    label.textContent = file.name || t('home.photoName', { n: index + 1 });
 
     const x = document.createElement('button');
     x.type = 'button';
     x.textContent = '✕';
-    x.setAttribute('aria-label', (file.name || '사진') + ' 빼기');
+    x.setAttribute('aria-label', t('common.btn.removeAria', { name: file.name || t('home.photo') }));
     x.addEventListener('click', function () {
       const at = state.files.indexOf(file);
       if (at >= 0) state.files.splice(at, 1);
@@ -76,7 +77,7 @@
       if (state.files.length > SHOW_MAX) {
         const more = document.createElement('span');
         more.className = 'qfile';
-        more.textContent = '외 ' + (state.files.length - SHOW_MAX) + '장';
+        more.textContent = t('home.more', { count: state.files.length - SHOW_MAX });
         els.files.appendChild(more);
       }
     }
@@ -90,7 +91,7 @@
     I.collectFiles(files, function (images) {
       images.forEach(function (f) { state.files.push(f); });
       render();
-      I.toast('사진 ' + state.files.length + '장을 올렸습니다. 아래에서 할 작업을 골라 주세요.');
+      I.toast(t('home.uploaded', { count: state.files.length }));
     }, { zipToast: false, allowHeic: true });
   }
 
@@ -102,7 +103,7 @@
       state.files.forEach(revoke);
       state.files = [];
       render();
-      I.toast('올린 사진을 비웠습니다.');
+      I.toast(t('home.cleared'));
     });
   }
 
@@ -110,20 +111,20 @@
     Array.prototype.slice.call(els.opts.querySelectorAll('.opt')).forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (!state.files.length) {
-          I.toast('먼저 사진을 올려 주세요.', true);
+          I.toast(t('home.needFiles'), true);
           return;
         }
         const tool = btn.dataset.tool;
         const buttons = Array.prototype.slice.call(els.opts.querySelectorAll('.opt'));
         const html = btn.innerHTML;
         buttons.forEach(function (b) { b.disabled = true; });
-        btn.textContent = '넘기는 중…';
+        btn.textContent = t('home.transferring');
         I.handoffPut(state.files).then(function (id) {
           window.location.href = tool + '?h=' + encodeURIComponent(id);
         }).catch(function () {
           buttons.forEach(function (b) { b.disabled = false; });
           btn.innerHTML = html;
-          I.toast('사진을 넘기지 못했습니다. 도구 화면에서 직접 올려 주세요.', true);
+          I.toast(t('home.transferFail'), true);
         });
       });
     });
