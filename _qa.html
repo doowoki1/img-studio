@@ -12,20 +12,42 @@
   .pane > b { display: block; padding: 4px 8px; background: #0f172a; color: #5eead4; font-size: 12px; }
   iframe { display: block; border: 0; background: #fff; }
   pre { margin: 0 12px 20px; background: #0f172a; color: #e2e8f0; padding: 10px; overflow: auto; font-size: 12px; }
+  body.shot { background: #fff; }
+  body.shot h1, body.shot pre, body.shot .row:nth-of-type(2), body.shot .pane > b { display: none; }
+  body.shot .row { padding: 0; gap: 0; }
+  body.shot .pane { border: 0; }
 </style>
 </head>
 <body>
 <h1>ImgFeather QA — 폭별 가로 넘침 · 콘솔 오류</h1>
 <div class="row">
-  <div class="pane"><b>PC 1280</b><iframe id="f1280" width="1280" height="900"></iframe></div>
+  <div class="pane"><b id="lbl1280">PC 1280</b><iframe id="f1280" width="1280" height="900"></iframe></div>
 </div>
 <div class="row">
   <div class="pane"><b>MOBILE 390</b><iframe id="f390" width="390" height="844"></iframe></div>
 </div>
 <pre id="out">running…</pre>
 <script>
-(async function () {
-  const pages = (location.hash.slice(1) || 'index.html').split(',');
+(function () {
+  const raw = location.hash.slice(1) || 'index.html';
+
+  /* ── 스크린샷 모드: #shot:페이지:폭:높이 ── */
+  if (raw.indexOf('shot:') === 0) {
+    const parts = raw.split(':');
+    const page = parts[1] || 'index.html';
+    const width = Number(parts[2] || 1280);
+    const height = Number(parts[3] || 1400);
+    document.body.className = 'shot';
+    const f = document.getElementById('f1280');
+    f.width = width;
+    f.height = height;
+    f.src = page;
+    document.getElementById('out').textContent = '';
+    return;
+  }
+
+  /* ── 검사 모드: #페이지,페이지,... ── */
+  const pages = raw.split(',');
   const out = [];
   const COLLECT = '<script>window.__qaErr=[];' +
     'window.addEventListener("error",function(e){window.__qaErr.push((e.message||"error")+" @"+(e.filename||"")+":"+e.lineno);});' +
@@ -37,7 +59,7 @@
     let html = await res.text();
     html = html.replace('<head>', '<head>' + COLLECT);
     await new Promise(function (resolve) {
-      frame.onload = function () { setTimeout(resolve, 1500); };
+      frame.onload = function () { setTimeout(resolve, 1200); };
       frame.srcdoc = html;
     });
     const d = frame.contentDocument;
@@ -54,7 +76,7 @@
     });
     const errs = (win.__qaErr || []);
     out.push(page + ' @' + width + ' · status=' + res.status + ' · innerWidth=' + iw +
-      ' · scrollWidth=' + sw + ' · overflow=' + (sw - iw) + 'px' +
+      ' · scrollWidth=' + sw + ' · overflow=' + Math.max(0, sw - iw) + 'px' +
       (worst ? ' · worst=' + worst.sel + ' +' + worst.over + 'px' : '') +
       ' · consoleErrors=' + errs.length + (errs.length ? ' → ' + errs.slice(0, 3).join(' | ') : ''));
     document.getElementById('out').textContent = out.join('\n');
@@ -64,15 +86,17 @@
   const frame1280 = document.getElementById('f1280');
   const frame390 = document.getElementById('f390');
   let allOk = true;
-  for (const p of pages) {
-    const a = await load(frame1280, p, 1280);
-    const b = await load(frame390, p, 390);
-    allOk = allOk && a.ok && b.ok;
-  }
-  out.push('----');
-  out.push(allOk ? 'RESULT: OK (넘침 0px · 콘솔 오류 0건)' : 'RESULT: CHECK ABOVE');
-  document.getElementById('out').textContent = out.join('\n');
-  window.__qaDone = true;
+  (async function () {
+    for (const p of pages) {
+      const a = await load(frame1280, p, 1280);
+      const b = await load(frame390, p, 390);
+      allOk = allOk && a.ok && b.ok;
+    }
+    out.push('----');
+    out.push(allOk ? 'RESULT: OK (넘침 0px · 콘솔 오류 0건)' : 'RESULT: CHECK ABOVE');
+    document.getElementById('out').textContent = out.join('\n');
+    window.__qaDone = true;
+  })();
 })();
 </script>
 </body>
