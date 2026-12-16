@@ -47,6 +47,9 @@
     if (opt) opt.disabled = true;
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — 합치는 순서도 이 배열을 따른다 */
+  let sort = null;
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -141,6 +144,7 @@
     els.orderList.textContent = '';
     els.empty.hidden = state.items.length > 0;
     els.orderList.hidden = state.items.length === 0;
+    if (sort) sort.setCount(state.items.length);
     state.items.forEach(function (item, i) {
       const row = el('div', 'order-item');
       row.appendChild(el('span', 'num', String(i + 1)));
@@ -229,7 +233,14 @@
     }
     renderOrder();
     update();
+    if (sort) sort.apply();
   }
+
+  sort = I.setupSortBar(els.orderList, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    renderOrder();
+    update();
+  });
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);

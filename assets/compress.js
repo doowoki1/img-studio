@@ -60,6 +60,9 @@
     if (opt) opt.disabled = true;
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — 결과·ZIP 순서도 이 배열을 따른다 */
+  let sort = null;
+
   function pickType(file) {
     if (file.type === 'image/png') return 'image/png';
     if (file.type === 'image/webp') return 'image/webp';
@@ -276,6 +279,7 @@
     if (!state.items.length) {
       els.summary.hidden = true;
       if (els.empty) els.empty.hidden = false;
+      if (sort) sort.setCount(0);
       return;
     }
     if (els.empty) els.empty.hidden = true;
@@ -289,6 +293,7 @@
     els.sumSave.textContent = pct > 0 ? t('common.percent.decrease', { pct: pct }) : t('compress.sum.noSave');
     els.zip.disabled = done.length === 0;
     els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('common.zipOne');
+    if (sort) sort.setCount(state.items.length);
   }
 
   function showProgress(show, ratio) {
@@ -317,7 +322,7 @@
       }
       return {
         blob: blob,
-        name: I.baseName(item.name) + '-compressed.' + I.mimeExt(type),
+        name: I.fileNameFor(item.name, type),
         type: type,
         kept: false
       };
@@ -404,7 +409,7 @@
             : (resized ? w + '×' + h : t('compress.target.lossless'));
           return {
             blob: hit.blob,
-            name: I.baseName(item.name) + '-' + targetLabel(state.targetKb).toLowerCase() + '.' + I.mimeExt(type),
+            name: I.fileNameFor(item.name, type),
             type: type,
             kept: false,
             targetBytes: targetBytes,
@@ -478,6 +483,7 @@
       mountRow(item);
     });
     refresh();
+    if (sort) sort.apply();
     scheduleRun();
   }
 
@@ -514,6 +520,12 @@
     }
     scheduleRun();
   }
+
+  sort = I.setupSortBar(els.rows, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    I.reorderRows(state.items);
+    refresh();
+  });
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);

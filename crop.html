@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이미지 자르기 — 사진 크롭(1:1·4:3·16:9, 무료) | ImgFeather</title>
-<meta name="description" content="마우스나 손가락으로 드래그해 사진을 원하는 부분만 잘라냅니다. 1:1, 4:3, 16:9 비율 프리셋과 90° 회전 지원. 설치 없이 브라우저에서 바로.">
+<meta name="description" content="마우스나 손가락으로 드래그해 사진을 원하는 부분만 잘라냅니다. 1:1, 4:3, 16:9 비율 프리셋과 90° 회전, 여러 장을 올리면 한 장씩 이어서 자르기. 설치 없이 브라우저에서 바로.">
 <link rel="canonical" href="https://doowoki1.github.io/img-studio/crop.html">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImgFeather">
 <meta property="og:title" content="이미지 자르기 — 사진 크롭 | ImgFeather">
-<meta property="og:description" content="드래그로 원하는 부분만 자르고 1:1·4:3·16:9 비율로 맞추세요.">
+<meta property="og:description" content="드래그로 원하는 부분만 자르고 1:1·4:3·16:9 비율로 맞추세요. 여러 장은 한 장씩 이어서 자릅니다.">
 <meta property="og:url" content="https://doowoki1.github.io/img-studio/crop.html">
-<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=16">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=17">
 <meta property="og:image:alt" content="ImgFeather — 이미지 자르기">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=16">
+<link rel="stylesheet" href="assets/style.css?v=17">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +52,15 @@
       "name": "여러 장을 한 번에 자를 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "자르기는 남길 위치를 눈으로 정하는 작업이라 한 장씩 처리합니다. 여러 장의 크기를 한 번에 바꾸려면 <a href=\"resize.html\">크기 조절</a>을 쓰세요."
+        "text": "여러 장(과 ZIP)을 한 번에 올릴 수 있습니다. 자르기는 남길 위치를 눈으로 정하는 작업이라 한 장씩 처리하지만, 한 장을 저장하면 다음 사진이 자동으로 열려 바로 이어서 자를 수 있고 완료한 사진은 ZIP으로 한 번에 받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "저장한 파일 이름은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원본 파일 이름 그대로 저장되고, 형식이 바뀌는 경우에만 확장자가 바뀝니다. ZIP 안의 파일 이름도 원본 이름 그대로입니다."
       }
     },
     {
@@ -97,7 +105,7 @@
   <div class="page-head">
     <p class="crumbs"><a href="./">ImgFeather</a> › 자르기</p>
     <h1>이미지 자르기</h1>
-    <p>사진 위를 드래그해 남길 부분을 정하세요. 모서리를 끌어 크기를 조절하고, 상자 안을 끌면 위치가 옮겨집니다.</p>
+    <p>사진 위를 드래그해 남길 부분을 정하세요. 여러 장을 올리면 한 장을 저장할 때마다 다음 사진이 자동으로 열립니다.</p>
   </div>
 
   <div class="tool-layout">
@@ -145,8 +153,8 @@
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="자를 이미지 선택">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span>
           <strong>자를 사진을 끌어다 놓으세요</strong>
-          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 한 장씩 자릅니다 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요 · <b>ZIP</b>도 풀어서 처리</span>
-          <input type="file" id="file-input" accept="image/*">
+          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 여러 장을 한 번에 (한 장씩 이어서 자릅니다) · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요 · <b>ZIP</b>도 풀어서 처리</span>
+          <input type="file" id="file-input" accept="image/*,.zip,application/zip" multiple>
         </div>
       </div>
 
@@ -165,7 +173,7 @@
       </div>
 
       <div class="panel" id="result-panel" hidden>
-        <h2>자른 결과</h2>
+        <h2>방금 자른 결과</h2>
         <div class="row">
           <img class="thumb" id="result-thumb" alt="">
           <div class="meta">
@@ -177,16 +185,33 @@
           </div>
         </div>
       </div>
+
+      <div class="panel" id="queue-panel" hidden>
+        <div class="queue-head">
+          <h2>자를 사진 목록</h2>
+          <span class="queue-pos" id="queue-pos">-</span>
+          <span class="queue-pos" id="queue-done"></span>
+        </div>
+        <p class="queue-name" id="queue-name"></p>
+        <div class="rows" id="queue-list"></div>
+        <div class="queue-actions">
+          <button class="btn btn-ghost btn-sm" id="prev-file" type="button">← 이전</button>
+          <button class="btn btn-ghost btn-sm" id="next-file" type="button">다음 →</button>
+          <button class="btn btn-ghost btn-sm" id="skip-file" type="button">건너뛰기</button>
+          <span class="spacer" aria-hidden="true"></span>
+          <button class="btn btn-primary btn-sm" id="queue-zip" type="button" disabled>ZIP으로 받기</button>
+        </div>
+      </div>
     </section>
   </div>
 
   <section style="padding:24px 0 4px">
     <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-.02em">사용법</h2>
     <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9">
-      <li>자를 사진을 끌어다 놓거나 <b>파일 선택</b>(또는 <b>Ctrl+V</b>)으로 올립니다. 자르기는 한 장씩 작업합니다.</li>
-      <li><b>비율</b>에서 자유·1:1·4:3·16:9 중 하나를 고르고, 사진 위를 드래그해 남길 부분을 정합니다.</li>
-      <li>상자 안을 끌면 위치가, 모서리를 끌면 크기가 바뀝니다. 상자를 클릭한 뒤 화살표 키로 미세 조정할 수 있습니다.</li>
-      <li><b>잘라내고 내려받기</b>를 누르면 원본 해상도로 잘라 바로 내려받습니다.</li>
+      <li>자를 사진을 끌어다 놓거나 <b>파일 선택</b>(또는 <b>Ctrl+V</b>)으로 올립니다. 여러 장을 한 번에 올려도 됩니다.</li>
+      <li>올린 사진은 <b>자를 사진 목록</b>에 차례로 쌓입니다. <b>A → Z</b>·<b>Z → A</b>로 파일명을 정렬하고, 목록에서 사진을 눌러 순서를 오가며 작업할 수 있습니다.</li>
+      <li><b>비율</b>에서 자유·1:1·4:3·16:9 중 하나를 고르고, 사진 위를 드래그해 남길 부분을 정합니다. 상자를 클릭한 뒤 화살표 키로 미세 조정할 수 있습니다.</li>
+      <li><b>잘라내고 내려받기</b>를 누르면 원본 해상도로 잘라 받고, 다음 사진이 자동으로 열립니다. 건너뛰기·이전·다음으로 이동하고, 완료한 사진은 <b>ZIP으로 받기</b>로 한 번에 받습니다.</li>
     </ol>
   </section>
 
@@ -206,7 +231,11 @@
     </details>
     <details>
       <summary>여러 장을 한 번에 자를 수 있나요?</summary>
-      <p>자르기는 남길 위치를 눈으로 정하는 작업이라 한 장씩 처리합니다. 여러 장의 크기를 한 번에 바꾸려면 <a href="resize.html">크기 조절</a>을 쓰세요.</p>
+      <p>네. 여러 장(또는 ZIP)을 한 번에 올린 뒤 한 장씩 자릅니다. <b>잘라내고 내려받기</b>를 누르면 저장과 동시에 다음 사진이 캔버스에 열려 끊김 없이 이어서 작업할 수 있습니다. 완료한 사진은 목록에서 개별로 받거나 <b>ZIP으로 받기</b>로 한 번에 받습니다.</p>
+    </details>
+    <details>
+      <summary>저장한 파일 이름은 어떻게 되나요?</summary>
+      <p>자른 사진은 <b>원본 파일 이름 그대로</b> 저장됩니다(형식이 바뀔 때만 확장자가 바뀝니다). ZIP 안의 파일 이름도 원본 이름 그대로입니다.</p>
     </details>
     <details>
       <summary>사진이 서버로 전송되나요?</summary>
@@ -245,9 +274,9 @@
   </div>
 </footer>
 
-<script src="assets/vendor/fflate.min.js?v=16"></script>
-<script src="assets/i18n.js?v=16"></script>
-<script src="assets/common.js?v=16"></script>
-<script src="assets/crop.js?v=16"></script>
+<script src="assets/vendor/fflate.min.js?v=17"></script>
+<script src="assets/i18n.js?v=17"></script>
+<script src="assets/common.js?v=17"></script>
+<script src="assets/crop.js?v=17"></script>
 </body>
 </html>

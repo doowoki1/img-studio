@@ -34,6 +34,9 @@
     if (opt) opt.disabled = true;
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — 결과·ZIP 순서도 이 배열을 따른다 */
+  let sort = null;
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -164,6 +167,7 @@
     if (!state.items.length) {
       els.summary.hidden = true;
       if (els.empty) els.empty.hidden = false;
+      if (sort) sort.setCount(0);
       return;
     }
     if (els.empty) els.empty.hidden = true;
@@ -180,6 +184,7 @@
     els.sumAfter.textContent = I.formatBytes(after);
     els.zip.disabled = done.length === 0;
     els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('exif.zip');
+    if (sort) sort.setCount(state.items.length);
   }
 
   function showProgress(show, ratio) {
@@ -207,7 +212,7 @@
       const after = await I.readMeta(blob);
       return {
         blob: blob,
-        name: I.baseName(item.name) + '-clean.' + I.mimeExt(outType),
+        name: I.fileNameFor(item.name, outType),
         after: after,
         clean: !I.metaLeaks(after)
       };
@@ -287,8 +292,15 @@
       added.push(readItemMeta(item));
     });
     refresh();
+    if (sort) sort.apply();
     Promise.all(added).then(scheduleRun);
   }
+
+  sort = I.setupSortBar(els.rows, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    I.reorderRows(state.items);
+    refresh();
+  });
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);

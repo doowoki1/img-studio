@@ -41,6 +41,9 @@
     return String(Math.round(v * 100) / 100);
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — PDF 페이지 순서도 이 배열을 따른다 */
+  let sort = null;
+
   function asciiBytes(str) {
     const b = new Uint8Array(str.length);
     for (let i = 0; i < str.length; i++) b[i] = str.charCodeAt(i) & 0xff;
@@ -186,8 +189,10 @@
       empty.textContent = t('pdf.empty');
       els.list.appendChild(empty);
       els.summary.hidden = true;
+      if (sort) sort.setCount(0);
       return;
     }
+    if (sort) sort.setCount(state.items.length);
     state.items.forEach(function (item, index) {
       const row = document.createElement('div');
       row.className = 'order-item';
@@ -327,7 +332,14 @@
       if (i === state.items.length - 1 || (i - start) % 3 === 2) render();
     }
     render();
+    if (sort) sort.apply();
   }
+
+  sort = I.setupSortBar(els.list, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    invalidateResult();
+    render();
+  });
 
   async function generate() {
     if (state.busy || !state.items.length) return;

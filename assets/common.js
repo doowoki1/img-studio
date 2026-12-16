@@ -40,9 +40,113 @@
     return 'img';
   }
 
+  /* 결과 파일 이름: 형식이 그대로면 원본 파일명 그대로, 형식이 바뀌었을 때만 확장자를 교체한다.
+     photo.png -> photo.png(압축·리사이즈), photo.png -> photo.webp(변환), photo.jpeg -> photo.jpeg */
+  function fileNameFor(name, mime) {
+    const src = String(name || 'image');
+    const ext = mimeExt(mime);
+    const srcExt = extName(src);
+    const norm = function (v) { return v === 'jpeg' ? 'jpg' : v; };
+    if (srcExt && norm(srcExt) === norm(ext)) return src;
+    return baseName(src) + '.' + ext;
+  }
+
   function formatPercent(from, to) {
     if (!from) return '-';
     return Math.round((1 - to / from) * 100);
+  }
+
+  /* ── 파일명 정렬 ──────────────────────────────────
+     img2.jpg 가 img10.jpg 보다 앞에 오도록 숫자를 자연 순서로 비교한다. */
+  function naturalCompare(a, b) {
+    return String(a == null ? '' : a).localeCompare(String(b == null ? '' : b), undefined, {
+      numeric: true,
+      sensitivity: 'base'
+    });
+  }
+
+  /* mode: 'asc' | 'desc' | 'original'(= 올린 순서, id 오름차순) */
+  function sortItems(items, mode) {
+    const list = (items || []).slice();
+    if (mode === 'asc' || mode === 'desc') {
+      const sign = mode === 'desc' ? -1 : 1;
+      list.sort(function (a, b) {
+        const r = naturalCompare(a && a.name, b && b.name);
+        if (r) return sign * r;
+        return ((a && a.id) || 0) - ((b && b.id) || 0);
+      });
+      return list;
+    }
+    list.sort(function (a, b) { return ((a && a.id) || 0) - ((b && b.id) || 0); });
+    return list;
+  }
+
+  /* item.el.row 를 가진 목록 도구에서 화면 순서를 배열 순서에 맞춘다 */
+  function reorderRows(items) {
+    if (!items || !items.length) return;
+    const first = items[0];
+    const parent = first && first.el && first.el.row && first.el.row.parentNode;
+    if (!parent) return;
+    items.forEach(function (x) {
+      if (x && x.el && x.el.row && x.el.row.parentNode === parent) parent.appendChild(x.el.row);
+    });
+  }
+
+  /* 파일 목록 위에 A → Z / Z → A / 올린 순서 버튼을 만든다.
+     목록의 실제 처리·출력 순서는 도구가 onChange(mode) 에서 배열을 바꿔 맞춘다. */
+  function setupSortBar(anchor, onChange) {
+    if (!anchor || !anchor.parentNode) return null;
+    const wrap = document.createElement('div');
+    wrap.className = 'sortbar';
+    wrap.hidden = true;
+
+    const label = document.createElement('span');
+    label.className = 'sortbar-label';
+    label.textContent = t('common.sort.label');
+
+    const chipsEl = document.createElement('div');
+    chipsEl.className = 'chips';
+    const MODES = [
+      ['asc', 'common.sort.az'],
+      ['desc', 'common.sort.za'],
+      ['original', 'common.sort.original']
+    ];
+    let mode = 'original';
+    const btns = [];
+
+    function sync() {
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.sort === mode ? 'true' : 'false');
+      });
+    }
+
+    MODES.forEach(function (pair) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip chip-sm';
+      b.dataset.sort = pair[0];
+      b.textContent = t(pair[1]);
+      b.setAttribute('aria-pressed', pair[0] === mode ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        mode = pair[0];
+        sync();
+        if (onChange) onChange(mode);
+      });
+      chipsEl.appendChild(b);
+      btns.push(b);
+    });
+
+    wrap.appendChild(label);
+    wrap.appendChild(chipsEl);
+    anchor.parentNode.insertBefore(wrap, anchor);
+
+    return {
+      el: wrap,
+      mode: function () { return mode; },
+      setCount: function (n) { wrap.hidden = !(n > 1); },
+      /* 파일을 더 올렸을 때 이미 고른 정렬을 다시 적용 */
+      apply: function () { if (mode !== 'original' && onChange) onChange(mode); }
+    };
   }
 
   /* 여러 개가 겹쳐도 서로 덮어쓰지 않도록 토스트를 쌓는다 */
@@ -852,7 +956,12 @@
     baseName: baseName,
     extName: extName,
     mimeExt: mimeExt,
+    fileNameFor: fileNameFor,
     formatPercent: formatPercent,
+    naturalCompare: naturalCompare,
+    sortItems: sortItems,
+    reorderRows: reorderRows,
+    setupSortBar: setupSortBar,
     toast: toast,
     isHeic: isHeic,
     heicMessage: heicMessage,

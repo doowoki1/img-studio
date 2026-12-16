@@ -71,6 +71,9 @@
     if (opt) opt.disabled = true;
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — 결과·ZIP 순서도 이 배열을 따른다 */
+  let sort = null;
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -372,12 +375,11 @@
       }
       if (!out) throw new Error(t('pipeline.error.target', { target: targetLabel(state.targetKb) }));
 
-      const suffix = target ? targetLabel(state.targetKb).toLowerCase() : 'q' + Math.round((out.q || state.quality) * 100);
       item.blob = out.blob;
       item.outSize = out.blob.size;
       item.width = out.w;
       item.height = out.h;
-      item.outName = I.baseName(item.name) + '-' + suffix + '.' + I.mimeExt(type);
+      item.outName = I.fileNameFor(item.name, type);
       item.targetBytes = target;
       item.metaAfter = await I.readMeta(out.blob);
       return true;
@@ -459,9 +461,11 @@
       if (els.summary) els.summary.hidden = true;
       if (els.kpi) els.kpi.hidden = true;
       if (els.empty) els.empty.hidden = false;
+      if (sort) sort.setCount(0);
       return;
     }
     if (els.empty) els.empty.hidden = true;
+    if (sort) sort.setCount(state.items.length);
 
     let before = 0;
     let after = 0;
@@ -513,8 +517,15 @@
       mountRow(item);
     });
     refresh();
+    if (sort) sort.apply();
     scheduleRun();
   }
+
+  sort = I.setupSortBar(els.rows, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    I.reorderRows(state.items);
+    refresh();
+  });
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);

@@ -35,6 +35,8 @@
     previewMeta: $('#preview-meta')
   };
 
+  let sort = null;
+
   function params() {
     return {
       tol: Number(els.tolerance.value) / 100,
@@ -250,6 +252,7 @@
       els.summary.hidden = true;
       els.previewPanel.hidden = true;
       if (els.empty) els.empty.hidden = false;
+      if (sort) sort.setCount(0);
     } else {
       if (els.empty) els.empty.hidden = true;
       els.summary.hidden = false;
@@ -260,6 +263,7 @@
       els.sumAfter.textContent = I.formatBytes(after);
       els.zip.disabled = !done.length;
       els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('common.zipOne');
+      if (sort) sort.setCount(state.items.length);
     }
     if (!state.selId && done.length) {
       state.selId = done[0].id;
@@ -301,7 +305,7 @@
       blob: blob,
       previewUrl: previewUrl,
       thumbUrl: thumbUrl,
-      outName: I.baseName(item.name) + '-transparent.png'
+      outName: I.fileNameFor(item.name, 'image/png')
     };
   }
 
@@ -360,8 +364,15 @@
       mountRow(item);
     });
     refresh();
+    if (sort) sort.apply();
     schedule();
   }
+
+  sort = I.setupSortBar(els.rows, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    I.reorderRows(state.items);
+    refresh();
+  });
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);

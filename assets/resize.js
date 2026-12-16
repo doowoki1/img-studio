@@ -48,6 +48,17 @@
     if (opt) opt.disabled = true;
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — 결과·ZIP 순서도 이 배열을 따른다 */
+  let sort = null;
+
+  /* 버튼에는 "실제 크기"가 아니라 "실제로 줄어드는 비율"을 적는다.
+     25% 크기 = 75% 축소, 75% 크기 = 25% 축소. */
+  function pctLabel(pct) {
+    const p = Math.round(pct);
+    if (p === 100) return t('resize.pctOrig');
+    return t('resize.pctSmaller', { pct: 100 - p });
+  }
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -147,6 +158,7 @@
     if (!state.items.length) {
       els.summary.hidden = true;
       if (els.empty) els.empty.hidden = false;
+      if (sort) sort.setCount(0);
       return;
     }
     if (els.empty) els.empty.hidden = true;
@@ -158,6 +170,7 @@
     els.sumAfter.textContent = I.formatBytes(after);
     els.zip.disabled = done.length === 0;
     els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('common.zipOne');
+    if (sort) sort.setCount(state.items.length);
   }
 
   function showProgress(show, ratio) {
@@ -188,7 +201,7 @@
       const blob = await I.canvasToBlob(canvas, outType, outType === 'image/png' ? undefined : 0.92);
       return {
         blob: blob,
-        name: I.baseName(item.name) + '-' + t.w + 'x' + t.h + '.' + I.mimeExt(outType)
+        name: I.fileNameFor(item.name, outType)
       };
     } finally {
       img.release();
@@ -242,8 +255,15 @@
       mountRow(item);
     });
     refresh();
+    if (sort) sort.apply();
     scheduleRun();
   }
+
+  sort = I.setupSortBar(els.rows, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    I.reorderRows(state.items);
+    refresh();
+  });
 
   I.setupDropzone(els.drop, addFiles);
   I.enablePaste(addFiles);
@@ -270,10 +290,18 @@
       $$('.chip', els.pctChips).forEach(function (b) {
         b.setAttribute('aria-pressed', String(b === btn));
       });
-      els.pctVal.textContent = state.pct + '%';
+      els.pctVal.textContent = pctLabel(state.pct);
       scheduleRun();
     });
   });
+
+  /* 칩 문구를 현재 언어·실제 축소 비율에 맞춰 다시 적는다 */
+  $$('.chip', els.pctChips).forEach(function (b) {
+    const pct = parseInt(b.dataset.pct, 10);
+    b.textContent = pctLabel(pct);
+    b.setAttribute('aria-label', pctLabel(pct));
+  });
+  els.pctVal.textContent = pctLabel(state.pct);
 
   els.width.addEventListener('input', function () {
     state.width = Math.round(I.readNumber(els.width, 0)) || null;

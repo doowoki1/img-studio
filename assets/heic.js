@@ -37,6 +37,9 @@
     return typeof window.heic2any === 'function';
   }
 
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — 결과·ZIP 순서도 이 배열을 따른다 */
+  let sort = null;
+
   function showNotice(text) {
     if (!els.notice) return;
     els.notice.hidden = !text;
@@ -51,11 +54,7 @@
   }
 
   function outNameFor(item) {
-    const base = I.baseName(item.name);
-    const ext = I.mimeExt(state.type);
-    const srcExt = I.extName(item.name);
-    if (srcExt === ext) return base + '-converted.' + ext;
-    return base + '.' + ext;
+    return I.fileNameFor(item.name, state.type);
   }
 
   function reencode(file, type) {
@@ -187,6 +186,7 @@
     if (!state.items.length) {
       els.summary.hidden = true;
       if (els.empty) els.empty.hidden = false;
+      if (sort) sort.setCount(0);
       return;
     }
     if (els.empty) els.empty.hidden = true;
@@ -198,6 +198,7 @@
     els.sumAfter.textContent = I.formatBytes(after);
     els.zip.disabled = !done.length;
     els.zip.textContent = done.length > 1 ? t('common.zipAll', { count: done.length }) : t('common.zipOne');
+    if (sort) sort.setCount(state.items.length);
   }
 
   function showProgress(show, ratio) {
@@ -268,8 +269,15 @@
       showNotice('');
     }
     refresh();
+    if (sort) sort.apply();
     run();
   }
+
+  sort = I.setupSortBar(els.rows, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    I.reorderRows(state.items);
+    refresh();
+  });
 
   I.setupDropzone(els.drop, addFiles, { allowHeic: true, zipToast: false });
   I.enablePaste(addFiles);

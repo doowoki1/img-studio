@@ -69,8 +69,10 @@
     progress: $('#progress')
   };
 
-  function fontFor(px) {
-    return '700 ' + px + 'px "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif';
+  /* 파일 목록 정렬 (A → Z / Z → A / 올린 순서) — ZIP 순서도 이 배열을 따른다 */
+  let sort = null;
+
+  function fontFor(px) {    return '700 ' + px + 'px "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif';
   }
 
   function sizeValue() {
@@ -242,6 +244,7 @@
   function renderList() {
     if (!els.listPanel) return;
     els.listPanel.hidden = state.items.length === 0;
+    if (sort) sort.setCount(state.items.length);
     els.wmList.textContent = '';
     els.listCount.textContent = state.items.length ? t('watermark.listCount', { n: state.items.length }) : '';
     state.items.forEach(function (item) {
@@ -355,9 +358,16 @@
     if (added) {
       if (!state.selected) selectItem(state.items[0]);
       else render();
+      if (sort) sort.apply();
       I.toast(t('watermark.uploaded', { n: added }));
     }
   }
+
+  sort = I.setupSortBar(els.wmList, function (mode) {
+    state.items = I.sortItems(state.items, mode);
+    renderList();
+    updateStatus();
+  });
 
   /* ── 모드·옵션 ─────────────────────────────────── */
   function applyMode(mode) {
@@ -429,7 +439,6 @@
     els.download.textContent = t('watermark.making');
     setProgress(0.01);
 
-    const ext = I.mimeExt(state.format);
     const quality = state.format === 'image/png' ? undefined : 0.92;
     const used = {};
     const entries = [];
@@ -453,7 +462,7 @@
         }
         const blob = await I.canvasToBlob(canvas, state.format, quality);
         entries.push({
-          name: I.uniqueName(I.zipPath(item, I.baseName(item.name) + '-watermark.' + ext), used),
+          name: I.uniqueName(I.zipPath(item, I.fileNameFor(item.name, state.format)), used),
           blob: blob
         });
         setProgress((i + 1) / state.items.length);
