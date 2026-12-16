@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA harness</title>
+<style>
+  body { margin: 0; font: 13px/1.5 monospace; background: #111; color: #0f0; }
+  #out { margin: 0; padding: 10px; white-space: pre-wrap; }
+  iframe { display: block; border: 0; background: #fff; }
+  body.shot { background: #fff; }
+  body.shot iframe { position: absolute; left: 0; top: 0; }
+  body.shot #out { display: none; }
+</style>
+</head>
+<body>
+<iframe id="frame" width="390" height="900"></iframe>
+<pre id="out">running</pre>
+<script>
+(function () {
+  'use strict';
+  var PAGES = ['index.html', 'pipeline.html', 'compress.html', 'resize.html', 'crop.html', 'convert.html',
+    'watermark.html', 'heic.html', 'white-bg.html', 'to-pdf.html', 'exif.html', 'rotate.html', 'merge.html',
+    'pdf-to-img.html', 'privacy.html', 'terms.html', 'contact.html', '404.html'];
+  var frame = document.getElementById('frame');
+  var out = document.getElementById('out');
+  var lines = [];
+  var errors = [];
+
+  function log(s) { lines.push(s); out.textContent = lines.join('\n'); }
+
+  function measure(doc, win) {
+    var vw = win.innerWidth;
+    var docOverflow = doc.documentElement.scrollWidth - doc.documentElement.clientWidth;
+    var maxRight = 0, culprit = '';
+    var all = doc.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+      if (r.right > maxRight) {
+        maxRight = r.right;
+        culprit = el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : '');
+      }
+    }
+    var nav = doc.querySelector('.nav-links');
+    var rows = 0;
+    if (nav) {
+      var tops = {};
+      var links = nav.querySelectorAll('a');
+      for (var j = 0; j < links.length; j++) tops[Math.round(links[j].getBoundingClientRect().top)] = 1;
+      rows = Object.keys(tops).length;
+    }
+    var headerH = 0;
+    var header = doc.querySelector('.site-header');
+    if (header) headerH = Math.round(header.getBoundingClientRect().height);
+    return {
+      docOverflow: docOverflow,
+      maxRightOver: Math.round(maxRight - vw),
+      culprit: maxRight > vw + 1 ? culprit : '',
+      navRows: rows,
+      headerH: headerH,
+      title: doc.title.slice(0, 40)
+    };
+  }
+
+  function runShot(spec) {
+    /* spec: page:width:height */
+    var parts = spec.split(':');
+    document.body.classList.add('shot');
+    frame.width = parts[1] || 390;
+    frame.height = parts[2] || 900;
+    frame.src = parts[0] + '?_=' + Date.now();
+    document.title = 'SHOT READY';
+  }
+
+  function runMatrix(widths) {
+    var list = [];
+    PAGES.forEach(function (p) { widths.forEach(function (w) { list.push({ page: p, width: w }); }); });
+    var i = 0;
+    function next() {
+      if (i >= list.length) {
+        document.title = 'RESULT: DONE';
+        log('RESULT: DONE');
+        return;
+      }
+      var item = list[i++];
+      frame.width = item.width;
+      frame.height = 900;
+      errors = [];
+      frame.onload = function () {
+        var doc, win;
+        try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) {
+          log(item.page + ' ' + item.width + ' CROSS-ORIGIN'); next(); return;
+        }
+        function onErr(ev) {
+          errors.push(String(ev.message || (ev.reason && ev.reason.message) || 'error'));
+        }
+        try {
+          win.addEventListener('error', onErr);
+          win.addEventListener('unhandledrejection', onErr);
+        } catch (e) { }
+        setTimeout(function () {
+          var m = measure(doc, win);
+          var ok = win.IMF && win.IMF_I18N;
+          var pdf = item.page === 'pdf-to-img.html' ? !!win.pdfjsLib : true;
+          log(JSON.stringify({
+            page: item.page, w: item.width,
+            overflow: m.docOverflow, right: m.maxRightOver, culprit: m.culprit,
+            navRows: m.navRows, headerH: m.headerH,
+            imf: !!ok, pdf: pdf,
+            errors: errors.slice(0, 4)
+          }));
+          next();
+        }, 900);
+      };
+      frame.src = item.page + '?qa=' + Date.now() + '-' + i;
+    }
+    next();
+  }
+
+  var hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+  var q = new URLSearchParams(location.search);
+  if (hash.indexOf('shot:') === 0) {
+    runShot(hash.slice(5));
+  } else {
+    var widths = (q.get('w') || '390,1280').split(',').map(Number);
+    runMatrix(widths);
+  }
+})();
+</script>
+</body>
+</html>
