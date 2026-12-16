@@ -199,7 +199,7 @@
   }
 
   function drawPreviewCanvas(img, item) {
-    const c = transformCanvas(img, item, 820, 470);
+    const c = transformCanvas(img, item, 780, 360);
     const out = els.preview;
     out.width = c.width;
     out.height = c.height;

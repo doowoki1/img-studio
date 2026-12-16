@@ -207,7 +207,7 @@
     }
     els.previewNote.textContent = state.items.length < 2 ? t('merge.needTwo') : t('merge.previewNote');
 
-    const scale = Math.min(1, 900 / plan.w, 560 / plan.h);
+    const scale = Math.min(1, 900 / plan.w, 420 / plan.h);
     const canvas = els.preview;
     canvas.width = Math.max(1, Math.round(plan.w * scale));
     canvas.height = Math.max(1, Math.round(plan.h * scale));
