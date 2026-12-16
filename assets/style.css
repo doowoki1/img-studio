@@ -155,28 +155,29 @@ a { color: var(--brand); }
 .nav-links a.nav-primary:hover { background: var(--brand-ink); color: #fff; }
 .nav-links a.nav-primary[aria-current="page"] { background: var(--brand-ink); color: #fff; box-shadow: none; }
 
+/* 도구가 13개로 늘어 모바일에서는 폭에 맞춰 두 줄로 흐르게 한다 (넘침 없이, 이름은 자르지 않음) */
 @media (max-width: 860px) {
   .nav-bar { gap: 6px 10px; padding: 8px 16px; min-height: 54px; }
   .nav-links {
     margin-left: 0;
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 3px;
   }
   .nav-links a {
-    padding: 6px 3px;
+    padding: 6px 7px;
     font-size: 12px;
     text-align: center;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .brand small { display: none; }
 }
 
-@media (max-width: 400px) {
-  .nav-links a { font-size: 11.5px; padding: 6px 1px; }
+@media (max-width: 460px) {
+  .nav-links { gap: 2px; }
+  .nav-links a { font-size: 11px; padding: 5px 6px; }
 }
 
 /* ── 첫 화면(워크벤치 히어로) ───────────────────────── */
