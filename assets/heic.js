@@ -1,7 +1,7 @@
 /* HEIC → JPG / PNG 변환 (heic2any 로컬 번들) */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const t = I.t;
 
@@ -252,7 +252,7 @@
         file: file,
         name: file.name,
         size: file.size,
-        zipPath: file.imsZipPath || '',
+        zipPath: file.imfZipPath || '',
         isHeic: isHeic,
         status: 'waiting',
         blob: null
@@ -312,7 +312,7 @@
         return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob };
       });
       const zipBlob = await I.buildZip(entries);
-      I.downloadBlob(zipBlob, 'pixkite-heic-jpg.zip');
+      I.downloadBlob(zipBlob, 'imgfeather-heic-jpg.zip');
       I.toast(t('common.zip.created'));
     } catch (err) {
       I.toast(t('common.zip.failedDetail', { error: (err && err.message) ? err.message : err }), true);

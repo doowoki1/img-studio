@@ -1,7 +1,7 @@
 /* 이미지 자르기 */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const $$ = I.$$;
   const t = I.t;

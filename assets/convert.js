@@ -1,7 +1,7 @@
 /* 이미지 포맷 변환 */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const $$ = I.$$;
   const t = I.t;
@@ -272,7 +272,7 @@
       const used = {};
       const entries = done.map(function (x) { return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob }; });
       const zipBlob = await I.buildZip(entries);
-      I.downloadBlob(zipBlob, 'pixkite-converted.zip');
+      I.downloadBlob(zipBlob, 'imgfeather-converted.zip');
       I.toast(t('common.zip.created'));
     } catch (err) {
       I.toast(t('common.zip.failed'), true);

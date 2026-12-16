@@ -1,7 +1,7 @@
 /* 첫 화면: 사진을 올리고 도구를 고르면 IndexedDB로 넘겨 바로 시작 */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const t = I.t;
 

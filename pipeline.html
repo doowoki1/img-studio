@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제출용 파이프라인 — 리사이즈·200KB 압축·EXIF 제거 한 번에 | ImgFeather</title>
+<meta name="description" content="리사이즈 → 목표 용량 압축(100KB·200KB·500KB·1MB) → EXIF 메타데이터 자동 제거를 한 화면에서. 관공서·이력서·스마트스토어 프리셋, ZIP 통째 일괄 처리와 폴더 구조 유지 ZIP 출력, 처리 전후 파일 크기와 메타데이터 상태 표시. 사진은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://doowoki1.github.io/img-studio/pipeline.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImgFeather">
+<meta property="og:title" content="제출용 파이프라인 — 리사이즈·압축·EXIF 제거 | ImgFeather">
+<meta property="og:description" content="리사이즈 → 목표 용량 압축 → EXIF 제거를 한 흐름으로. 200KB·1200px 같은 제출 규격에 맞춰 여러 장을 한 번에.">
+<meta property="og:url" content="https://doowoki1.github.io/img-studio/pipeline.html">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=15">
+<meta property="og:image:alt" content="ImgFeather — 제출용 파이프라인">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제출용 파이프라인 — 리사이즈·압축·EXIF 제거 | ImgFeather">
+<meta name="twitter:description" content="200KB·1200px 규격에 맞춰 리사이즈·압축·EXIF 제거를 한 번에 처리합니다.">
+<meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=15">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=15">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제출 규격이 200KB 이하·긴 변 1200px이면 어떻게 맞추나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "위쪽 프리셋에서 '이력서·관공서 200KB 이하'를 누르면 1단계 리사이즈가 긴 변 1200px로, 2단계 목표 용량이 200KB로 맞춰집니다. 사진이나 ZIP을 올리면 두 단계와 EXIF 제거가 차례로 실행되고, 결과마다 최종 해상도와 파일 크기가 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "EXIF·GPS 정보가 정말 지워지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 이미지는 원본 파일을 그대로 복사하지 않고 브라우저 Canvas로 새로 인코딩합니다. 그래서 GPS 좌표, 카메라 기종, 촬영 시각, XMP·IPTC 같은 메타데이터가 결과 파일에 남지 않습니다. 처리 후 결과 파일을 다시 검사해 메타데이터 흔적이 있는지 확인하고, 원본에 무엇이 들어 있었는지와 함께 결과 목록에 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "목표 용량을 맞추면 화질은 얼마나 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "목표 이하가 되는 범위에서 가장 높은 품질을 이진 탐색으로 찾습니다. 품질만으로 목표를 맞출 수 없을 때만 해상도를 단계적으로 더 줄이며, 이때는 결과에 최종 해상도가 표시됩니다. 100KB처럼 작은 목표는 원본이 클수록 손실이 커지므로 JPG나 WebP를 권장합니다(PNG는 무손실이라 품질 조절이 되지 않습니다)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ZIP으로 여러 장을 올려도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. ZIP을 올리면 브라우저에서 압축을 풀어 하위 폴더의 이미지까지 목록에 담고, 결과 ZIP은 원래 폴더 구조를 유지해 만듭니다. 여러 장을 한 번에 내려받을 때 파일명은 원본 이름 뒤에 목표 용량이 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 페이지는 정적 페이지이고 모든 처리는 브라우저 안에서 실행됩니다. 업로드 요청을 보내는 코드가 없으며, ZIP 해제 모듈도 이 사이트에서 직접 내려받아 씁니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>사진이 서버로 전송되지 않습니다</span><span class="dot" aria-hidden="true">·</span><span class="opt-hide">설치·회원가입 없음</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">목표 용량 <b>100KB · 200KB · 500KB · 1MB</b></span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">제출용 파이프라인 · 9개 도구</span></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
+      ImgFeather <small>이미지 도구</small>
+    </a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <a href="pipeline.html" class="nav-primary" aria-current="page">파이프라인</a>
+      <a href="compress.html">압축</a>
+      <a href="resize.html">리사이즈</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">변환</a>
+      <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC</a>
+      <a href="white-bg.html">흰배경</a>
+      <a href="to-pdf.html">사진PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ImgFeather</a> › 제출용 파이프라인</p>
+    <h1>제출용 파이프라인 — 리사이즈 · 목표 용량 압축 · EXIF 제거</h1>
+    <p>제출처가 정한 규격(예: 200KB 이하, 긴 변 1200px)에 맞춰 세 단계를 한 번에 처리합니다. 사진 여러 장이나 ZIP을 통째로 올리고, 원본에 들어 있던 위치·촬영정보까지 정리한 파일을 받으세요.</p>
+  </div>
+
+  <div class="wb">
+    <aside class="wb-side">
+      <div class="panel">
+        <h2>목적별 프리셋</h2>
+        <div class="preset-grid" id="presets" role="group" aria-label="목적별 프리셋">
+          <button class="preset" type="button" data-preset="doc" aria-pressed="true">
+            <strong>이력서·관공서</strong><span>200KB 이하 · 긴 변 1200px</span>
+          </button>
+          <button class="preset" type="button" data-preset="shop" aria-pressed="false">
+            <strong>스마트스토어</strong><span>1000×1000 상자 · 500KB</span>
+          </button>
+          <button class="preset" type="button" data-preset="web" aria-pressed="false">
+            <strong>초경량 웹 업로드</strong><span>100KB 이하 · 긴 변 1600px</span>
+          </button>
+          <button class="preset" type="button" data-preset="custom" aria-pressed="false">
+            <strong>사용자 지정</strong><span>아래에서 직접 설정</span>
+          </button>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>리사이즈</h3>
+            <span class="step-flag" id="max-flag">1200px</span>
+          </div>
+          <div class="step-body">
+            <div class="field">
+              <div class="field-label"><label for="max-px">긴 변 최대</label><span class="val" id="max-px-val">1200 px</span></div>
+              <input type="range" id="max-px" min="200" max="4000" step="50" value="1200">
+              <div class="chips" id="max-presets" style="margin-top:8px" role="group" aria-label="긴 변 프리셋">
+                <button class="chip" type="button" data-px="800">800</button>
+                <button class="chip" type="button" data-px="1000">1000</button>
+                <button class="chip" type="button" data-px="1200" aria-pressed="true">1200</button>
+                <button class="chip" type="button" data-px="1600">1600</button>
+                <button class="chip" type="button" data-px="2000">2000</button>
+                <button class="chip" type="button" data-px="0">원본 유지</button>
+              </div>
+              <p class="note">긴 변이 이 값보다 크면 비율을 지켜 줄입니다. 목표 용량을 지키기 위해 더 줄어야 할 때는 결과에 최종 해상도가 표시됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>목표 용량 압축</h3>
+            <span class="step-flag" id="target-flag">200KB</span>
+          </div>
+          <div class="step-body">
+            <div class="field">
+              <div class="seg" role="tablist" aria-label="압축 방식">
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="quality">품질(%)</button>
+                <button class="seg-btn is-on" type="button" role="tab" aria-selected="true" data-mode="target">목표 용량</button>
+              </div>
+            </div>
+
+            <div class="field" id="mode-quality" hidden>
+              <div class="field-label"><label for="quality">품질</label><span class="val" id="quality-val">82%</span></div>
+              <input type="range" id="quality" min="30" max="100" step="2" value="82">
+              <p class="note" id="quality-note">82% — 제출용으로 충분한 품질입니다. 대부분 눈으로 구분하기 어렵습니다.</p>
+            </div>
+
+            <div class="field" id="mode-target">
+              <div class="field-label"><span id="target-label">목표 용량</span><span class="val" id="target-val">200 KB</span></div>
+              <div class="kb-row" id="target-presets" role="group" aria-labelledby="target-label">
+                <button class="chip" type="button" data-kb="100" aria-pressed="false">100KB</button>
+                <button class="chip" type="button" data-kb="200" aria-pressed="true">200KB</button>
+                <button class="chip" type="button" data-kb="500" aria-pressed="false">500KB</button>
+                <button class="chip" type="button" data-kb="1024" aria-pressed="false">1MB</button>
+              </div>
+              <div class="input-row" style="margin-top:8px">
+                <input type="number" id="target-kb" min="10" max="40960" step="10" value="200" inputmode="numeric" aria-label="목표 용량(KB)">
+                <span class="unit">KB</span>
+              </div>
+              <label class="check" style="margin-top:10px"><input type="checkbox" id="allow-resize" checked> 목표를 못 맞추면 해상도도 더 줄이기</label>
+              <p class="note" id="target-note">품질을 자동으로 조절해 결과가 200KB 이하가 되도록 맞춥니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="format">저장 형식</label>
+              <select id="format">
+                <option value="image/jpeg" selected>JPG (제출용 권장)</option>
+                <option value="image/png">PNG (무손실, 용량 큼)</option>
+                <option value="image/webp">WebP (가장 작음)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <button class="btn btn-ghost btn-block" id="reset" type="button">목록 비우기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>EXIF 제거</h3>
+            <span class="step-flag">자동</span>
+          </div>
+          <div class="step-body">
+            <p class="step-note"><b>항상 실행</b> 결과 이미지를 Canvas로 새로 인코딩해 GPS·기종·촬영 시각·XMP·IPTC를 남기지 않습니다. 회전 정보(EXIF Orientation)는 픽셀에 반영해 사진을 바로 세웁니다.</p>
+            <p class="note">처리 뒤 결과 파일을 다시 검사해 메타데이터 흔적이 <b>0건</b>인지 확인하고, 원본에 무엇이 들어 있었는지와 함께 결과 줄에 표시합니다.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="wb-main stack">
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 또는 ZIP 파일 선택">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <strong>사진 또는 ZIP을 끌어다 놓으세요</strong>
+          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · JPG·PNG·WebP · <b>ZIP</b>은 안의 사진을 모두 풀어서 처리합니다 · 여러 장 가능 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요</span>
+          <input type="file" id="file-input" accept="image/*,.zip,application/zip" multiple>
+        </div>
+        <div class="progress" id="progress" hidden><i></i></div>
+        <div class="notice" id="notice" hidden></div>
+      </div>
+
+      <div class="kpi-row" id="kpi" hidden>
+        <div class="kpi"><span>원본</span><b id="kpi-before">-</b></div>
+        <div class="kpi"><span>결과</span><b id="kpi-after">-</b></div>
+        <div class="kpi"><span>감소</span><b id="kpi-save">-</b></div>
+        <div class="kpi"><span>EXIF 제거</span><b id="kpi-exif">-</b></div>
+      </div>
+
+      <div class="summary" id="summary" hidden>
+        <span>전체 <b id="sum-count">0</b>장</span>
+        <span><b id="sum-before">0</b> → <b id="sum-after">0</b></span>
+        <span id="sum-save">0% 감소</span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="zip" type="button">ZIP으로 모두 받기</button>
+      </div>
+
+      <div class="rows" id="rows">
+        <div class="empty" id="empty">아직 이미지가 없습니다. 위에 사진이나 ZIP 파일을 끌어다 놓으면 1→2→3단계가 자동으로 실행됩니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="how-title">
+    <div class="sec-head">
+      <h2 id="how-title"><span class="n">01</span>사용법</h2>
+      <p>네 단계면 끝납니다</p>
+    </div>
+    <ol class="how">
+      <li><b>프리셋 고르기</b>이력서·관공서(200KB·1200px), 스마트스토어(1000×1000·500KB), 초경량 웹(100KB·1600px) 중 하나를 누르거나 사용자 지정으로 직접 정합니다.</li>
+      <li><b>사진 또는 ZIP 올리기</b>업로드 박스에 끌어다 놓거나 눌러서 고릅니다. ZIP은 하위 폴더까지 풀어 목록에 담고, PC에서는 Ctrl+V로 붙여넣을 수도 있습니다.</li>
+      <li><b>1→2→3 자동 처리</b>리사이즈 → 목표 용량 압축 → EXIF 제거가 차례로 실행됩니다. 결과 줄에서 원본·결과 크기, 최종 해상도, 메타데이터 상태를 확인하세요.</li>
+      <li><b>내려받기</b>한 장은 다운로드 버튼으로, 여러 장은 폴더 구조를 유지한 ZIP 하나로 받습니다.</li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="sec-head">
+      <h2 id="faq-title"><span class="n">02</span>자주 묻는 질문 — 제출용 파이프라인</h2>
+    </div>
+    <details open>
+      <summary>제출 규격이 200KB 이하·긴 변 1200px이면 어떻게 맞추나요?</summary>
+      <p>위쪽 프리셋에서 <b>이력서·관공서 200KB 이하</b>를 누르면 1단계 리사이즈가 긴 변 1200px로, 2단계 목표 용량이 200KB로 맞춰집니다. 사진이나 ZIP을 올리면 두 단계와 EXIF 제거가 차례로 실행되고, 결과마다 최종 해상도와 파일 크기가 표시됩니다.</p>
+    </details>
+    <details>
+      <summary>EXIF·GPS 정보가 정말 지워지나요?</summary>
+      <p>결과 이미지는 원본 파일을 그대로 복사하지 않고 브라우저 Canvas로 <b>새로 인코딩</b>합니다. 그래서 GPS 좌표, 카메라 기종, 촬영 시각, XMP·IPTC 같은 메타데이터가 결과 파일에 남지 않습니다. 처리 후 결과 파일을 다시 검사해 메타데이터 흔적이 있는지 확인하고, 원본에 무엇이 들어 있었는지와 함께 결과 목록에 표시합니다.</p>
+    </details>
+    <details>
+      <summary>목표 용량을 맞추면 화질은 얼마나 떨어지나요?</summary>
+      <p>목표 이하가 되는 범위에서 가장 높은 품질을 이진 탐색으로 찾습니다. 품질만으로 목표를 맞출 수 없을 때만 해상도를 단계적으로 더 줄이며, 이때는 결과에 최종 해상도가 표시됩니다. 100KB처럼 작은 목표는 원본이 클수록 손실이 커지므로 <b>JPG나 WebP</b>를 권장합니다(PNG는 무손실이라 품질 조절이 되지 않습니다).</p>
+    </details>
+    <details>
+      <summary>ZIP으로 여러 장을 올려도 되나요?</summary>
+      <p>됩니다. ZIP을 올리면 브라우저에서 압축을 풀어 하위 폴더의 이미지까지 목록에 담고, 결과 ZIP은 <b>원래 폴더 구조를 유지</b>해 만듭니다. 여러 장을 한 번에 내려받을 때 파일명은 원본 이름 뒤에 목표 용량이 붙습니다.</p>
+    </details>
+    <details>
+      <summary>사진이 서버로 전송되나요?</summary>
+      <p>아니요. 이 페이지는 정적 페이지이고 모든 처리는 브라우저 안에서 실행됩니다. 업로드 요청을 보내는 코드가 없으며, ZIP 해제 모듈도 이 사이트에서 직접 내려받아 씁니다.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-row">
+      <p style="margin:0">© 2026 ImgFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+      <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="pipeline.html">제출용 파이프라인</a>
+        <a href="compress.html">이미지 압축</a>
+        <a href="resize.html">크기 조절</a>
+        <a href="crop.html">자르기</a>
+        <a href="convert.html">포맷 변환</a>
+        <a href="watermark.html">워터마크</a>
+        <a href="heic.html">HEIC 변환</a>
+        <a href="white-bg.html">흰 배경 제거</a>
+        <a href="to-pdf.html">사진 PDF</a>
+      </nav>
+    </div>
+    <nav class="foot-links foot-legal" aria-label="정책 메뉴">
+      <a href="privacy.html">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">이용약관</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/vendor/fflate.min.js?v=15"></script>
+<script src="assets/i18n.js?v=15"></script>
+<script src="assets/common.js?v=15"></script>
+<script src="assets/pipeline.js?v=15"></script>
+</body>
+</html>

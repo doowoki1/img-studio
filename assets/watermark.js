@@ -1,7 +1,7 @@
 /* 워터마크 넣기 — 텍스트/로고 이미지, 여러 장 일괄(ZIP) */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const $$ = I.$$;
   const t = I.t;
@@ -465,7 +465,7 @@
         I.toast(t('watermark.oneDone'));
       } else {
         const zipBlob = await I.buildZip(entries);
-        I.downloadBlob(zipBlob, 'pixkite-watermark.zip');
+        I.downloadBlob(zipBlob, 'imgfeather-watermark.zip');
         I.toast(t('watermark.manyDone', { n: entries.length }));
       }
     } catch (err) {

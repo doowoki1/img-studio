@@ -1,7 +1,7 @@
 /* 사진 → PDF (브라우저에서 표준 PDF 1.4 직접 생성) */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const t = I.t;
 
@@ -315,7 +315,7 @@
         id: ++state.seq,
         file: file,
         name: file.name,
-        zipPath: file.imsZipPath || '',
+        zipPath: file.imfZipPath || '',
         size: file.size,
         thumb: ''
       });

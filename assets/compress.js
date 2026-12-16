@@ -1,7 +1,7 @@
 /* 이미지 압축 */
 (function () {
   'use strict';
-  const I = window.IMS;
+  const I = window.IMF;
   const $ = I.$;
   const t = I.t;
 
@@ -469,7 +469,7 @@
         id: ++state.seq,
         file: file,
         name: file.name,
-        zipPath: file.imsZipPath || '',
+        zipPath: file.imfZipPath || '',
         origSize: file.size,
         status: 'waiting',
         thumbSrc: null
@@ -597,7 +597,7 @@
         return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob };
       });
       const zipBlob = await I.buildZip(entries);
-      I.downloadBlob(zipBlob, 'pixkite-compressed.zip');
+      I.downloadBlob(zipBlob, 'imgfeather-compressed.zip');
       I.toast(t('common.zip.created'));
     } catch (err) {
       I.toast(t('common.zip.failedDetail', { error: err && err.message ? err.message : err }), true);

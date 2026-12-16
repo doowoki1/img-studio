@@ -1,12 +1,12 @@
-/* PixKite — 공통 유틸리티 (외부 라이브러리 없음) */
+/* ImgFeather — 공통 유틸리티 (외부 라이브러리 없음) */
 (function () {
   'use strict';
 
   /* i18n.js 를 먼저 읽으므로 그 헬퍼를 쓴다. 없을 때를 대비해 키를 그대로 돌려주는 함수로 대체한다. */
-  const t = (window.IMS_I18N && typeof window.IMS_I18N.t === 'function')
-    ? window.IMS_I18N.t
+  const t = (window.IMF_I18N && typeof window.IMF_I18N.t === 'function')
+    ? window.IMF_I18N.t
     : function (key) { return key; };
-  function uiLang() { return (window.IMS_I18N && window.IMS_I18N.lang) || 'ko'; }
+  function uiLang() { return (window.IMF_I18N && window.IMF_I18N.lang) || 'ko'; }
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -47,10 +47,10 @@
 
   /* 여러 개가 겹쳐도 서로 덮어쓰지 않도록 토스트를 쌓는다 */
   function toast(message, isError, ms, action) {
-    let wrap = document.getElementById('ims-toasts');
+    let wrap = document.getElementById('imf-toasts');
     if (!wrap) {
       wrap = document.createElement('div');
-      wrap.id = 'ims-toasts';
+      wrap.id = 'imf-toasts';
       wrap.setAttribute('role', 'status');
       wrap.setAttribute('aria-live', 'polite');
       wrap.style.cssText = [
@@ -258,7 +258,7 @@
     return false;
   }
 
-  /* ZIP 파일 → 안쪽 이미지 File 목록 (하위 폴더 경로는 imsZipPath 로 보존) */
+  /* ZIP 파일 → 안쪽 이미지 File 목록 (하위 폴더 경로는 imfZipPath 로 보존) */
   async function unzipImages(file) {
     const lib = window.fflate;
     if (!lib || typeof lib.unzipSync !== 'function') {
@@ -286,19 +286,19 @@
       const type = guessImageMime(name) || 'image/png';
       try {
         const f = new File([data], name, { type: type });
-        try { f.imsZipPath = path; } catch (e) { }
+        try { f.imfZipPath = path; } catch (e) { }
         out.push(f);
       } catch (e) { }
     });
     out.sort(function (a, b) {
-      return String(a.imsZipPath || a.name).localeCompare(String(b.imsZipPath || b.name), uiLang(), { numeric: true });
+      return String(a.imfZipPath || a.name).localeCompare(String(b.imfZipPath || b.name), uiLang(), { numeric: true });
     });
     return out;
   }
 
   /* 결과 ZIP 안에서 쓸 이름: ZIP으로 들어온 사진은 원래 폴더 경로를 유지 */
   function zipPath(item, outName) {
-    const src = (item && (item.zipPath || (item.file && item.file.imsZipPath))) || '';
+    const src = (item && (item.zipPath || (item.file && item.file.imfZipPath))) || '';
     if (!src) return outName;
     const slash = src.lastIndexOf('/');
     return slash >= 0 ? src.slice(0, slash + 1) + outName : outName;
@@ -523,8 +523,8 @@
       if (e.dataTransfer && e.dataTransfer.files) accept(e.dataTransfer.files);
     });
     // 페이지 어디에 떨어뜨려도 브라우저가 이미지를 열지 않도록
-    if (!window.__imsDropGuard) {
-      window.__imsDropGuard = true;
+    if (!window.__imfDropGuard) {
+      window.__imfDropGuard = true;
       window.addEventListener('dragover', function (e) { e.preventDefault(); });
       window.addEventListener('drop', function (e) { e.preventDefault(); });
     }
@@ -570,7 +570,7 @@
   }
 
   /* ── 홈 → 도구 파일 전달 (IndexedDB) ──────────── */
-  const HANDOFF_DB = 'pixkite-handoff';
+  const HANDOFF_DB = 'imgfeather-handoff';
   const HANDOFF_STORE = 'files';
   const HANDOFF_TTL = 60 * 60 * 1000;
 
@@ -610,7 +610,7 @@
     const record = {
       id: id,
       at: Date.now(),
-      files: files.map(function (f) { return { name: f.name, type: f.type, size: f.size, blob: f, path: f.imsZipPath || '' }; })
+      files: files.map(function (f) { return { name: f.name, type: f.type, size: f.size, blob: f, path: f.imfZipPath || '' }; })
     };
     return idbRequest('readwrite', function (store) { return store.put(record); })
       .then(function () { return handoffPurge(); })
@@ -659,7 +659,7 @@
   /* 도구 페이지가 열리자마자 홈에서 넘긴 파일을 받는다 */
   function consumeHandoff(onFiles) {
     const restorePath = function (f, entry) {
-      if (f && entry && entry.path) { try { f.imsZipPath = entry.path; } catch (e) { } }
+      if (f && entry && entry.path) { try { f.imfZipPath = entry.path; } catch (e) { } }
       return f;
     };
     let id = '';
@@ -698,7 +698,152 @@
     return isFinite(v) && v > 0 ? v : fallback;
   }
 
-  window.IMS = {
+  /* ── 메타데이터(EXIF·XMP·IPTC) 읽기 ────────────────
+     제출용 파이프라인이 "처리 전 무엇이 들어 있었는지"와 "결과에 남았는지"를
+     같은 함수로 확인한다. 파일 전체를 읽지 않고 앞부분만 본다. */
+  const META_SCAN_BYTES = 1024 * 256;
+  const JPEG_TAGS = {
+    0x010F: 'make', 0x0110: 'model', 0x0131: 'software', 0x0132: 'datetime',
+    0x0112: 'orientation', 0x8769: 'exififd', 0x8825: 'gpsifd',
+    0x9003: 'datetime', 0x9004: 'datetime', 0x9286: 'comment',
+    0xA430: 'camera', 0xA431: 'camera', 0xA434: 'camera'
+  };
+
+  function emptyMeta() {
+    return {
+      kind: '', exif: false, gps: false, camera: false, datetime: false,
+      orientation: false, xmp: false, iptc: false, comment: false, tagCount: 0
+    };
+  }
+
+  /* TIFF 헤더부터 IFD0 → Exif/GPS 하위 IFD 순서로 태그 번호만 훑는다 */
+  function scanTiff(bytes, res) {
+    if (bytes.length < 8) return;
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let le;
+    const bo = dv.getUint16(0);
+    if (bo === 0x4949) le = true;
+    else if (bo === 0x4D4D) le = false;
+    else return;
+    if (dv.getUint16(2, le) !== 42) return;
+
+    const seen = {};
+    function readIfd(offset, depth) {
+      if (depth > 3 || offset < 8 || offset + 2 > bytes.length) return;
+      let count;
+      try { count = dv.getUint16(offset, le); } catch (e) { return; }
+      if (count > 4096) return;
+      for (let i = 0; i < count; i++) {
+        const e = offset + 2 + i * 12;
+        if (e + 12 > bytes.length) break;
+        let tag;
+        try { tag = dv.getUint16(e, le); } catch (err) { break; }
+        if (tag === 0x0000) continue;
+        seen[tag] = 1;
+        const name = JPEG_TAGS[tag];
+        if (name === 'make' || name === 'model' || name === 'camera') res.camera = true;
+        else if (name === 'datetime') res.datetime = true;
+        else if (name === 'orientation') res.orientation = true;
+        else if (name === 'gpsifd') res.gps = true;
+        if (tag === 0x8769 || tag === 0x8825) {
+          let sub = 0;
+          try { sub = dv.getUint32(e + 8, le); } catch (err) { sub = 0; }
+          if (sub) readIfd(sub, depth + 1);
+        }
+      }
+      const nextPos = offset + 2 + count * 12;
+      if (nextPos + 4 <= bytes.length) {
+        let next = 0;
+        try { next = dv.getUint32(nextPos, le); } catch (err) { next = 0; }
+        if (next) readIfd(next, depth + 1);
+      }
+    }
+    readIfd(dv.getUint32(4, le), 0);
+    res.tagCount = Object.keys(seen).length;
+    if (res.gps) res.tagCount += 1;
+  }
+
+  function scanJpeg(bytes, res) {
+    let o = 2; /* SOI 다음 */
+    const n = bytes.length;
+    while (o + 4 <= n) {
+      if (bytes[o] !== 0xFF) { o++; continue; }
+      let m = bytes[o + 1];
+      if (m === 0xFF) { o++; continue; }
+      if (m === 0x00) { o += 2; continue; }
+      if (m === 0xD8 || m === 0xD9) { o += 2; continue; }
+      if (m === 0xDA) break; /* SOS — 이후는 픽셀 데이터 */
+      const len = (bytes[o + 2] << 8) | bytes[o + 3];
+      if (len < 2) break;
+      const start = o + 4;
+      const end = Math.min(o + 2 + len, n);
+      if (m === 0xE1 && end - start >= 6) {
+        const sig = String.fromCharCode(bytes[start], bytes[start + 1], bytes[start + 2], bytes[start + 3]);
+        if (sig === 'Exif' && bytes[start + 4] === 0 && bytes[start + 5] === 0) {
+          res.exif = true;
+          scanTiff(bytes.subarray(start + 6, end), res);
+        } else if (end - start > 28) {
+          const head = String.fromCharCode.apply(null, Array.prototype.slice.call(bytes.subarray(start, start + 8)));
+          if (head === 'http://n') res.xmp = true;
+        }
+      } else if (m === 0xED) {
+        res.iptc = true;
+      } else if (m === 0xFE) {
+        res.comment = true;
+      }
+      o = end;
+    }
+  }
+
+  function scanPng(bytes, res) {
+    let o = 8;
+    while (o + 8 <= bytes.length) {
+      const len = ((bytes[o] << 24) | (bytes[o + 1] << 16) | (bytes[o + 2] << 8) | bytes[o + 3]) >>> 0;
+      const type = String.fromCharCode(bytes[o + 4], bytes[o + 5], bytes[o + 6], bytes[o + 7]);
+      if (type === 'eXIf') { res.exif = true; }
+      else if (type === 'tEXt' || type === 'iTXt' || type === 'zTXt') { res.comment = true; }
+      else if (type === 'IEND') break;
+      if (len > bytes.length) break;
+      o += 12 + len;
+    }
+  }
+
+  function scanWebp(bytes, res) {
+    let o = 12;
+    while (o + 8 <= bytes.length) {
+      const type = String.fromCharCode(bytes[o], bytes[o + 1], bytes[o + 2], bytes[o + 3]);
+      const len = (bytes[o + 4] | (bytes[o + 5] << 8) | (bytes[o + 6] << 16) | (bytes[o + 7] << 24)) >>> 0;
+      if (type === 'EXIF') res.exif = true;
+      else if (type === 'XMP ') res.xmp = true;
+      o += 8 + len + (len % 2);
+    }
+  }
+
+  /* 파일(Blob)에서 메타데이터 흔적을 읽는다 */
+  async function readMeta(blob) {
+    const res = emptyMeta();
+    if (!blob || !blob.size) return res;
+    let bytes;
+    try {
+      bytes = new Uint8Array(await blob.slice(0, Math.min(blob.size, META_SCAN_BYTES)).arrayBuffer());
+    } catch (e) { return res; }
+    if (bytes.length < 8) return res;
+    try {
+      if (bytes[0] === 0xFF && bytes[1] === 0xD8) { res.kind = 'jpeg'; scanJpeg(bytes, res); }
+      else if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) { res.kind = 'png'; scanPng(bytes, res); }
+      else if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[8] === 0x57 && bytes[9] === 0x45) { res.kind = 'webp'; scanWebp(bytes, res); }
+      else res.kind = 'other';
+    } catch (e) { /* 잘린 파일 등은 읽은 만큼만 반영 */ }
+    return res;
+  }
+
+  /* 이 파일에 남아 있는 개인정보성 흔적이 있는지 */
+  function metaLeaks(meta) {
+    if (!meta) return false;
+    return !!(meta.exif || meta.gps || meta.xmp || meta.iptc || meta.comment || meta.camera || meta.datetime);
+  }
+
+  window.IMF = {
     $: $,
     $$: $$,
     t: t,
@@ -738,6 +883,8 @@
     handoffGet: handoffGet,
     handoffDelete: handoffDelete,
     consumeHandoff: consumeHandoff,
-    readNumber: readNumber
+    readNumber: readNumber,
+    readMeta: readMeta,
+    metaLeaks: metaLeaks
   };
 })();

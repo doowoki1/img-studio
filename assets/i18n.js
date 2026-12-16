@@ -1,7 +1,7 @@
-/* PixKite — 다국어(i18n) 사전과 헬퍼
+/* ImgFeather — 다국어(i18n) 사전과 헬퍼
    common.js보다 먼저 로드합니다.
    <html lang="ko|en|ja"> 값을 읽어 언어를 고르고, 값이 없거나 지원하지 않는 언어면 ko로 동작합니다.
-   도구 스크립트는 t('key') / t('key', { 변수 }) 로 UI 문구를 읽습니다. (IMS.t 로도 같은 함수를 씁니다.)
+   도구 스크립트는 t('key') / t('key', { 변수 }) 로 UI 문구를 읽습니다. (IMF.t 로도 같은 함수를 씁니다.)
    아직 /en/, /ja/ 페이지는 없고, 이 파일은 다음 단계의 다국어 페이지를 위한 기반입니다. */
 (function () {
   'use strict';
@@ -176,7 +176,35 @@
       'pdf.nameSuffix': '-외{n}장',
       'pdf.resultMeta': '{pages}쪽 · {size} · PDF 1.4',
       'pdf.done': '{pages}쪽 PDF를 만들었습니다. ({size})',
-      'pdf.fail': 'PDF를 만들지 못했습니다: {error}'
+      'pdf.fail': 'PDF를 만들지 못했습니다: {error}',
+      /* ── 제출용 파이프라인 ────────────────────── */
+      'pipeline.qualityNote': '{pct}% — {note}',
+      'pipeline.q95': '인쇄·원본 보관에 가까운 품질입니다.',
+      'pipeline.q85': '제출용으로 충분하고 화질 손실이 거의 없습니다.',
+      'pipeline.q75': '웹 업로드에 충분한 품질입니다.',
+      'pipeline.q60': '눈에 띄게 가벼워집니다. 미리보기용에 적합합니다.',
+      'pipeline.resize.original': '원본 유지',
+      'pipeline.resize.originalShort': '원본',
+      'pipeline.target.note': '품질을 자동으로 조절해 결과가 {target} 이하가 되도록 맞춥니다. 품질만으로 부족하면 해상도를 더 줄입니다.',
+      'pipeline.meta.gps': 'GPS',
+      'pipeline.meta.camera': '카메라 기종',
+      'pipeline.meta.datetime': '촬영 시각',
+      'pipeline.meta.xmp': 'XMP',
+      'pipeline.meta.iptc': 'IPTC',
+      'pipeline.meta.comment': '주석',
+      'pipeline.meta.exif': 'EXIF',
+      'pipeline.meta.none': '원본에 메타데이터 없음',
+      'pipeline.meta.afterClean': '메타데이터 0건',
+      'pipeline.meta.afterLeft': '메타데이터 남음: {list}',
+      'pipeline.meta.before': '원본: {list}',
+      'pipeline.row.dims': '{w}×{h}',
+      'pipeline.row.targetMet': '목표 {size} 이하',
+      'pipeline.row.targetOver': '목표 초과 — 해상도 줄이기를 켜 주세요',
+      'pipeline.error.target': '{target}까지 줄이지 못했습니다. 목표를 올리거나 해상도 줄이기를 켜 주세요.',
+      'pipeline.notice.failed': '{count}장을 처리하지 못했습니다. 목록의 안내를 확인해 주세요.',
+      'pipeline.sum.noSave': '감소 없음',
+      'pipeline.kpi.exif': '{n}/{total}장',
+      'pipeline.toast.preset': '{name} 프리셋을 적용했습니다.'
     },
 
     en: {
@@ -345,7 +373,35 @@
       'pdf.nameSuffix': '-and-{n}-more',
       'pdf.resultMeta': '{pages} pages · {size} · PDF 1.4',
       'pdf.done': 'Created a {pages}-page PDF. ({size})',
-      'pdf.fail': 'Could not create the PDF: {error}'
+      'pdf.fail': 'Could not create the PDF: {error}',
+      /* ── Submission pipeline ──────────────────── */
+      'pipeline.qualityNote': '{pct}% — {note}',
+      'pipeline.q95': 'Close to print quality. The size drop is small.',
+      'pipeline.q85': 'Plenty for a submission, with almost no visible loss.',
+      'pipeline.q75': 'Enough quality for uploading.',
+      'pipeline.q60': 'Noticeably lighter. Good for previews.',
+      'pipeline.resize.original': 'Keep original size',
+      'pipeline.resize.originalShort': 'original',
+      'pipeline.target.note': 'Quality is adjusted automatically so the result stays under {target}. If quality alone is not enough, the resolution is reduced further.',
+      'pipeline.meta.gps': 'GPS',
+      'pipeline.meta.camera': 'camera',
+      'pipeline.meta.datetime': 'shot time',
+      'pipeline.meta.xmp': 'XMP',
+      'pipeline.meta.iptc': 'IPTC',
+      'pipeline.meta.comment': 'comments',
+      'pipeline.meta.exif': 'EXIF',
+      'pipeline.meta.none': 'No metadata in the original',
+      'pipeline.meta.afterClean': '0 metadata',
+      'pipeline.meta.afterLeft': 'Metadata left: {list}',
+      'pipeline.meta.before': 'Original: {list}',
+      'pipeline.row.dims': '{w}×{h}',
+      'pipeline.row.targetMet': 'Under {size} target',
+      'pipeline.row.targetOver': 'Over target — turn on further resizing',
+      'pipeline.error.target': 'Could not get down to {target}. Raise the target or turn on further resizing.',
+      'pipeline.notice.failed': '{count} file(s) could not be processed. Check the note in the list.',
+      'pipeline.sum.noSave': 'No reduction',
+      'pipeline.kpi.exif': '{n}/{total}',
+      'pipeline.toast.preset': 'Applied the {name} preset.'
     },
 
     ja: {
@@ -514,7 +570,35 @@
       'pdf.nameSuffix': '-他{n}枚',
       'pdf.resultMeta': '{pages}ページ · {size} · PDF 1.4',
       'pdf.done': '{pages}ページのPDFを作成しました。({size})',
-      'pdf.fail': 'PDFを作成できませんでした: {error}'
+      'pdf.fail': 'PDFを作成できませんでした: {error}',
+      /* ── 提出用パイプライン ──────────────────── */
+      'pipeline.qualityNote': '{pct}% — {note}',
+      'pipeline.q95': '印刷・原本保管に近い品質です。',
+      'pipeline.q85': '提出用に十分で、画質の劣化はほとんどありません。',
+      'pipeline.q75': 'アップロードに十分な品質です。',
+      'pipeline.q60': '目に見えて軽くなります。プレビュー向けです。',
+      'pipeline.resize.original': '元のサイズを維持',
+      'pipeline.resize.originalShort': '元サイズ',
+      'pipeline.target.note': '画質を自動で調整し、結果が{target}以下になるように合わせます。画質だけでは足りない場合は解像度をさらに下げます。',
+      'pipeline.meta.gps': 'GPS',
+      'pipeline.meta.camera': 'カメラ機種',
+      'pipeline.meta.datetime': '撮影日時',
+      'pipeline.meta.xmp': 'XMP',
+      'pipeline.meta.iptc': 'IPTC',
+      'pipeline.meta.comment': 'コメント',
+      'pipeline.meta.exif': 'EXIF',
+      'pipeline.meta.none': '元画像にメタデータなし',
+      'pipeline.meta.afterClean': 'メタデータ0件',
+      'pipeline.meta.afterLeft': 'メタデータが残っています: {list}',
+      'pipeline.meta.before': '元: {list}',
+      'pipeline.row.dims': '{w}×{h}',
+      'pipeline.row.targetMet': '目標{size}以下',
+      'pipeline.row.targetOver': '目標超過 — 解像度の縮小をオンにしてください',
+      'pipeline.error.target': '{target}まで縮小できませんでした。目標を上げるか、解像度の縮小をオンにしてください。',
+      'pipeline.notice.failed': '{count}枚を処理できませんでした。リストの案内を確認してください。',
+      'pipeline.sum.noSave': '減少なし',
+      'pipeline.kpi.exif': '{n}/{total}枚',
+      'pipeline.toast.preset': '{name}プリセットを適用しました。'
     }
   };
 
@@ -577,7 +661,7 @@
     try { document.documentElement.setAttribute('lang', base); } catch (e) { }
     apply(document);
     try {
-      document.dispatchEvent(new CustomEvent('ims:langchange', { detail: { lang: base } }));
+      document.dispatchEvent(new CustomEvent('imf:langchange', { detail: { lang: base } }));
     } catch (e) { }
     return lang;
   }
@@ -591,7 +675,7 @@
   }
   ready();
 
-  window.IMS_I18N = {
+  window.IMF_I18N = {
     defaultLang: DEFAULT_LANG,
     supported: SUPPORTED.slice(),
     dict: dict,
