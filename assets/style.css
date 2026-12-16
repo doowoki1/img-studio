@@ -676,6 +676,8 @@ input[type="color"] {
   cursor: pointer;
   padding: 2px 0;
 }
+/* .field > label 의 space-between 이 체크박스 글자까지 밀지 않게 */
+.field > label.check { justify-content: flex-start; }
 .check input { width: 17px; height: 17px; accent-color: var(--brand); margin: 0; flex: 0 0 auto; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
