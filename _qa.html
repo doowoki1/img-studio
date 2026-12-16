@@ -87,8 +87,14 @@
       frame.width = item.width;
       frame.height = 900;
       errors = [];
-      frame.onload = function () {
+      var token = 'qa=' + Date.now() + '-' + i;
+      var landed = false;
+      var tries = 0;
+      function finish() {
+        if (landed) return;
+        landed = true;
         var doc, win;
+        try {} catch (e) { }
         try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) {
           log(item.page + ' ' + item.width + ' CROSS-ORIGIN'); next(); return;
         }
@@ -112,8 +118,21 @@
           }));
           next();
         }, 900);
-      };
-      frame.src = item.page + '?qa=' + Date.now() + '-' + i;
+      }
+      var poll = setInterval(function () {
+        tries++;
+        var doc = null;
+        try { doc = frame.contentDocument; } catch (e) { doc = null; }
+        if (doc && doc.readyState === 'complete' && doc.location && doc.location.search.indexOf(token) >= 0) {
+          clearInterval(poll);
+          finish();
+        } else if (tries > 100) {
+          clearInterval(poll);
+          log(JSON.stringify({ page: item.page, w: item.width, error: 'timeout' }));
+          next();
+        }
+      }, 150);
+      frame.src = item.page + '?' + token;
     }
     next();
   }
