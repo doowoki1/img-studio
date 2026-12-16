@@ -20,6 +20,7 @@ if (params.get('shot')) {
   const h = parseInt(params.get('h') || '4000', 10);
   const f = document.createElement('iframe');
   f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.top = (-top) + 'px';
+  f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true');
   f.src = params.get('page') || ('index.html?qa=shot' + Date.now());
   document.body.appendChild(f);
   f.addEventListener('load', function(){
