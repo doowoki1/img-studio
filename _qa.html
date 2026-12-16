@@ -233,7 +233,7 @@ function dlSummary(win){ return (win.__dl || []).map(d => ({ name: d.name, size:
 let pdfHelperFrame = null;
 async function getPdfJsWin(win){
   if (win.pdfjsLib) return win;
-  if (!pdfHelperFrame) pdfHelperFrame = await openPage('pdf-rotate.html', 900, 700);
+  if (!pdfHelperFrame) pdfHelperFrame = await openPage('pdf-crop.html', 900, 700);
   const pw = pdfHelperFrame.contentWindow;
   await waitFor(() => !!pw.pdfjsLib, 10000);
   if (pw.pdfjsLib.GlobalWorkerOptions) pw.pdfjsLib.GlobalWorkerOptions.workerSrc = new pw.URL('assets/vendor/pdf.worker.min.js?v=19', pw.location.href).href;
