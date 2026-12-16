@@ -36,8 +36,9 @@
     try {
       if (!window.fontkit) throw new Error('fontkit');
       doc.registerFontkit(window.fontkit);
-      /* subset:true — 서브셋 임베드로 용량을 줄이고, 한글 뒤 공백이 넓은 글리프로 치환되지 않게 한다 */
-      font = await doc.embedFont(await loadFontBytes(), { subset: true });
+      /* 이 글꼴은 pdf-lib 서브셋 임베드{subset:true}가 일부 뷰어에서 글자를 비워 보여 주므로 전체 임베드한다.
+         대신 한글 뒤 공백이 넓은 글리프로 치환되지 않도록 drawRuns()로 낱말 단위로 나눠 그린다. */
+      font = await doc.embedFont(await loadFontBytes(), { subset: false });
     } catch (e) {
       console.warn('FileFeather text-to-pdf font fallback', e);
       font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
@@ -58,6 +59,26 @@
       const ascii = str.replace(/[^\x20-\x7E]/g, '');
       if (!ascii) return;
       try { page.drawText(ascii, opts); } catch (e2) { }
+    }
+  }
+
+  /* 낱말(공백 제외)은 한 번에, 공백은 한 글자씩 따로 그려
+     한글 문맥에서 공백이 넓은 글리프로 바뀌는(fontkit 셰이핑) 문제를 피한다. */
+  function drawRuns(page, text, x, y, size, font, color) {
+    const parts = String(text == null ? '' : text).replace(/\t/g, '    ').split(/(\s+)/);
+    let cx = x;
+    for (let i = 0; i < parts.length; i++) {
+      const tok = parts[i];
+      if (!tok) continue;
+      if (tok.trim() === '') {
+        for (let k = 0; k < tok.length; k++) {
+          safeDraw(page, ' ', { x: cx, y: y, size: size, font: font, color: color });
+          cx += charWidth(font, ' ', size);
+        }
+      } else {
+        safeDraw(page, tok, { x: cx, y: y, size: size, font: font, color: color });
+        cx += measure(font, tok, size);
+      }
     }
   }
 
@@ -140,10 +161,7 @@
         const n = pages.length;
         pages.forEach(function (p, i) {
           const label = (i + 1) + ' / ' + n;
-          safeDraw(p, label, {
-            x: (A4.w - measure(font, label, 8.5)) / 2, y: 24, size: 8.5, font: font,
-            color: PDFLib.rgb(0.45, 0.5, 0.58)
-          });
+          drawRuns(p, label, (A4.w - measure(font, label, 8.5)) / 2, 24, 8.5, font, PDFLib.rgb(0.45, 0.5, 0.58));
         });
       }
     };
@@ -159,7 +177,7 @@
       const segs = line === '' ? [''] : wrapLine(font, line, fontSize, CONTENT_W);
       segs.forEach(function (seg) {
         w.ensure(lh);
-        if (seg !== '') safeDraw(w.page, seg, { x: MARGIN_X, y: w.y - fontSize, size: fontSize, font: font, color: ink });
+        if (seg !== '') drawRuns(w.page, seg, MARGIN_X, w.y - fontSize, fontSize, font, ink);
         w.y -= lh;
       });
     });
@@ -195,7 +213,7 @@
         const lh = size * 1.55;
         wrapLine(font, raw, size, CONTENT_W - 16).forEach(function (seg) {
           w.ensure(lh + 3);
-          safeDraw(w.page, seg, { x: MARGIN_X + 10, y: w.y - size, size: size, font: font, color: muted });
+          drawRuns(w.page, seg, MARGIN_X + 10, w.y - size, size, font, muted);
           w.y -= lh;
         });
         return;
@@ -217,7 +235,7 @@
         w.y -= lvl <= 2 ? 8 : 4;
         wrapLine(font, stripInline(hm[2]), size, CONTENT_W).forEach(function (seg) {
           w.ensure(lh);
-          safeDraw(w.page, seg, { x: MARGIN_X, y: w.y - size, size: size, font: font, color: headInk });
+          drawRuns(w.page, seg, MARGIN_X, w.y - size, size, font, headInk);
           w.y -= lh;
         });
         w.y -= 3;
@@ -232,7 +250,7 @@
       if (trimmed === '') { w.ensure(lh); w.y -= lh * 0.7; return; }
       wrapLine(font, stripInline(body), fontSize, CONTENT_W).forEach(function (seg) {
         w.ensure(lh);
-        safeDraw(w.page, seg, { x: MARGIN_X, y: w.y - fontSize, size: fontSize, font: font, color: ink });
+        drawRuns(w.page, seg, MARGIN_X, w.y - fontSize, fontSize, font, ink);
         w.y -= lh;
       });
     });
@@ -352,11 +370,7 @@
       wrapped.forEach(function (arr, c) {
         arr.forEach(function (line, li) {
           if (line === '') return;
-          safeDraw(w.page, line, {
-            x: xs[c] + padX,
-            y: yTop - padY - fs - li * lineH + 1,
-            size: fs, font: font, color: isHeader ? white : ink
-          });
+          drawRuns(w.page, line, xs[c] + padX, yTop - padY - fs - li * lineH + 1, fs, font, isHeader ? white : ink);
         });
       });
       w.y -= rowH;
