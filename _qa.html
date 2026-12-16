@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>FileFeather QA Harness</title>
+<style>
+body{margin:0;font:13px/1.5 monospace}#out{padding:10px;white-space:pre-wrap;word-break:break-all}
+#frames{position:absolute;left:0;top:0;z-index:-1;opacity:.01;pointer-events:none}
+body.shot{background:#fff;overflow:hidden}body.shot #out,body.shot #frames{display:none}
+body.shot iframe{position:absolute;left:0;border:0;display:block}
+</style>
+</head><body>
+<div id="out">START</div>
+<div id="frames"></div>
+<script>
+(function(){
+'use strict';
+const params = new URLSearchParams(location.search);
+if (params.get('shot')) {
+  document.body.classList.add('shot');
+  const w = parseInt(params.get('w') || '1280', 10);
+  const top = parseInt(params.get('top') || '0', 10);
+  const h = parseInt(params.get('h') || '4000', 10);
+  const f = document.createElement('iframe');
+  f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.top = (-top) + 'px';
+  f.src = params.get('page') || ('index.html?qa=shot' + Date.now());
+  document.body.appendChild(f);
+  f.addEventListener('load', function(){
+    setTimeout(function(){
+      let sh = h;
+      try { sh = f.contentDocument.documentElement.scrollHeight; } catch(e){}
+      document.title = 'SHOT-READY w=' + w + ' h=' + sh;
+    }, 700);
+  });
+  return;
+}
+
+window.__qaOut = { done:false, log:[], results:[] };
+const OUT = document.getElementById('out');
+function log(x){ window.__qaOut.log.push(x); OUT.textContent = 'RUNNING (' + window.__qaOut.log.length + ')\n' + window.__qaOut.log.slice(-2).map(v => typeof v === 'string' ? v : JSON.stringify(v)).join('\n'); }
+function finish(){ window.__qaOut.done = true; OUT.textContent = 'QA-DONE\n' + JSON.stringify(window.__qaOut); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const PAGES = ['index.html','compress.html','convert.html','heic.html','to-pdf.html','merge.html','rotate.html','resize.html','crop.html','watermark.html','white-bg.html','exif.html',
+'pdf-compress.html','text-to-pdf.html','pdf-to-img.html','pdf-merge.html','pdf-organize.html','pdf-split.html','pdf-delete.html','pdf-rotate.html','pdf-crop.html','pdf-watermark.html','pdf-page-number.html','pdf-redact.html','pdf-metadata.html','pdf-sign.html','pdf-flatten.html','pdf-ocr.html','pdf-text.html',
+'pipeline.html','privacy.html','terms.html','contact.html'];
+
+function openPage(page, width, height){
+  return new Promise((resolve, reject) => {
+    const f = document.createElement('iframe');
+    f.style.width = (width || 1000) + 'px'; f.style.height = (height || 900) + 'px'; f.style.border = '0';
+    const token = 'qa' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      let d = null; try { d = f.contentDocument; } catch (e) {}
+      if (d && d.readyState === 'complete' && d.location && d.location.href.indexOf(token) >= 0 && d.querySelector('footer')) {
+        clearInterval(iv);
+        setTimeout(() => resolve(f), 200);
+      } else if (Date.now() - t0 > 25000) { clearInterval(iv); reject(new Error('load timeout ' + page)); }
+    }, 80);
+    f.src = page + '?qa=' + token;
+    document.getElementById('frames').appendChild(f);
+  });
+}
+function removeFrame(f){ try { f.remove(); } catch (e) {} }
+
+function measureLayout(f, page){
+  const win = f.contentWindow, doc = f.contentDocument;
+  const innerW = win.innerWidth;
+  const de = doc.documentElement;
+  const docOverflow = Math.max(de.scrollWidth, doc.body.scrollWidth) - innerW;
+  let maxRight = -9999, culprit = '', maxLeft = 0, leftCulprit = '';
+  const els = doc.querySelectorAll('*');
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i];
+    let r; try { r = el.getBoundingClientRect(); } catch (e) { continue; }
+    if (r.width <= 0 || r.height <= 0) continue;
+    let cs; try { cs = win.getComputedStyle(el); } catch (e) { continue; }
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    if (el.closest('[hidden]')) continue;
+    if (r.right - innerW > maxRight) { maxRight = r.right - innerW; culprit = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(/\s+/).slice(0,2).join('.') : ''); }
+    if (-r.left > maxLeft) { maxLeft = -r.left; leftCulprit = el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''); }
+  }
+  const header = doc.querySelector('.site-header');
+  const headerH = header ? Math.round(header.getBoundingClientRect().height) : 0;
+  const btns = [...doc.querySelectorAll('.nav-dd-btn')];
+  const btnTops = [...new Set(btns.map(b => Math.round(b.getBoundingClientRect().top)))];
+  const badRes = [];
+  try {
+    win.performance.getEntriesByType('resource').forEach(r => { if (r.responseStatus && r.responseStatus >= 400) badRes.push(r.name.split('/').pop() + ':' + r.responseStatus); });
+  } catch (e) {}
+  const brokenImgs = [...doc.images].filter(im => im.getAttribute('src') && im.complete && im.naturalWidth === 0).map(im => im.getAttribute('src'));
+  const info = {
+    page: page + ' @' + innerW,
+    docOverflow: Math.round(docOverflow),
+    maxRight: Math.round(maxRight < 0 ? 0 : maxRight), culprit: culprit,
+    maxLeft: Math.round(maxLeft), leftCulprit: leftCulprit,
+    headerH: headerH, navBtnRows: btnTops.length,
+    hasIMF: !!win.IMF, hasI18N: !!win.IMF_I18N,
+    badRes: badRes.slice(0, 5), brokenImgs: brokenImgs.slice(0, 5),
+    workbench: /workbench/i.test(doc.body.textContent + ' ' + doc.title),
+    titleBrand: doc.title.indexOf('FileFeather') >= 0,
+    footerBrand: (doc.querySelector('footer') ? doc.querySelector('footer').textContent : '').indexOf('FileFeather') >= 0
+  };
+  return info;
+}
+
+async function runLayout(){
+  const all = [];
+  for (const width of [1280, 390]) {
+    for (const page of PAGES) {
+      let f;
+      try {
+        f = await openPage(page, width, 900);
+        const win = f.contentWindow, doc = f.contentDocument;
+        const errs = [];
+        ['error', 'unhandledrejection'].forEach(ev => {
+          try {
+            win.addEventListener(ev, e => { errs.push(String((e && (e.message || (e.reason && (e.reason.message || e.reason)))) || ev)); });
+          } catch (e) {}
+        });
+        await sleep(250);
+        const info = measureLayout(f, page);
+        info.errors = errs.slice(0, 4);
+        if (page === 'index.html') {
+          const btns = [...doc.querySelectorAll('.nav-dd-btn')];
+          const menus = [...doc.querySelectorAll('.dd-menu')];
+          const cards = [...doc.querySelectorAll('.tool-card')];
+          const groups = [...doc.querySelectorAll('.tool-group-block')];
+          const colors = [...new Set(cards.map(c => win.getComputedStyle(c).getPropertyValue('--c').trim()))].sort();
+          const iconBgs = [...new Set(cards.map(c => win.getComputedStyle(c.querySelector('.tool-icon')).backgroundImage))].length;
+          const home = {
+            tabs: doc.querySelectorAll('.tab,.tabs,[role=tablist],[data-tab]').length,
+            heroBadges: doc.querySelectorAll('.hero-badges').length,
+            heroEyebrow: doc.querySelectorAll('.hero-compact .eyebrow').length,
+            strengthCards: doc.querySelectorAll('.strength-card').length,
+            strengthTitles: [...doc.querySelectorAll('.strength-card h3')].map(h => h.textContent),
+            toolCards: cards.length,
+            imageCards: groups[0] ? groups[0].querySelectorAll('.tool-card').length : 0,
+            pdfCards: groups[1] ? groups[1].querySelectorAll('.tool-card').length : 0,
+            categories: colors, iconBackgrounds: iconBgs,
+            legend: doc.querySelectorAll('.cat-legend li').length,
+            ddIcons: doc.querySelectorAll('.dd-ico').length,
+            ddImageIcons: menus[0] ? menus[0].querySelectorAll('.dd-ico').length : 0,
+            ddPdfIcons: menus[1] ? menus[1].querySelectorAll('.dd-ico').length : 0,
+            quickOpts: doc.querySelectorAll('#home-opts .opt').length,
+            quickOptIcons: doc.querySelectorAll('#home-opts .opt-ico').length,
+            pipeBelowTools: (function(){ const p = doc.querySelector('.pipe-quiet'); const t = doc.querySelector('.tools-main'); return p && t ? p.getBoundingClientRect().top > t.getBoundingClientRect().bottom - 5 : false; })()
+          };
+          btns[1].click();
+          await sleep(80);
+          const m2 = menus[1];
+          const mr = m2.getBoundingClientRect();
+          home.ddOpen = !m2.hidden;
+          home.ddMenuRect = { left: Math.round(mr.left), right: Math.round(mr.right), top: Math.round(mr.top), bottom: Math.round(mr.bottom), h: Math.round(mr.height) };
+          home.ddMenuInViewport = mr.left >= -1 && mr.right <= win.innerWidth + 1 && mr.bottom <= win.innerHeight + 1;
+          home.ddExpanded = btns[1].getAttribute('aria-expanded');
+          home.ddPdfLinks = m2.querySelectorAll('a').length;
+          doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+          await sleep(60);
+          home.ddClosedByEsc = m2.hidden;
+          btns[0].click(); await sleep(60);
+          const mr0 = menus[0].getBoundingClientRect();
+          home.ddImageInViewport = mr0.left >= -1 && mr0.right <= win.innerWidth + 1 && mr0.bottom <= win.innerHeight + 1;
+          home.ddImageLinks = menus[0].querySelectorAll('a').length;
+          doc.body.click(); await sleep(60);
+          info.home = home;
+        }
+        all.push(info);
+        log('[layout] ' + JSON.stringify({page: info.page, over: info.docOverflow, maxR: info.maxRight, culprit: info.culprit, err: info.errors.length}));
+      } catch (e) {
+        all.push({ page: page + ' @' + width, fatal: String(e && e.stack || e) });
+        log('[layout-fail] ' + page + ' ' + width + ' ' + (e && e.message));
+      } finally { if (f) removeFrame(f); }
+    }
+  }
+  window.__qaOut.results = all;
+}
+
+/* ── 기능 테스트 도우미 ─────────────────────────────── */
+async function patchDownload(win){
+  const list = []; win.__dl = list;
+  win.IMF.downloadBlob = function(blob, name){ list.push({ name: name, blob: blob, size: blob.size, type: blob.type }); };
+  return list;
+}
+async function addFiles(win, items){
+  const input = win.document.querySelector('#file-input') || win.document.querySelector('#home-input');
+  const dt = new win.DataTransfer();
+  for (const it of items) {
+    const res = await fetch(it.url); const buf = await res.arrayBuffer();
+    dt.items.add(new win.File([buf], it.name, { type: it.type || '' }));
+  }
+  input.files = dt.files;
+  input.dispatchEvent(new win.Event('change', { bubbles: true }));
+  await sleep(250);
+}
+async function waitFor(fn, timeout, interval){
+  const t0 = Date.now(); let last;
+  while (Date.now() - t0 < (timeout || 15000)) {
+    try { last = fn(); if (last) return last; } catch (e) { last = e; }
+    await sleep(interval || 120);
+  }
+  throw new Error('waitFor timeout: ' + (last && last.message ? last.message : last));
+}
+async function waitQueueDone(win, timeout){
+  await sleep(500);
+  await waitFor(() => {
+    const doc = win.document;
+    const rows = [...doc.querySelectorAll('#rows .row')];
+    const run = doc.querySelector('#run');
+    if (!rows.length) return false;
+    const settled = rows.every(r => r.querySelector('.note-txt') || r.querySelector('.err'));
+    return settled && run && !run.disabled;
+  }, timeout || 120000, 250);
+  await sleep(400);
+}
+function setVal(win, sel, val){
+  const el = win.document.querySelector(sel); if (!el) throw new Error('no el ' + sel);
+  el.value = val; el.dispatchEvent(new win.Event('change', { bubbles: true }));
+}
+function rowNotes(win){
+  return [...win.document.querySelectorAll('#rows .row')].map(r => {
+    const name = r.querySelector('.name') ? r.querySelector('.name').textContent : '';
+    const sub = r.querySelector('.sub') ? r.querySelector('.sub').textContent : '';
+    return name + ' | ' + sub;
+  });
+}
+function dlSummary(win){ return (win.__dl || []).map(d => ({ name: d.name, size: d.size, type: d.type })); }
+
+let pdfHelperFrame = null;
+async function getPdfJsWin(win){
+  if (win.pdfjsLib) return win;
+  if (!pdfHelperFrame) pdfHelperFrame = await openPage('pdf-rotate.html', 900, 700);
+  const pw = pdfHelperFrame.contentWindow;
+  await waitFor(() => !!pw.pdfjsLib, 10000);
+  if (pw.pdfjsLib.GlobalWorkerOptions) pw.pdfjsLib.GlobalWorkerOptions.workerSrc = new pw.URL('assets/vendor/pdf.worker.min.js?v=19', pw.location.href).href;
+  return pw;
+}
+async function inspectPdf(win, blob, opts){
+  opts = opts || {};
+  const buf = await blob.arrayBuffer();
+  const doc = await win.PDFLib.PDFDocument.load(new win.Uint8Array(buf.slice(0)), { ignoreEncryption: true, updateMetadata: false });
+  const round = v => Math.round(v * 100) / 100;
+  const boxes = doc.getPages().map(p => {
+    const mb = p.getMediaBox(), cb = p.getCropBox();
+    return { w: round(mb.width), h: round(mb.height), x: round(mb.x), y: round(mb.y), cbw: round(cb.width), cbh: round(cb.height), rot: p.getRotation().angle };
+  });
+  let texts = [];
+  if (opts.text !== false) {
+    try {
+      const pw = await getPdfJsWin(win);
+      if (pw.pdfjsLib.GlobalWorkerOptions) pw.pdfjsLib.GlobalWorkerOptions.workerSrc = new pw.URL('assets/vendor/pdf.worker.min.js?v=19', pw.location.href).href;
+      const pdf = await pw.pdfjsLib.getDocument({ data: new pw.Uint8Array(buf.slice(0)) }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const p = await pdf.getPage(i); const tc = await p.getTextContent();
+        texts.push(tc.items.map(it => it.str || '').join(' ').replace(/\s+/g, ' ').trim());
+      }
+      try { pdf.destroy(); } catch (e) {}
+    } catch (e) { texts = ['[texterr] ' + (e && e.message)]; }
+  }
+  return { pageCount: doc.getPageCount(), boxes: boxes, texts: texts };
+}
+
+const FX = '_qa/fx/';
+async function runOne(name, page, fn, width){
+  const t0 = Date.now();
+  let f = null;
+  try {
+    f = await openPage(page, width || 1100, 1000);
+    const win = f.contentWindow, doc = win.document;
+    if (win.IMF) await patchDownload(win);
+    const detail = await fn(win, doc, f);
+    const res = { name: name, ok: !!(detail && detail.ok !== false), ms: Date.now() - t0, detail: detail };
+    window.__qaOut.results.push(res);
+    log('[test] ' + name + ' → ' + JSON.stringify(res).slice(0, 900));
+  } catch (e) {
+    const res = { name: name, ok: false, error: String(e && e.stack || e) };
+    window.__qaOut.results.push(res);
+    log('[test-fail] ' + name + ' → ' + res.error.slice(0, 600));
+  } finally { if (f) removeFrame(f); }
+}
+
+const FUNC_TESTS = [];
+
+FUNC_TESTS.push(['pdf-organize', 'pdf-organize.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'qa-pages.pdf', name: 'qa-pages.pdf', type: 'application/pdf' }]);
+  await waitFor(() => doc.querySelectorAll('.org-card').length === 4, 15000);
+  await waitFor(() => doc.querySelectorAll('.org-card .org-thumb img').length === 4, 15000);
+  const cards = () => [...doc.querySelectorAll('.org-card')];
+  const order = () => [...doc.querySelectorAll('.org-card .org-orig')].map(e => e.textContent.replace(/\D+/g, ''));
+  const out = { orderLoad: order(), thumbs: doc.querySelectorAll('.org-card .org-thumb img').length };
+  cards()[0].querySelectorAll('.org-actions button')[1].click(); await sleep(80);
+  cards()[1].querySelectorAll('.org-actions button')[1].click(); await sleep(80);
+  out.orderRight2 = order();
+  cards()[0].querySelectorAll('.org-actions2 button')[0].click(); await sleep(80);
+  out.orderDup = order();
+  const last = cards()[cards().length - 1];
+  last.querySelectorAll('.org-actions2 button')[1].click(); await sleep(80);
+  out.orderDel = order();
+  cards()[0].querySelector('.org-thumb').click(); await sleep(80);
+  cards()[2].querySelector('.org-thumb').click(); await sleep(80);
+  out.selInfo = doc.querySelector('#org-sel-info').textContent;
+  out.extractDisabled = doc.querySelector('#org-extract').disabled;
+  win.__dl.length = 0;
+  doc.querySelector('#org-extract').click();
+  await waitFor(() => win.__dl.length >= 1, 10000);
+  const ex = win.__dl[0];
+  const exInfo = await inspectPdf(win, ex.blob);
+  out.extract = { name: ex.name, pages: exInfo.pageCount, texts: exInfo.texts.map(t => t.slice(0, 26)) };
+  /* 끌어서 순서 변경: 0 → 3 */
+  const dt = new win.DataTransfer();
+  cards()[0].dispatchEvent(new win.DragEvent('dragstart', { bubbles: true, cancelable: true, dataTransfer: dt }));
+  const target = cards()[3];
+  target.dispatchEvent(new win.DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt }));
+  target.dispatchEvent(new win.DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
+  cards()[0].dispatchEvent(new win.DragEvent('dragend', { bubbles: true, dataTransfer: dt }));
+  await sleep(150);
+  out.orderDrag = order();
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 30000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const info = await inspectPdf(win, dl.blob);
+  out.run = { name: dl.name, pages: info.pageCount, texts: info.texts.map(t => t.slice(0, 26)), notes: rowNotes(win) };
+  doc.querySelector('#org-reset').click(); await sleep(120);
+  out.orderReset = order();
+  out.ok = out.orderLoad.join() === '1,2,3,4' && out.orderRight2.join() === '2,3,1,4' && out.orderDup.join() === '2,2,3,1,4'
+    && out.orderDel.join() === '2,2,3,1' && out.extractDisabled === false
+    && out.extract.name === 'qa-pages-추출.pdf' && out.extract.pages === 2
+    && /PAGE 2/.test(out.extract.texts[0]) && /PAGE 3/.test(out.extract.texts[1])
+    && out.orderDrag.join() === '2,3,1,2' && out.run.name === 'qa-pages.pdf' && out.run.pages === 4
+    && /PAGE 2/.test(out.run.texts[0]) && /PAGE 3/.test(out.run.texts[1]) && /PAGE 1/.test(out.run.texts[2]) && /PAGE 2/.test(out.run.texts[3])
+    && out.orderReset.join() === '1,2,3,4';
+  return out;
+}]);
+
+FUNC_TESTS.push(['pdf-crop', 'pdf-crop.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'qa-crop.pdf', name: 'qa-crop.pdf', type: 'application/pdf' }]);
+  await waitFor(() => !doc.querySelector('#preview-wrap').hidden && doc.querySelector('#preview-stage canvas').width > 100, 15000);
+  const stage = doc.querySelector('#preview-stage');
+  const r = stage.getBoundingClientRect();
+  function drag(x1, y1, x2, y2){
+    const ev = (type, x, y) => new win.PointerEvent(type, { bubbles: true, cancelable: true, clientX: r.left + r.width * x, clientY: r.top + r.height * y, pointerId: 7, button: 0 });
+    stage.dispatchEvent(ev('pointerdown', x1, y1));
+    stage.dispatchEvent(ev('pointermove', (x1 + x2) / 2, (y1 + y2) / 2));
+    stage.dispatchEvent(ev('pointermove', x2, y2));
+    stage.dispatchEvent(ev('pointerup', x2, y2));
+  }
+  drag(0.2, 0.25, 0.8, 0.75);
+  await sleep(150);
+  const out = { hiddenAfterDrag: doc.querySelector('#crop-box').hidden, info: doc.querySelector('#crop-info').textContent, boxStyle: doc.querySelector('#crop-box').style.cssText };
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 30000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const info = await inspectPdf(win, dl.blob);
+  out.allRun = { name: dl.name, notes: rowNotes(win), boxes: info.boxes, texts: info.texts.map(t => t.slice(0, 40)) };
+  /* 현재 페이지만: 2페이지(회전 90)에만 영역 지정 */
+  setVal(win, '#scope', 'current');
+  doc.querySelector('#prev-page').click(); await sleep(100);
+  doc.querySelector('#next-page').click();
+  await waitFor(() => doc.querySelector('#page-num').value === '2' && doc.querySelector('#preview-canvas').width > doc.querySelector('#preview-canvas').height, 10000);
+  await sleep(250);
+  const r2 = stage.getBoundingClientRect();
+  const drag2 = (x1, y1, x2, y2) => {
+    const ev = (type, x, y) => new win.PointerEvent(type, { bubbles: true, cancelable: true, clientX: r2.left + r2.width * x, clientY: r2.top + r2.height * y, pointerId: 8, button: 0 });
+    stage.dispatchEvent(ev('pointerdown', x1, y1));
+    stage.dispatchEvent(ev('pointermove', x2, y2));
+    stage.dispatchEvent(ev('pointerup', x2, y2));
+  };
+  drag2(0.1, 0.1, 0.6, 0.6);
+  await sleep(150);
+  out.info2 = doc.querySelector('#crop-info').textContent;
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 30000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl2 = win.__dl[0];
+  const info2 = await inspectPdf(win, dl2.blob);
+  out.currentRun = { notes: rowNotes(win), boxes: info2.boxes, texts: info2.texts.map(t => t.slice(0, 40)) };
+  const p1 = out.allRun.boxes[0];
+  out.ok = out.hiddenAfterDrag === false
+    && Math.abs(p1.x - 119.06) < 1 && Math.abs(p1.y - 210.47) < 1 && Math.abs(p1.w - 357.17) < 1 && Math.abs(p1.h - 420.95) < 1
+    && out.allRun.boxes[1].w !== 595.28
+    && /KEEP THIS CENTER AREA/.test(out.allRun.texts[0])
+    && out.currentRun.boxes[0].w === 595.28 && out.currentRun.boxes[0].h === 841.89
+    && out.currentRun.boxes[1].w !== 595.28
+    && dl.name === 'qa-crop.pdf' && dl2.name === 'qa-crop.pdf';
+  return out;
+}]);
+
+FUNC_TESTS.push(['pdf-flatten', 'pdf-flatten.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'qa-pages.pdf', name: 'qa-pages.pdf', type: 'application/pdf' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  setVal(win, '#dpi', '150');
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 90000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const info = await inspectPdf(win, dl.blob);
+  const out = { name: dl.name, size: dl.size, pages: info.pageCount, boxes: info.boxes, notes: rowNotes(win), textLens: info.texts.map(t => t.length) };
+  out.ok = out.name === 'qa-pages.pdf' && out.pages === 4 && info.boxes.every(b => Math.abs(b.w - 595.28) < 1 && Math.abs(b.h - 841.89) < 1)
+    && out.textLens.every(n => n === 0) && rowNotes(win).join(' ').indexOf('글자 레이어 0건') >= 0;
+  return out;
+}]);
+
+FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'memo.txt', name: 'memo.txt', type: 'text/plain' }, { url: FX + 'table.csv', name: 'table.csv', type: 'text/csv' }, { url: FX + 'notes.md', name: 'notes.md', type: 'text/markdown' }, { url: FX + 'texts.zip', name: 'texts.zip', type: 'application/zip' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 5, 12000);
+  const names = () => [...doc.querySelectorAll('#rows .row .name')].map(e => e.textContent);
+  const out = { namesAdded: names(), sortHidden: doc.querySelector('.sortbar').hidden };
+  const chips = () => [...doc.querySelectorAll('.sortbar .chip')];
+  chips().find(c => c.textContent.indexOf('A → Z') >= 0).click(); await sleep(150);
+  out.sortAZ = names();
+  chips().find(c => c.textContent.indexOf('Z → A') >= 0).click(); await sleep(150);
+  out.sortZA = names();
+  chips().find(c => c.textContent.indexOf('올린 순서') >= 0).click(); await sleep(150);
+  out.sortOrig = names();
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 120000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[win.__dl.length - 1];
+  out.dl = { name: dl.name, size: dl.size };
+  out.notes = rowNotes(win);
+  if (/\.zip$/.test(dl.name)) {
+    const entries = win.fflate.unzipSync(new win.Uint8Array(await dl.blob.arrayBuffer()));
+    out.zip = {};
+    for (const k of Object.keys(entries)) {
+      const b = new win.Blob([entries[k]], { type: 'application/pdf' });
+      const fi = await inspectPdf(win, b);
+      out.zip[k] = { pages: fi.pageCount, text0: (fi.texts[0] || '').slice(0, 160), text1: (fi.texts[1] || '').slice(0, 120), last: (fi.texts[fi.texts.length - 1] || '').slice(-70), box0: fi.boxes[0] };
+    }
+  }
+  /* 직접 붙여넣기 */
+  doc.querySelector('#reset').click(); await sleep(300);
+  doc.querySelector('#tp-text').value = '이름,점수\n홍길동,90\n김철수,85';
+  doc.querySelector('#tp-name').value = '붙여넣기표';
+  doc.querySelector('#tp-format').value = 'auto';
+  doc.querySelector('#tp-add').click();
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  out.pasteItem = names()[0];
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 90000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const pdl = win.__dl[0];
+  const pInfo = await inspectPdf(win, pdl.blob);
+  out.paste = { name: pdl.name, pages: pInfo.pageCount, text0: (pInfo.texts[0] || '').slice(0, 140), notes: rowNotes(win) };
+  /* 이미지 파일 거부 */
+  doc.querySelector('#reset').click(); await sleep(300);
+  await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
+  await sleep(300);
+  out.rejectImageRows = doc.querySelectorAll('#rows .row').length;
+  const z = out.zip || {};
+  const keys = Object.keys(z).sort();
+  out.ok = out.namesAdded.length === 5 && out.sortHidden === false
+    && out.sortAZ.join() === 'a-table.csv,memo.txt,notes.md,table.csv,z-note.txt'
+    && out.sortZA.join() === 'z-note.txt,table.csv,notes.md,memo.txt,a-table.csv'
+    && out.sortOrig.join() === 'memo.txt,table.csv,notes.md,z-note.txt,a-table.csv'
+    && /^filefeather-text-to-pdf\.zip$/.test(out.dl.name) && keys.length === 5
+    && keys.join() === 'a-table.pdf,memo.pdf,notes.pdf,table.pdf,z-note.pdf'
+    && /FileFeather TXT/.test(z['memo.pdf'].text0) && /마지막 줄/.test(z['memo.pdf'].last)
+    && /홍길동/.test(z['table.pdf'].text0) && z['table.pdf'].pages >= 2 && /번호/.test(z['table.pdf'].text1)
+    && /회의록/.test(z['notes.pdf'].text0) && z['notes.pdf'].text0.indexOf('**') < 0
+    && /Alice/.test(z['a-table.pdf'].text0) && /Z 노트/.test(z['z-note.pdf'].text0)
+    && out.pasteItem === '붙여넣기표.csv' && out.paste.name === '붙여넣기표.pdf' && /홍길동/.test(out.paste.text0) && /점수/.test(out.paste.text0)
+    && out.rejectImageRows === 0;
+  return out;
+}]);
+
+/* ── 기존 핵심 도구 회귀 ─────────────────────────────── */
+FUNC_TESTS.push(['regress-compress', 'compress.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  return { ok: dl.name === 'photo-a.jpg' && dl.size < 241831, dlName: dl.name, size: dl.size, notes: rowNotes(win) };
+}]);
+FUNC_TESTS.push(['regress-convert', 'convert.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  doc.querySelector('.chip[data-type="image/png"]').click();
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  return { ok: dl.name === 'photo-a.png' && dl.type === 'image/png', dlName: dl.name, size: dl.size, type: dl.type, notes: rowNotes(win) };
+}]);
+FUNC_TESTS.push(['regress-to-pdf', 'to-pdf.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'photo-a.jpg', name: 'photo-a.jpg', type: 'image/jpeg' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const info = await inspectPdf(win, dl.blob, { text: false });
+  return { ok: dl.name === 'photo-a.pdf' && info.pageCount === 1, dlName: dl.name, pages: info.pageCount, notes: rowNotes(win) };
+}]);
+FUNC_TESTS.push(['regress-pdf-merge', 'pdf-merge.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'qa-pages.pdf', name: 'qa-pages.pdf', type: 'application/pdf' }, { url: FX + 'qa-crop.pdf', name: 'qa-crop.pdf', type: 'application/pdf' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 2, 8000);
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const info = await inspectPdf(win, dl.blob);
+  return { ok: dl.name === 'filefeather-merged.pdf' && info.pageCount === 6 && /PAGE 1/.test(info.texts[0]) && /SECOND PAGE CONTENT/.test(info.texts[5]), dlName: dl.name, pages: info.pageCount, notes: rowNotes(win) };
+}]);
+FUNC_TESTS.push(['regress-pdf-rotate', 'pdf-rotate.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'qa-crop.pdf', name: 'qa-crop.pdf', type: 'application/pdf' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  setVal(win, '#angle', '90');
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const info = await inspectPdf(win, dl.blob, { text: false });
+  const rots = info.boxes.map(b => b.rot);
+  return { ok: dl.name === 'qa-crop.pdf' && info.pageCount === 2 && rots[0] === 90 && rots[1] === 180, dlName: dl.name, rots: rots, notes: rowNotes(win) };
+}]);
+FUNC_TESTS.push(['regress-pdf-text', 'pdf-text.html', async (win, doc) => {
+  await addFiles(win, [{ url: FX + 'qa-pages.pdf', name: 'qa-pages.pdf', type: 'application/pdf' }]);
+  await waitFor(() => doc.querySelectorAll('#rows .row').length === 1, 8000);
+  win.__dl.length = 0;
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await waitFor(() => win.__dl.length >= 1, 8000);
+  const dl = win.__dl[0];
+  const text = await dl.blob.text();
+  return { ok: dl.name === 'qa-pages.txt' && /PAGE 1/.test(text) && /PAGE 4/.test(text) && /페이지 2/.test(text), dlName: dl.name, textHead: text.slice(0, 120), notes: rowNotes(win) };
+}]);
+
+async function runFunc(){
+  const only = params.get('only');
+  for (const [name, page, fn] of FUNC_TESTS) {
+    if (only && name.indexOf(only) < 0) continue;
+    await runOne(name, page, fn);
+    await sleep(150);
+  }
+  if (pdfHelperFrame) { removeFrame(pdfHelperFrame); pdfHelperFrame = null; }
+}
+
+(async function(){
+  try {
+    const mode = params.get('mode') || 'layout';
+    if (mode === 'layout') await runLayout();
+    else if (mode === 'func') await runFunc();
+    else if (mode === 'all') { await runLayout(); await runFunc(); }
+  } catch (e) {
+    window.__qaOut.fatal = String(e && e.stack || e);
+  }
+  finish();
+})();
+})();
+</script>
+</body></html>
