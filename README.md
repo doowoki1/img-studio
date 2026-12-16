@@ -72,7 +72,7 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 - `assets/nav.js` — `이미지 도구 ▾` · `PDF 도구 ▾` 드롭다운 토글(바깥 클릭·Escape 닫기)
 - `assets/pdf-tools.js` — PDF 도구 공통: 로컬 pdf-lib/pdf.js 래퍼, ZIP 펼치기, 원본 파일명 유지, 결과 목록·정렬 바·ZIP 다운로드
 - `assets/pdf-*.js` — PDF 도구 12종 각각의 스크립트
-- `assets/vendor/` — `fflate.min.js`, `heic2any.min.js`, `pdf.min.js` + `pdf.worker.min.js`(pdf.js 3.11.174), `pdf-lib.min.js`(1.17.1), `fontkit.umd.min.js`, `tesseract/`(tesseract.js 5.1.1 + core), `tessdata/`(kor·eng fast), `fonts/noto-sans-kr-korean-400-normal.woff`
+- `assets/vendor/` — `fflate.min.js`, `heic2any.min.js`, `pdf.min.js` + `pdf.worker.min.js`(pdf.js 3.11.174), `pdf-lib.min.js`(1.17.1), `fontkit.umd.min.js`, `tesseract/`(tesseract.js 5.1.1 + core), `tessdata/`(kor·eng fast), `fonts/noto-sans-kr-subset.ttf(한글 음절 서브셋 TrueType)`
 - `sitemap.xml`(29 URL), `robots.txt`, `favicon.svg`, `assets/og.png`(1200×630) — 캐시 버스팅 `?v=18` 전 페이지 통일
 
 ## 로컬에서 보기

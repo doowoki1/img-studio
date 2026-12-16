@@ -66,7 +66,7 @@
 
   async function loadFontBytes() {
     if (fontBytesCache) return fontBytesCache;
-    const res = await fetch(absUrl('assets/vendor/fonts/noto-sans-kr-korean-400-normal.woff'));
+    const res = await fetch(absUrl('assets/vendor/fonts/noto-sans-kr-subset.ttf'));
     if (!res.ok) throw new Error('font');
     fontBytesCache = await res.arrayBuffer();
     return fontBytesCache;

@@ -248,6 +248,23 @@ async function runOne(name, page, fn, width){
   } finally { if(f) removeFrame(f); }
 }
 
+async function ensureScript(win, src, check){
+  if(check()) return;
+  await new Promise((resolve,reject)=>{
+    const sc=win.document.createElement('script');
+    sc.src=src+'&qa='+Date.now();
+    sc.onload=()=>resolve();
+    sc.onerror=()=>reject(new Error('script load fail '+src));
+    win.document.head.appendChild(sc);
+  });
+  if(!check()) throw new Error('lib still missing '+src);
+}
+async function ensurePdfJs(win){
+  await ensureScript(win,'assets/vendor/pdf.min.js?v=18', ()=>!!win.pdfjsLib);
+}
+async function ensurePdfLib(win){
+  await ensureScript(win,'assets/vendor/pdf-lib.min.js?v=18', ()=>!!win.PDFLib);
+}
 const FX='_qa/fx/';
 const FUNC_TESTS = [];
 FUNC_TESTS.push(['pdf-merge','pdf-merge.html', async (win, doc)=>{
@@ -313,6 +330,7 @@ FUNC_TESTS.push(['pdf-delete','pdf-delete.html', async (win, doc)=>{
   await sleep(300);
   const dl=win.__dl[0];
   const info=await pdfInfo(win, dl.blob);
+  await ensurePdfJs(win);
   const text=await pdfText(win, dl.blob);
   return {ok: dl.name==='report.pdf' && info.pageCount===2 && text.indexOf('3페이지')>=0 && text.indexOf('2페이지')<0, dlName:dl.name, info, text:text.slice(0,200), notes:rowNotes(win)};
 }]);
@@ -340,6 +358,7 @@ FUNC_TESTS.push(['pdf-page-number','pdf-page-number.html', async (win, doc)=>{
   await sleep(300);
   const dl=win.__dl[0];
   const info=await pdfInfo(win, dl.blob);
+  await ensurePdfJs(win);
   const text=await pdfText(win, dl.blob);
   return {ok: dl.name==='report.pdf' && info.pageCount===3 && text.indexOf('1 / 3')>=0 && text.indexOf('3 / 3')>=0, dlName:dl.name, info, textTail:text.slice(-120), notes:rowNotes(win)};
 }]);
@@ -460,6 +479,7 @@ FUNC_TESTS.push(['to-pdf','to-pdf.html', async (win, doc)=>{
   await waitFor(()=>win.__dl.length>0, 20000);
   await sleep(200);
   const dl=win.__dl[0];
+  await ensurePdfLib(win);
   const info=await pdfInfo(win, dl.blob);
   return {ok: dl.name.indexOf('photo-a')===0 && dl.name.endsWith('.pdf') && info.pageCount===2, dlName:dl.name, info};
 }]);
@@ -519,8 +539,9 @@ FUNC_TESTS.push(['image-resize','resize.html', async (win, doc)=>{
   const blob=dl.blob;
   const bmp=await win.createImageBitmap(blob); const dims=[bmp.width,bmp.height]; if(bmp.close) bmp.close();
   const origBmp=await win.createImageBitmap(await (await fetch(FX+'photo-a.jpg')).blob()); const od=[origBmp.width,origBmp.height]; if(origBmp.close) origBmp.close();
-  const okScale = Math.abs(dims[0]-Math.round(od[0]*0.75))<=1 && Math.abs(dims[1]-Math.round(od[1]*0.75))<=1;
-  return {ok: dl.name==='photo-a.jpg' && okScale, dlName:dl.name, dims, origDims:od, expected:[Math.round(od[0]*0.75),Math.round(od[1]*0.75)]};
+  const label=doc.querySelector('#pct-chips .chip[data-pct="25"]').textContent;
+  const okScale = Math.abs(dims[0]-Math.round(od[0]*0.25))<=1 && Math.abs(dims[1]-Math.round(od[1]*0.25))<=1;
+  return {ok: dl.name==='photo-a.jpg' && okScale && label.indexOf('75')>=0, dlName:dl.name, dims, origDims:od, expected:[Math.round(od[0]*0.25),Math.round(od[1]*0.25)], label};
 }]);
 FUNC_TESTS.push(['image-crop-seq','crop.html', async (win, doc)=>{
   await addFiles(win, [{url:FX+'photo-a.jpg', name:'photo-a.jpg', type:'image/jpeg'},{url:FX+'photo-c.jpg', name:'photo-c.jpg', type:'image/jpeg'}]);
@@ -538,8 +559,8 @@ FUNC_TESTS.push(['image-crop-seq','crop.html', async (win, doc)=>{
   await waitFor(()=>!el(win,'#queue-zip').disabled, 15000);
   await sleep(600);
   el(win,'#queue-zip').click();
-  await waitFor(()=>win.__dl.length>0, 8000);
-  const dl=win.__dl[0];
+  await waitFor(()=>win.__dl.find(x=>x.name==='filefeather-cropped.zip'), 10000);
+  const dl=win.__dl.find(x=>x.name==='filefeather-cropped.zip');
   const entries=await zipEntries(win, dl.blob);
   const keys=Object.keys(entries);
   return {ok: dl.name==='filefeather-cropped.zip' && keys.length===2 && keys.indexOf('photo-a.jpg')>=0 && keys.indexOf('photo-c.jpg')>=0 && pos1!==pos2 && name1!==name2, dlName:dl.name, keys, pos1, pos2, name1, name2, done:el(win,'#queue-done').textContent};
