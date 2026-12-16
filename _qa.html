@@ -48,11 +48,17 @@ function openPage(page, width, height){
     f.style.width = (width || 1000) + 'px'; f.style.height = (height || 900) + 'px'; f.style.border = '0';
     const token = 'qa' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const t0 = Date.now();
+    let reloaded = false;
     const iv = setInterval(() => {
       let d = null; try { d = f.contentDocument; } catch (e) {}
       if (d && d.readyState === 'complete' && d.location && d.location.href.indexOf(token) >= 0 && d.querySelector('footer')) {
-        clearInterval(iv);
-        setTimeout(() => resolve(f), 200);
+        if (!reloaded) {
+          reloaded = true;
+          clearInterval(iv);
+          const onLoad = () => { f.removeEventListener('load', onLoad); setTimeout(() => resolve(f), 250); };
+          f.addEventListener('load', onLoad);
+          try { f.contentWindow.location.reload(); } catch (e) { resolve(f); }
+        }
       } else if (Date.now() - t0 > 25000) { clearInterval(iv); reject(new Error('load timeout ' + page)); }
     }, 80);
     f.src = page + '?qa=' + token;
