@@ -1,4 +1,4 @@
-/* IMG Studio — 공통 유틸리티 (외부 라이브러리 없음) */
+/* PixKite — 공통 유틸리티 (외부 라이브러리 없음) */
 (function () {
   'use strict';
 
@@ -570,7 +570,7 @@
   }
 
   /* ── 홈 → 도구 파일 전달 (IndexedDB) ──────────── */
-  const HANDOFF_DB = 'img-studio-handoff';
+  const HANDOFF_DB = 'pixkite-handoff';
   const HANDOFF_STORE = 'files';
   const HANDOFF_TTL = 60 * 60 * 1000;
 

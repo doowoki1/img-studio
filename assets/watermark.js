@@ -465,7 +465,7 @@
         I.toast(t('watermark.oneDone'));
       } else {
         const zipBlob = await I.buildZip(entries);
-        I.downloadBlob(zipBlob, 'img-studio-watermark.zip');
+        I.downloadBlob(zipBlob, 'pixkite-watermark.zip');
         I.toast(t('watermark.manyDone', { n: entries.length }));
       }
     } catch (err) {
