@@ -613,9 +613,45 @@ async function startDemo(kind, w){
   document.title = 'DEMO-READY ' + kind;
 }
 
+async function diagFont(){
+  const f = await openPage('text-to-pdf.html', 900, 700);
+  const win = f.contentWindow;
+  const out = {};
+  try {
+    const res = await fetch('assets/vendor/fonts/noto-sans-kr-subset.ttf');
+    const fb = await res.arrayBuffer();
+    for (const sub of [false, true]) {
+      try {
+        const doc = await win.PDFLib.PDFDocument.create();
+        doc.registerFontkit(win.fontkit);
+        const font = await doc.embedFont(fb.slice(0), { subset: sub });
+        const page = doc.addPage([595, 842]);
+        page.drawText('이것은 아주 긴 한 줄 테스트입니다. TXT 변환 테스트 123', { x: 46, y: 750, size: 11, font: font });
+        const bytes = await doc.save();
+        const blob = new win.Blob([bytes], { type: 'application/pdf' });
+        const pw = await getPdfJsWin(win);
+        if (pw.pdfjsLib.GlobalWorkerOptions) pw.pdfjsLib.GlobalWorkerOptions.workerSrc = new pw.URL('assets/vendor/pdf.worker.min.js?v=19', pw.location.href).href;
+        const pdf = await pw.pdfjsLib.getDocument({ data: new pw.Uint8Array(await blob.arrayBuffer()) }).promise;
+        const p = await pdf.getPage(1); const tc = await p.getTextContent();
+        const raw = tc.items.map(it => it.str || '').join('');
+        out['sub_' + sub] = {
+          size: bytes.length,
+          raw: raw.slice(0, 80),
+          codes: Array.from(raw.slice(0, 22)).map(c => c.codePointAt(0).toString(16)).join(' '),
+          wSpace: font.widthOfTextAtSize(' ', 11), wA: font.widthOfTextAtSize('가', 11), wTxt: font.widthOfTextAtSize('이것은 아주', 11),
+          items: tc.items.slice(0, 3).map(it => ({ str: it.str, w: it.width }))
+        };
+        pdf.destroy();
+      } catch (e) { out['sub_' + sub] = { err: String(e && e.stack || e).slice(0, 400) }; }
+    }
+  } catch (e) { out.err = String(e && e.stack || e); }
+  window.__qaOut.results = out;
+  removeFrame(f);
+}
+
 (async function(){
   try {
-    if (params.get('demo')) { await startDemo(params.get('demo'), parseInt(params.get('w') || '1280', 10)); finish(); return; }
+    if (params.get('mode') === 'diagfont') { await diagFont(); finish(); return; } else if (params.get('demo')) { await startDemo(params.get('demo'), parseInt(params.get('w') || '1280', 10)); finish(); return; }
     const mode = params.get('mode') || 'layout';
     if (mode === 'layout') await runLayout();
     else if (mode === 'func') await runFunc();
