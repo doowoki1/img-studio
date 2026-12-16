@@ -1,8 +1,8 @@
 # FileFeather
 
-브라우저에서 바로 쓰는 **이미지·PDF 도구 24종 + 제출용 파이프라인**.
-압축·리사이즈·자르기·포맷 변환·워터마크·HEIC 변환·흰 배경 제거·EXIF 제거·회전·뒤집기·이미지 합치기·사진 → PDF,
-그리고 PDF 합치기·나누기·압축·회전·페이지 삭제·워터마크·페이지 번호·메타데이터 제거·서명·개인정보 가리기·OCR·텍스트 추출·PDF → 이미지.
+브라우저에서 바로 쓰는 **이미지·PDF 도구 28종 + 제출용 파이프라인**.
+압축·포맷 변환·HEIC 변환·사진 → PDF·이미지 합치기·회전·뒤집기·크기 조절·자르기·워터마크·흰 배경 제거·EXIF 제거,
+그리고 PDF 압축·TXT/CSV → PDF·PDF → 이미지·합치기·페이지 정리·추출·나누기·페이지 삭제·회전·자르기·워터마크·페이지 번호·개인정보 가리기·메타데이터 제거·서명·평면화·OCR·텍스트 추출.
 
 파일의 사진과 PDF는 서버로 전송되지 않습니다. 모든 처리는 브라우저 안에서 실행되고 결과 파일도 이용자의 기기로 바로 저장됩니다.
 ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.js), OCR(Tesseract.js와 인식 언어 데이터),
@@ -18,7 +18,7 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 
 | 파일 | 기능 |
 | --- | --- |
-| `index.html` | 컴팩트 히어로 아래 **전체 / 이미지 도구 / PDF 도구** 탭과 24개 도구 카드 그리드. 상단 메뉴는 `이미지 도구 ▾` · `PDF 도구 ▾` 드롭다운. 사진을 먼저 올려 도구로 넘기는 빠른 업로드와, 최하단의 제출용 파이프라인 안내 포함 |
+| `index.html` | 컴팩트 히어로 아래 **FileFeather만의 강점** 카드 4종, **이미지 도구**·**PDF 도구** 섹션별 28개 컬러 아이콘 카드 그리드(탭 없음). 상단 메뉴는 컬러 아이콘이 붙은 `이미지 도구 ▾` · `PDF 도구 ▾` 드롭다운. 사진을 먼저 올려 도구로 넘기는 빠른 업로드와, 최하단의 제출용 파이프라인 안내 포함 |
 
 ### 이미지 도구 (11)
 
@@ -36,10 +36,11 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 | `merge.html` | 이미지 합치기 — 가로·세로 이어붙이기, 2~4열 그리드, 간격·배경색·형식, 순서 변경, 실시간 미리보기 |
 | `to-pdf.html` | 사진 → PDF — 사진 여러 장/ZIP → PDF, 순서 변경, A4 세로·가로·이미지 크기, 여백, 자동 회전 |
 
-### PDF 도구 (13)
+### PDF 도구 (17)
 
 | 파일 | 기능 |
 | --- | --- |
+| `pdf-organize.html` | PDF 페이지 정리·추출 — 썸네일 그리드에서 끌기/←→↑↓로 순서 변경, 복제·삭제, 선택 페이지 추출(`원본이름-추출.pdf`), pdf-lib + pdf.js |
 | `pdf-merge.html` | PDF 합치기 — 순서 바꾸기(↑↓·A→Z·Z→A), ZIP 입력, 결과 `filefeather-merged.pdf` |
 | `pdf-split.html` | PDF 나누기 — 페이지 범위(`1-3, 5`)마다 또는 페이지마다 분리, ZIP(`filefeather-split.zip`) |
 | `pdf-compress.html` | PDF 압축 — 목표 용량(100KB~5MB)에 맞춰 다시 저장 또는 페이지 이미지 재렌더로 이진 탐색 |
@@ -52,6 +53,9 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 | `pdf-redact.html` | 개인정보 가리기 — 미리보기에서 드래그해 박스, 모두 검게 칠해 이미지 PDF로 평탄화 |
 | `pdf-ocr.html` | OCR 문자 인식 — 로컬 Tesseract.js(한국어+영어), txt 또는 검색 가능한 PDF(Noto Sans KR·fontkit) |
 | `pdf-text.html` | 텍스트 추출 — 페이지 구분과 함께 txt, 미리보기·복사, 일괄 ZIP |
+| `pdf-crop.html` | PDF 자르기 — pdf.js 미리보기에서 드래그로 영역 지정(이동·모서리 조절), MediaBox·CropBox만 조정해 벡터·텍스트 품질 유지, 모든 페이지/현재 페이지만 |
+| `pdf-flatten.html` | PDF 평면화 — 150·200·300dpi 이미지로 렌더링해 새 PDF로 저장, 결과 글자 레이어 0건 확인 |
+| `text-to-pdf.html` | TXT·CSV → PDF — txt/csv/md 파일·붙여넣기 → A4 PDF, CSV 표(머리글 반복), Markdown 제목, 로컬 Noto Sans KR, A→Z·Z→A 정렬·ZIP |
 | `pdf-to-img.html` | PDF → 이미지 — 페이지별 미리보기, 체크·범위(`1-3, 5`) 선택, JPG·PNG·WebP, 1x·2x, ZIP |
 
 ### 제출용 파이프라인 · 정책
@@ -71,7 +75,8 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 - `assets/common.js` — 디코딩·Blob·무의존 Store ZIP 생성·ZIP 입력 해제·메타데이터 판독·HEIC 안내·IndexedDB 핸드오프
 - `assets/nav.js` — `이미지 도구 ▾` · `PDF 도구 ▾` 드롭다운 토글(바깥 클릭·Escape 닫기)
 - `assets/pdf-tools.js` — PDF 도구 공통: 로컬 pdf-lib/pdf.js 래퍼, ZIP 펼치기, 원본 파일명 유지, 결과 목록·정렬 바·ZIP 다운로드
-- `assets/pdf-*.js` — PDF 도구 12종 각각의 스크립트
+- `assets/pdf-*.js` — PDF 도구 스크립트 (신규 `pdf-organize.js`·`pdf-crop.js`·`pdf-flatten.js`·`text-to-pdf.js` 포함)
+- `assets/style.css` — 카테고리별 컬러 아이콘(7색)·강점 카드·컴팩트 도구 그리드 스타일
 - `assets/vendor/` — `fflate.min.js`, `heic2any.min.js`, `pdf.min.js` + `pdf.worker.min.js`(pdf.js 3.11.174), `pdf-lib.min.js`(1.17.1), `fontkit.umd.min.js`, `tesseract/`(tesseract.js 5.1.1 + core), `tessdata/`(kor·eng fast), `fonts/noto-sans-kr-subset.ttf(한글 음절 서브셋 TrueType)`
 - `sitemap.xml`(29 URL), `robots.txt`, `favicon.svg`, `assets/og.png`(1200×630) — 캐시 버스팅 `?v=18` 전 페이지 통일
 

@@ -6,9 +6,10 @@
   const I = window.IMF;
   const $ = I.$;
   const t = I.t;
-  const VERSION = '18';
+  const VERSION = '19';
   const PDF_RE = /\.pdf$/i;
   const IMG_RE = /\.(jpe?g|png|webp)$/i;
+  const TEXT_RE = /\.(txt|csv|md|markdown|tsv)$/i;
 
   function hasPdfLib() { return !!(window.PDFLib && window.PDFLib.PDFDocument); }
   function hasPdfJs() { return !!window.pdfjsLib; }
@@ -152,6 +153,8 @@
 
   function guessMime(name) {
     if (PDF_RE.test(name)) return 'application/pdf';
+    if (/\.csv$/i.test(name)) return 'text/csv';
+    if (/\.(txt|md|markdown|tsv)$/i.test(name)) return 'text/plain';
     return I.guessImageMime(name) || '';
   }
 
@@ -174,6 +177,7 @@
     opts = opts || {};
     const wantPdf = opts.pdf !== false;
     const wantImg = !!opts.images;
+    const wantText = !!opts.text;
     const out = [];
     const list = Array.prototype.slice.call(fileList || []);
     for (let i = 0; i < list.length; i++) {
@@ -196,7 +200,7 @@
         Object.keys(entries).forEach(function (path) {
           if (zipEntryIgnored(path)) return;
           const nm = path.split('/').pop();
-          const ok = (wantPdf && PDF_RE.test(nm)) || (wantImg && IMG_RE.test(nm));
+          const ok = (wantPdf && PDF_RE.test(nm)) || (wantImg && IMG_RE.test(nm)) || (wantText && TEXT_RE.test(nm));
           if (!ok) return;
           const data = entries[path];
           if (!data || !data.length) return;
@@ -215,10 +219,12 @@
         const nm = f.name || '';
         const isPdf = PDF_RE.test(nm) || f.type === 'application/pdf';
         const isImg = IMG_RE.test(nm) || /^image\/(jpeg|png|webp)$/i.test(f.type || '');
+        const isText = TEXT_RE.test(nm) || /^text\/(plain|csv|markdown)/i.test(f.type || '');
         if (wantPdf && isPdf) out.push(f);
         else if (wantImg && isImg) out.push(f);
+        else if (wantText && isText) out.push(f);
         else if (wantImg && I.isHeic(f)) I.toast(I.HEIC_MSG, true, 9000, I.HEIC_ACTION);
-        else I.toast(t(wantImg ? 'pdftool.error.onlyPdfImg' : 'pdftool.error.onlyPdf'), true);
+        else I.toast(t(wantText ? 'pdftool.error.onlyText' : (wantImg ? 'pdftool.error.onlyPdfImg' : 'pdftool.error.onlyPdf')), true);
       }
     }
     return out;
@@ -285,7 +291,7 @@
 
       const thumb = document.createElement('div');
       thumb.className = 'thumb doc';
-      thumb.textContent = IMG_RE.test(item.name) ? 'IMG' : 'PDF';
+      thumb.textContent = PDF_RE.test(item.name) ? 'PDF' : (IMG_RE.test(item.name) ? 'IMG' : ((I.extName(item.name) || 'file').slice(0, 4).toUpperCase()));
       row.appendChild(thumb);
 
       const meta = document.createElement('div');
@@ -434,7 +440,7 @@
       setMessage(t('pdftool.reading'));
       let files = [];
       try {
-        files = await expandInput(fileList, { pdf: opts.acceptPdf !== false, images: !!opts.acceptImages });
+        files = await expandInput(fileList, { pdf: opts.acceptPdf !== false, images: !!opts.acceptImages, text: !!opts.acceptText });
       } catch (e) {
         setMessage((e && e.message) || String(e), true);
         return [];
@@ -620,6 +626,7 @@
     if (els.resetBtn) els.resetBtn.addEventListener('click', clear);
 
     q.addFiles = addFiles;
+    q.addFilesList = addFiles;
     q.clear = clear;
     q.render = render;
     q.run = run;

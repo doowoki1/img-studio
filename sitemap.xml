@@ -13,6 +13,36 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://doowoki1.github.io/img-studio/convert.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/heic.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/to-pdf.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/merge.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/rotate.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://doowoki1.github.io/img-studio/resize.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -25,19 +55,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/convert.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://doowoki1.github.io/img-studio/watermark.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/heic.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -55,19 +73,19 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/rotate.html</loc>
+    <loc>https://doowoki1.github.io/img-studio/pdf-compress.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/merge.html</loc>
+    <loc>https://doowoki1.github.io/img-studio/text-to-pdf.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/to-pdf.html</loc>
+    <loc>https://doowoki1.github.io/img-studio/pdf-to-img.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -79,13 +97,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-organize.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://doowoki1.github.io/img-studio/pdf-split.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-compress.html</loc>
+    <loc>https://doowoki1.github.io/img-studio/pdf-delete.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -97,7 +121,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-delete.html</loc>
+    <loc>https://doowoki1.github.io/img-studio/pdf-crop.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -115,6 +139,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-redact.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://doowoki1.github.io/img-studio/pdf-metadata.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -127,7 +157,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-redact.html</loc>
+    <loc>https://doowoki1.github.io/img-studio/pdf-flatten.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -140,12 +170,6 @@
   </url>
   <url>
     <loc>https://doowoki1.github.io/img-studio/pdf-text.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-to-img.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
