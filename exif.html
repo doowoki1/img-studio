@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제(무료) | ImgFeather</title>
+<meta name="description" content="사진에 숨은 GPS 위치·카메라 기종·촬영 시각을 브라우저에서 지웁니다. 올리면 무엇이 들어 있는지 먼저 보여 주고, 처리한 결과를 다시 스캔해 메타데이터 0건인지 확인합니다. ZIP 일괄·폴더 구조 유지.">
+<link rel="canonical" href="https://doowoki1.github.io/img-studio/exif.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImgFeather">
+<meta property="og:title" content="EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제 | ImgFeather">
+<meta property="og:description" content="GPS 위치·카메라 기종·촬영 시각을 지우고 메타데이터 0건을 재확인합니다. ZIP 일괄 처리.">
+<meta property="og:url" content="https://doowoki1.github.io/img-studio/exif.html">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=16">
+<meta property="og:image:alt" content="ImgFeather — EXIF 메타데이터 제거">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=16">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사진에서 무엇이 지워지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPS 좌표, 카메라 제조사·기종, 촬영 시각, 조리개·ISO 같은 촬영 설정, XMP·IPTC·코멘트까지 원본 파일의 메타데이터 블록이 통째로 사라집니다. 화면에 보이는 픽셀만 새 캔버스에 다시 그려 새 파일을 만들기 때문입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정말 0건인지 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 파일을 원본을 읽을 때와 같은 판독기로 다시 스캔합니다. EXIF·GPS·XMP·IPTC·코멘트 흔적이 하나도 없을 때만 <b>메타데이터 0건</b> 배지가 붙고, 남은 항목이 있으면 이름을 그대로 보여 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진 방향이 돌아가지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EXIF의 방향(Orientation) 값은 다시 그릴 때 픽셀에 반영합니다. 세로로 찍은 사진이 눕지 않도록 바로 세운 뒤 방향 정보만 지웁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ZIP으로 여러 장을 한 번에 지울 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. ZIP을 올리면 안의 사진을 모두 읽어 파일마다 메타데이터를 표시하고, 결과는 <b>원래 폴더 구조를 유지한 ZIP</b> 하나로 받습니다. 파일 이름 뒤에 <code>-clean</code>이 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 전송되거나 화질이 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사진은 네트워크로 나가지 않고 브라우저 안에서만 처리됩니다. JPG는 품질 92%로 다시 저장해 눈에 띄는 차이가 거의 없고, 무손실로 보관하려면 저장 형식을 PNG로 고르면 됩니다(용량은 커집니다)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>사진이 서버로 전송되지 않습니다</span><span class="dot" aria-hidden="true">·</span><span class="opt-hide">설치·회원가입 없음</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">목표 용량 <b>100KB · 200KB · 500KB · 1MB</b></span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">제출용 파이프라인 · 13개 도구</span></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
+      ImgFeather <small>이미지 도구</small>
+    </a>
+    <nav class="nav-links" aria-label="도구 메뉴">
+      <a href="pipeline.html" class="nav-primary">파이프라인</a>
+      <a href="compress.html">압축</a>
+      <a href="resize.html">리사이즈</a>
+      <a href="crop.html">자르기</a>
+      <a href="convert.html">변환</a>
+      <a href="watermark.html">워터마크</a>
+      <a href="heic.html">HEIC</a>
+      <a href="white-bg.html">흰배경</a>
+      <a href="to-pdf.html">사진PDF</a>
+      <a href="exif.html" aria-current="page">EXIF</a>
+      <a href="rotate.html">회전</a>
+      <a href="merge.html">합치기</a>
+      <a href="pdf-to-img.html">PDF→IMG</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="./">ImgFeather</a> › EXIF 제거</p>
+    <h1>EXIF 메타데이터 제거</h1>
+    <p>사진 한 장에는 촬영 장소와 기기 정보가 함께 저장됩니다. 올리면 무엇이 들어 있는지 먼저 보여 주고, 다시 인코딩해 지운 뒤 결과에서 0건인지 확인합니다.</p>
+  </div>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>저장 설정</h2>
+
+        <div class="field">
+          <label for="format">저장 형식</label>
+          <select id="format">
+            <option value="keep" selected>원본 형식 유지</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+          <p class="note">JPG는 품질 92%로 다시 저장합니다. PNG는 무손실이지만 용량이 커집니다.</p>
+        </div>
+
+        <div class="field">
+          <button class="btn btn-ghost btn-block" id="reset" type="button">목록 비우기</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>확인 방법</h2>
+        <p class="note" style="margin-top:0">업로드한 파일에서 EXIF·GPS·XMP·IPTC·코멘트 흔적을 읽어 표시하고, 결과 파일을 같은 판독기로 다시 스캔합니다. 남은 항목이 없을 때만 <b>메타데이터 0건</b>으로 표시합니다.</p>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 파일 선택">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <strong>사진이나 ZIP을 끌어다 놓으세요</strong>
+          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · 여러 장을 한 번에 · <b>ZIP</b>은 풀어서 폴더 구조를 유지 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요</span>
+          <input type="file" id="file-input" accept="image/*,.zip,application/zip" multiple>
+        </div>
+        <div class="progress" id="progress" hidden><i></i></div>
+      </div>
+
+      <div class="summary" id="summary" hidden>
+        <span>정리 <b id="sum-count">0</b>장</span>
+        <span>0건 <b id="sum-clean">0/0</b></span>
+        <span><b id="sum-before">0</b> → <b id="sum-after">0</b></span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="zip" type="button">결과 받기</button>
+      </div>
+
+      <div class="rows" id="rows">
+        <div class="empty" id="empty">아직 이미지가 없습니다. 사진을 끌어다 놓으면 파일별 메타데이터와 정리 결과가 여기에 표시됩니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <section style="padding:24px 0 4px">
+    <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-.02em">사용법</h2>
+    <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9">
+      <li>사진을 끌어다 놓거나 <b>파일 선택</b>(또는 <b>Ctrl+V</b>)으로 올립니다. ZIP을 올리면 안의 사진을 모두 꺼냅니다.</li>
+      <li>목록에서 파일마다 들어 있는 항목(<b>GPS 위치 · 카메라 기종 · 촬영 시각 · 방향 정보</b> 등)을 확인합니다.</li>
+      <li>필요하면 <b>저장 형식</b>을 고릅니다. 바꾸면 새 형식으로 다시 처리합니다.</li>
+      <li>결과의 <b>메타데이터 0건</b> 배지를 확인하고, 한 장은 다운로드, 여러 장은 ZIP으로 받습니다.</li>
+    </ol>
+  </section>
+
+  <section class="faq" style="padding-top:6px">
+    <h2 style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">자주 묻는 질문 — EXIF 제거</h2>
+    <details open>
+      <summary>사진에서 무엇이 지워지나요?</summary>
+      <p>GPS 좌표, 카메라 제조사·기종, 촬영 시각, 조리개·ISO 같은 촬영 설정, XMP·IPTC·코멘트까지 원본 파일의 메타데이터 블록이 통째로 사라집니다. 화면에 보이는 픽셀만 새 캔버스에 다시 그려 새 파일을 만들기 때문입니다.</p>
+    </details>
+    <details>
+      <summary>정말 0건인지 어떻게 확인하나요?</summary>
+      <p>결과 파일을 원본을 읽을 때와 같은 판독기로 다시 스캔합니다. EXIF·GPS·XMP·IPTC·코멘트 흔적이 하나도 없을 때만 <b>메타데이터 0건</b> 배지가 붙고, 남은 항목이 있으면 이름을 그대로 보여 드립니다.</p>
+    </details>
+    <details>
+      <summary>사진 방향이 돌아가지 않나요?</summary>
+      <p>EXIF의 방향(Orientation) 값은 다시 그릴 때 픽셀에 반영합니다. 세로로 찍은 사진이 눕지 않도록 바로 세운 뒤 방향 정보만 지웁니다.</p>
+    </details>
+    <details>
+      <summary>ZIP으로 여러 장을 한 번에 지울 수 있나요?</summary>
+      <p>됩니다. ZIP을 올리면 안의 사진을 모두 읽어 파일마다 메타데이터를 표시하고, 결과는 <b>원래 폴더 구조를 유지한 ZIP</b> 하나로 받습니다. 파일 이름 뒤에 <code>-clean</code>이 붙습니다.</p>
+    </details>
+    <details>
+      <summary>사진이 서버로 전송되거나 화질이 떨어지나요?</summary>
+      <p>사진은 네트워크로 나가지 않고 브라우저 안에서만 처리됩니다. JPG는 품질 92%로 다시 저장해 눈에 띄는 차이가 거의 없고, 무손실로 보관하려면 저장 형식을 PNG로 고르면 됩니다(용량은 커집니다).</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-row">
+      <p style="margin:0">© 2026 ImgFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
+            <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="pipeline.html">제출용 파이프라인</a>
+        <a href="compress.html">이미지 압축</a>
+        <a href="resize.html">크기 조절</a>
+        <a href="crop.html">자르기</a>
+        <a href="convert.html">포맷 변환</a>
+        <a href="watermark.html">워터마크</a>
+        <a href="heic.html">HEIC 변환</a>
+        <a href="white-bg.html">흰 배경 제거</a>
+        <a href="to-pdf.html">사진 PDF</a>
+        <a href="exif.html">EXIF 제거</a>
+        <a href="rotate.html">회전·뒤집기</a>
+        <a href="merge.html">이미지 합치기</a>
+        <a href="pdf-to-img.html">PDF → 이미지</a>
+      </nav>
+    </div>
+    <nav class="foot-links foot-legal" aria-label="정책 메뉴">
+      <a href="privacy.html">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">이용약관</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/vendor/fflate.min.js?v=16"></script>
+<script src="assets/i18n.js?v=16"></script>
+<script src="assets/common.js?v=16"></script>
+<script src="assets/exif.js?v=16"></script>
+</body>
+</html>
