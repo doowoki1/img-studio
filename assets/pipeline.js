@@ -392,6 +392,14 @@
     if (!list.length) { showProgress(false); refresh(); return; }
 
     showProgress(true, 0);
+    /* 새 설정으로 다시 돌 때, 처리 전 줄에 이전 결과가 남아 보이지 않도록 먼저 비운다 */
+    list.forEach(function (it) {
+      it.status = 'working';
+      it.blob = null;
+      it.metaAfter = null;
+      updateRow(it);
+    });
+    refresh();
     let done = 0;
     let failed = 0;
     for (let i = 0; i < list.length; i++) {
