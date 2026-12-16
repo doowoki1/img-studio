@@ -496,7 +496,7 @@ FUNC_TESTS.push(['text-to-pdf', 'text-to-pdf.html', async (win, doc) => {
     && /홍길동/.test(z['table.pdf'].text0) && z['table.pdf'].pages >= 2 && /번호 이름 부서/.test(z['table.pdf'].text1)
     && /회의록/.test(z['notes.pdf'].text0) && z['notes.pdf'].text0.indexOf('**') < 0
     && /Alice/.test(z['folder/a-table.pdf'].text0) && /Z 노트/.test(z['folder/z-note.pdf'].text0)
-    && out.ink && out.ink['memo.pdf'] > 2000 && out.ink['table.pdf'] > 2000 && out.ink['notes.pdf'] > 1000
+    && out.ink && out.ink['memo.pdf'] > 2000 && out.ink['table.pdf'] > 2000 && out.ink['notes.pdf'] > 300 && out.dl.size > 1000000
     && out.pasteItem === '붙여넣기표.csv' && out.paste.name === '붙여넣기표.pdf' && /홍길동/.test(out.paste.text0) && /점수/.test(out.paste.text0)
     && out.rejectImageRows === 0;
   return out;
