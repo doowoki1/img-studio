@@ -110,7 +110,7 @@
     var st = document.createElement('style');
     st.textContent = '#stage iframe { position: fixed; top: 0; left: 0; z-index: 9; }';
     document.head.appendChild(st);
-    load(q.get('page'), pw, q.get('h') ? parseInt(q.get('h'), 10) : 900, true).then(function (rec) {
+    load(q.get('page'), pw, q.get('ih') ? parseInt(q.get('ih'), 10) : 900, true).then(function (rec) {
       out.textContent = 'READY ' + JSON.stringify(rec);
       window.__done = true;
     });
