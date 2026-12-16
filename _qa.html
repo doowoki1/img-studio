@@ -619,7 +619,8 @@ async function diagFont(){
   const out = {};
   try {
     const res = await fetch('assets/vendor/fonts/noto-sans-kr-subset.ttf');
-    const fb = await res.arrayBuffer();
+    const fbRaw = await res.arrayBuffer();
+    const fb = new win.Uint8Array(fbRaw);
     for (const sub of [false, true]) {
       try {
         const doc = await win.PDFLib.PDFDocument.create();
