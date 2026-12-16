@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>FileFeather QA Harness</title>
+<style>body{margin:0;font:13px/1.5 monospace}#out{padding:10px;white-space:pre-wrap;word-break:break-all}#frames{position:absolute;left:0;top:0;z-index:-1;opacity:.01;pointer-events:none}</style>
+</head><body>
+<div id="out">START</div>
+<div id="frames"></div>
+<script>
+window.__qaOut = { done:false, log:[], results:[] };
+const OUT = document.getElementById('out');
+function log(x){ window.__qaOut.log.push(x); OUT.textContent = 'RUNNING ('+window.__qaOut.log.length+')\n'+window.__qaOut.log.slice(-3).map(v=>typeof v==='string'?v:JSON.stringify(v)).join('\n'); }
+function finish(){ window.__qaOut.done = true; OUT.textContent = 'QA-DONE\n' + JSON.stringify(window.__qaOut); }
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+const PAGES = ['index.html','compress.html','resize.html','crop.html','convert.html','watermark.html','heic.html','white-bg.html','to-pdf.html','exif.html','rotate.html','merge.html','pdf-to-img.html',
+'pdf-merge.html','pdf-split.html','pdf-compress.html','pdf-rotate.html','pdf-delete.html','pdf-watermark.html','pdf-page-number.html','pdf-metadata.html','pdf-sign.html','pdf-redact.html','pdf-ocr.html','pdf-text.html',
+'pipeline.html','privacy.html','terms.html','contact.html'];
+const POLICY = ['privacy.html','terms.html','contact.html'];
+
+function openPage(page, width, height){
+  return new Promise((resolve,reject)=>{
+    const f=document.createElement('iframe');
+    f.style.width=(width||1000)+'px'; f.style.height=(height||900)+'px'; f.style.border='0';
+    const token='qa'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const t0=Date.now();
+    const iv=setInterval(()=>{
+      let d=null; try{ d=f.contentDocument; }catch(e){}
+      if(d && d.readyState==='complete' && d.location && d.location.href.indexOf(token)>=0 && d.querySelector('footer')){
+        clearInterval(iv);
+        setTimeout(()=>resolve(f), 200);
+      } else if(Date.now()-t0>25000){ clearInterval(iv); reject(new Error('load timeout '+page)); }
+    },80);
+    f.src=page+'?qa='+token;
+    document.getElementById('frames').appendChild(f);
+  });
+}
+function removeFrame(f){ try{ f.remove(); }catch(e){} }
+
+function measureLayout(f, page){
+  const win=f.contentWindow, doc=f.contentDocument;
+  const innerW=win.innerWidth;
+  const de=doc.documentElement;
+  const docOverflow = Math.max(de.scrollWidth, doc.body.scrollWidth) - innerW;
+  let maxRight=-9999, culprit='', maxLeft=0, leftCulprit='';
+  const els=doc.querySelectorAll('*');
+  for(let i=0;i<els.length;i++){
+    const el=els[i];
+    let r; try{ r=el.getBoundingClientRect(); }catch(e){ continue; }
+    if(r.width<=0 || r.height<=0) continue;
+    let cs; try{ cs=win.getComputedStyle(el); }catch(e){ continue; }
+    if(cs.display==='none' || cs.visibility==='hidden') continue;
+    if(el.closest('[hidden]')) continue;
+    if(r.right - innerW > maxRight){ maxRight = r.right - innerW; culprit = el.tagName.toLowerCase() + (el.id?'#'+el.id:'') + (el.className && typeof el.className==='string' ? '.'+el.className.split(/\s+/).slice(0,2).join('.') : ''); }
+    if(-r.left > maxLeft){ maxLeft = -r.left; leftCulprit = el.tagName.toLowerCase() + (el.id?'#'+el.id:''); }
+  }
+  const header=doc.querySelector('.site-header');
+  const headerH = header ? Math.round(header.getBoundingClientRect().height) : 0;
+  const btns=[...doc.querySelectorAll('.nav-dd-btn')];
+  const btnTops=[...new Set(btns.map(b=>Math.round(b.getBoundingClientRect().top)))];
+  const firstCard=doc.querySelector('.tool-card');
+  const info = {
+    page:page + ' @' + innerW,
+    docOverflow:Math.round(docOverflow),
+    maxRight: Math.round(maxRight<0?0:maxRight),
+    culprit: culprit,
+    maxLeft: Math.round(maxLeft),
+    headerH: headerH,
+    navBtnRows: btnTops.length,
+    hasIMF: !!win.IMF,
+    hasI18N: !!win.IMF_I18N,
+    fflate: !!win.fflate,
+    pdfLib: !!win.PDFLib,
+    pdfJs: !!win.pdfjsLib,
+    ocr: !!win.Tesseract,
+    fontkit: !!win.fontkit,
+    heicLib: !!win.heic2any,
+    headerPipelineLink: !!doc.querySelector('.site-header a[href="pipeline.html"]'),
+    footerBrand: (doc.querySelector('footer') ? doc.querySelector('footer').textContent : '').indexOf('FileFeather')>=0,
+    firstCardTop: firstCard ? Math.round(firstCard.getBoundingClientRect().top) : -1,
+    titleBrand: doc.title.indexOf('FileFeather')>=0,
+    errors: window.__layoutErrors && window.__layoutErrors.slice ? window.__layoutErrors.slice(0,4) : []
+  };
+  return info;
+}
+
+async function runLayout(){
+  const all=[];
+  for(const width of [1280,390]){
+    for(const page of PAGES){
+      let f;
+      try{
+        f = await openPage(page, width, 900);
+        const win=f.contentWindow, doc=f.contentDocument;
+        const errs=[];
+        window.__layoutErrors = errs;
+        ['error','unhandledrejection'].forEach(ev=>{
+          try{
+            win.addEventListener(ev, e=>{ errs.push(String((e && (e.message || (e.reason && (e.reason.message || e.reason)))) || ev)); });
+          }catch(e){}
+        });
+        await sleep(250);
+        const info = measureLayout(f, page);
+        info.errors = errs.slice(0,4);
+        // 홈 탭·드롭다운 점검
+        if(page==='index.html'){
+          const tabs=[...doc.querySelectorAll('.tab[data-tab]')];
+          const panels=[...doc.querySelectorAll('.tool-panel[data-panel]')];
+          const cards=doc.querySelectorAll('.tool-card').length;
+          const btns=[...doc.querySelectorAll('.nav-dd-btn')];
+          const menus=[...doc.querySelectorAll('.dd-menu')];
+          const dd={count:btns.length, links:menus.map(m=>m.querySelectorAll('a').length)};
+          // 드롭다운 열기: PDF 메뉴
+          btns[1].click();
+          await sleep(60);
+          const m2=menus[1];
+          const mr=m2.getBoundingClientRect();
+          dd.open=!m2.hidden; dd.menuRect={left:Math.round(mr.left),right:Math.round(mr.right),top:Math.round(mr.top),bottom:Math.round(mr.bottom)};
+          dd.menuInViewport = mr.left>=-1 && mr.right<=win.innerWidth+1 && mr.bottom<=win.innerHeight+1;
+          dd.expanded=btns[1].getAttribute('aria-expanded');
+          doc.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+          await sleep(60);
+          dd.closedByEsc=m2.hidden;
+          btns[1].click(); await sleep(50); doc.body.click(); await sleep(50); dd.closedByOutside=m2.hidden;
+          // 탭 전환
+          const tabState={};
+          tabs[2].click(); await sleep(60);
+          tabState.pdf = {imgHidden:panels[0].hidden, pdfHidden:panels[1].hidden};
+          tabs[1].click(); await sleep(60);
+          tabState.image = {imgHidden:panels[0].hidden, pdfHidden:panels[1].hidden};
+          tabs[0].click(); await sleep(60);
+          tabState.all = {imgHidden:panels[0].hidden, pdfHidden:panels[1].hidden};
+          const pipe=doc.querySelector('.pipe-quiet');
+          const tools=doc.querySelector('.tools-main');
+          dd.tabs=tabs.length; dd.panels=panels.length; dd.cards=cards;
+          dd.tabState=tabState;
+          dd.pipeBelowTools = pipe && tools ? (pipe.getBoundingClientRect().top > tools.getBoundingClientRect().top) : false;
+          dd.pipelineInTabs = !!doc.querySelector('.tabs a[href="pipeline.html"]');
+          dd.quickOpts = doc.querySelectorAll('#home-opts .opt').length;
+          info.home = dd;
+        }
+        all.push(info);
+        log('[layout] '+JSON.stringify(info));
+      }catch(e){
+        all.push({page:page+' @'+width, fatal:String(e && e.stack || e)});
+        log('[layout-fail] '+page+' '+width+' '+(e && e.message));
+      } finally { if(f) removeFrame(f); }
+    }
+  }
+  window.__qaOut.results = all;
+}
+
+/* ── 기능 테스트 ─────────────────────────────────────── */
+async function patchDownload(win){
+  const list=[]; win.__dl=list;
+  const orig=win.IMF.downloadBlob.bind(win.IMF);
+  win.IMF.downloadBlob=function(blob,name){ list.push({name:name, blob:blob, size:blob.size, type:blob.type}); try{ orig(blob,name); }catch(e){} };
+  return list;
+}
+async function addFiles(win, items){
+  const input=win.document.querySelector('#file-input')||win.document.querySelector('#home-input');
+  const dt=new win.DataTransfer();
+  for(const it of items){
+    const res=await fetch(it.url); const buf=await res.arrayBuffer();
+    dt.items.add(new win.File([buf], it.name, {type:it.type||''}));
+  }
+  input.files=dt.files;
+  input.dispatchEvent(new win.Event('change',{bubbles:true}));
+  await sleep(200);
+}
+async function waitFor(fn, timeout, interval){
+  const t0=Date.now(); let last;
+  while(Date.now()-t0<(timeout||15000)){
+    try{ last=fn(); if(last) return last; }catch(e){ last=e; }
+    await sleep(interval||150);
+  }
+  throw new Error('waitFor timeout: '+(last && last.message ? last.message : last));
+}
+async function waitQueueDone(win, timeout){
+  await sleep(400);
+  await waitFor(()=>{
+    const doc=win.document;
+    const rows=[...doc.querySelectorAll('#rows .row')];
+    const run=doc.querySelector('#run');
+    if(!rows.length) return false;
+    const settled=rows.every(r=>r.querySelector('.note-txt')||r.querySelector('.err'));
+    return settled && run && !run.disabled;
+  }, timeout||120000, 200);
+  await sleep(400);
+}
+function setVal(win, sel, val){
+  const el=win.document.querySelector(sel); if(!el) throw new Error('no el '+sel);
+  el.value=val; el.dispatchEvent(new win.Event('change',{bubbles:true}));
+}
+function rowNotes(win){
+  return [...win.document.querySelectorAll('#rows .row')].map(r=>{
+    const name=r.querySelector('.name')?r.querySelector('.name').textContent:'';
+    const sub=r.querySelector('.sub')?r.querySelector('.sub').textContent:'';
+    return name+' | '+sub;
+  });
+}
+function dlSummary(win){
+  return (win.__dl||[]).map(d=>({name:d.name, size:d.size, type:d.type}));
+}
+async function pdfInfo(win, blob){
+  const buf=await blob.arrayBuffer();
+  const doc=await win.PDFLib.PDFDocument.load(new Uint8Array(buf.slice(0)),{ignoreEncryption:true, updateMetadata:false});
+  const pages=doc.getPages().map(p=>({rot:p.getRotation().angle, w:Math.round(p.getWidth()), h:Math.round(p.getHeight())}));
+  let title, author, creator, subject;
+  try{ title=doc.getTitle(); }catch(e){}
+  try{ author=doc.getAuthor(); }catch(e){}
+  try{ creator=doc.getCreator(); }catch(e){}
+  try{ subject=doc.getSubject(); }catch(e){}
+  return { pageCount:doc.getPageCount(), pages:pages, title:title||null, author:author||null, creator:creator||null, subject:subject||null };
+}
+async function pdfText(win, blob){
+  if(win.pdfjsLib) win.pdfjsLib.GlobalWorkerOptions.workerSrc = new win.URL('assets/vendor/pdf.worker.min.js?v=18', win.location.href).href;
+  const buf=await blob.arrayBuffer();
+  const pdf=await win.pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  let text='';
+  for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i); const tc=await page.getTextContent();
+    text += tc.items.map(it=>it.str||'').join(' ')+'\n';
+  }
+  try{ pdf.destroy(); }catch(e){}
+  return text;
+}
+async function zipEntries(win, blob){
+  const data=new Uint8Array(await blob.arrayBuffer());
+  return win.fflate.unzipSync(data);
+}
+function el(win, sel){ return win.document.querySelector(sel); }
+
+/* 실제 테스트 목록: 픽스처는 _qa/fx/ 아래에 둔다 */
+async function runOne(name, page, fn, width){
+  const t0=Date.now();
+  let f=null;
+  try{
+    f=await openPage(page, width||1000, 1000);
+    const win=f.contentWindow, doc=win.document;
+    if(win.IMF) await patchDownload(win);
+    const detail=await fn(win, doc, f);
+    const res={name:name, ok: detail && detail.ok!==false, ms:Date.now()-t0, detail:detail};
+    window.__qaOut.results.push(res);
+    log('[test] '+name+' → '+JSON.stringify(res).slice(0,900));
+  }catch(e){
+    const res={name:name, ok:false, error:String(e && e.stack || e)};
+    window.__qaOut.results.push(res);
+    log('[test-fail] '+name+' → '+res.error.slice(0,500));
+  } finally { if(f) removeFrame(f); }
+}
+
+const FX='_qa/fx/';
+const FUNC_TESTS = [];
+FUNC_TESTS.push(['pdf-merge','pdf-merge.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'two.zip', name:'two.zip', type:'application/zip'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===2, 8000);
+  await sleep(300);
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(600);
+  const dl=win.__dl[0];
+  if(!dl) return {ok:false, notes:rowNotes(win), dl:dlSummary(win)};
+  const info=await pdfInfo(win, dl.blob);
+  return {ok: dl.name==='filefeather-merged.pdf' && info.pageCount===6, dlName:dl.name, size:dl.size, info, notes:rowNotes(win), mergePanel: el(win,'#merge-result-meta')?.textContent, allDl:dlSummary(win)};
+}]);
+FUNC_TESTS.push(['pdf-split','pdf-split.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#ranges','1-2, 3');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(400);
+  const zipBtn=el(win,'#zip-all');
+  const before={hidden:zipBtn.hidden, text:zipBtn.textContent};
+  zipBtn.click();
+  await waitFor(()=>win.__dl.length>0, 8000);
+  const dl=win.__dl[0];
+  const entries=await zipEntries(win, dl.blob);
+  const keys=Object.keys(entries);
+  const p1=await pdfInfo(win, new win.Blob([entries[keys.find(k=>k.indexOf('report-1-2.pdf')>=0)]],{type:'application/pdf'}));
+  const p2=await pdfInfo(win, new win.Blob([entries[keys.find(k=>k.indexOf('report-3-3.pdf')>=0)]],{type:'application/pdf'}));
+  return {ok: keys.length===2 && p1.pageCount===2 && p2.pageCount===1, dlName:dl.name, keys:keys, pages:[p1.pageCount,p2.pageCount], zipBtn:before, notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-compress','pdf-compress.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'photo-pages.pdf', name:'photo-pages.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#target','100');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 90000);
+  await sleep(500);
+  const dl=win.__dl[0];
+  if(!dl) return {ok:false, notes:rowNotes(win), dl:dlSummary(win)};
+  const info=await pdfInfo(win, dl.blob);
+  const buf=await dl.blob.arrayBuffer();
+  return {ok: dl.name==='photo-pages.pdf' && info.pageCount===3 && dl.size<=105*1024, dlName:dl.name, size:dl.size, under105k:dl.size<=105*1024, info, notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-rotate','pdf-rotate.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#angle','90');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  return {ok: dl.name==='report.pdf' && info.pageCount===3 && info.pages.every(p=>p.rot===90), dlName:dl.name, info, notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-delete','pdf-delete.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#pages','2');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  const text=await pdfText(win, dl.blob);
+  return {ok: dl.name==='report.pdf' && info.pageCount===2 && text.indexOf('3페이지')>=0 && text.indexOf('2페이지')<0, dlName:dl.name, info, text:text.slice(0,200), notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-watermark','pdf-watermark.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#text','대외비');
+  setVal(win,'#op','0.5'); setVal(win,'#fs','72');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  const buf=new Uint8Array(await dl.blob.arrayBuffer());
+  const raw=new TextDecoder('latin1').decode(buf);
+  const hasImage = /\/Subtype\s*\/Image/.test(raw);
+  return {ok: dl.name==='report.pdf' && info.pageCount===3 && hasImage && dl.size>15000, dlName:dl.name, size:dl.size, hasImage, info, notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-page-number','pdf-page-number.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#pos','bc'); setVal(win,'#fmt','np');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  const text=await pdfText(win, dl.blob);
+  return {ok: dl.name==='report.pdf' && info.pageCount===3 && text.indexOf('1 / 3')>=0 && text.indexOf('3 / 3')>=0, dlName:dl.name, info, textTail:text.slice(-120), notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-metadata','pdf-metadata.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  const raw=new TextDecoder('utf-8').decode(new Uint8Array(await dl.blob.arrayBuffer()));
+  const leftover=['테스트 제목','홍길동','FileFeather QA Generator'].filter(s=>raw.indexOf(s)>=0);
+  const notes=rowNotes(win);
+  return {ok: dl.name==='report.pdf' && info.pageCount===3 && !info.title && !info.author && !info.creator && leftover.length===0 && notes.join(' ').indexOf('0건')>=0, dlName:dl.name, info, leftover, notes};
+}]);
+FUNC_TESTS.push(['pdf-sign','pdf-sign.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  await waitFor(()=>!el(win,'#preview-wrap').hidden && el(win,'#preview-canvas').width>0, 8000);
+  const pad=el(win,'#sig-pad'); const r=pad.getBoundingClientRect();
+  const PE=win.PointerEvent||win.MouseEvent;
+  const fire=(el2,type,x,y)=>el2.dispatchEvent(new PE(type,{bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:7,button:0}));
+  fire(pad,'pointerdown', r.left+r.width*0.2, r.top+r.height*0.5);
+  for(let i=1;i<=8;i++) fire(pad,'pointermove', r.left+r.width*(0.2+i*0.07), r.top+r.height*(0.5+Math.sin(i)*0.15));
+  fire(pad,'pointerup', r.left+r.width*0.76, r.top+r.height*0.5);
+  await sleep(200);
+  const overlay=el(win,'#sig-overlay');
+  const afterDraw={hidden:overlay.hidden, hasSrc:(overlay.src||'').indexOf('data:image/png')===0};
+  // 미리보기에서 서명 끌기
+  const stage=el(win,'#preview-stage'); const sr=stage.getBoundingClientRect();
+  const orr=overlay.getBoundingClientRect();
+  fire(overlay,'pointerdown', orr.left+orr.width/2, orr.top+orr.height/2);
+  fire(overlay,'pointermove', sr.left+sr.width*0.35, sr.top+sr.height*0.45);
+  fire(overlay,'pointerup', sr.left+sr.width*0.35, sr.top+sr.height*0.45);
+  await sleep(100);
+  const moved={left:overlay.style.left, top:overlay.style.top, width:overlay.style.width};
+  setVal(win,'#scope','all');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  const raw=new TextDecoder('latin1').decode(new Uint8Array(await dl.blob.arrayBuffer()));
+  const hasImage=/\/Subtype\s*\/Image/.test(raw);
+  return {ok: dl.name==='report.pdf' && info.pageCount===3 && afterDraw.hidden===false && afterDraw.hasSrc && hasImage, dlName:dl.name, afterDraw, moved, hasImage, info, notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-redact','pdf-redact.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  await waitFor(()=>!el(win,'#preview-wrap').hidden && el(win,'#preview-canvas').width>0, 8000);
+  const stage=el(win,'#preview-stage'); const r=stage.getBoundingClientRect();
+  const PE=win.PointerEvent||win.MouseEvent;
+  const fire=(type,fx,fy)=>stage.dispatchEvent(new PE(type,{bubbles:true,cancelable:true,clientX:r.left+r.width*fx,clientY:r.top+r.height*fy,pointerId:9,button:0}));
+  fire('pointerdown',0.15,0.15); fire('pointermove',0.35,0.2); fire('pointermove',0.6,0.3); fire('pointerup',0.6,0.3);
+  await sleep(200);
+  const boxes=stage.querySelectorAll('.redact-box:not(.temp)').length;
+  const boxInfo=el(win,'#box-info').textContent;
+  setVal(win,'#scale','2');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 90000);
+  await sleep(300);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  const text=await pdfText(win, dl.blob);
+  // 출력 PDF 1페이지를 그려 박스 위치 픽셀이 검은지 확인
+  win.pdfjsLib.GlobalWorkerOptions.workerSrc = new win.URL('assets/vendor/pdf.worker.min.js?v=18', win.location.href).href;
+  const buf=await dl.blob.arrayBuffer();
+  const pdf=await win.pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  const page=await pdf.getPage(1); const vp=page.getViewport({scale:1});
+  const c=win.document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  const px=c.getContext('2d').getImageData(Math.round(c.width*0.35), Math.round(c.height*0.22),1,1).data;
+  try{ pdf.destroy(); }catch(e){}
+  return {ok: dl.name==='report.pdf' && info.pageCount===3 && boxes===1 && text.trim().length===0 && px[0]<40 && px[1]<40 && px[2]<40, dlName:dl.name, boxes, boxInfo, info, flattenedTextLen:text.trim().length, pixel:[px[0],px[1],px[2]], notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-text','pdf-text.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 60000);
+  await sleep(400);
+  const dl=win.__dl[0];
+  let text=''; if(dl) text=await dl.blob.text();
+  const preview=el(win,'#text-out').value;
+  return {ok: !!dl && dl.name==='report.txt' && text.indexOf('--- 페이지 1 ---')>=0 && text.indexOf('파일페더 테스트 문서 1페이지')>=0 && text.indexOf('Page 3 English sample line')>=0 && preview.length>0, dlName:dl?dl.name:null, textHead:text.slice(0,160), notes:rowNotes(win)};
+}]);
+FUNC_TESTS.push(['pdf-ocr-image','pdf-ocr.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'scan-ko.png', name:'scan-ko.png', type:'image/png'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  setVal(win,'#lang','kor+eng'); setVal(win,'#out-type','both');
+  doc.querySelector('#run').click();
+  await waitQueueDone(win, 180000);
+  await sleep(400);
+  const zipBtn=el(win,'#zip-all');
+  const zipState={hidden:zipBtn.hidden, text:zipBtn.textContent};
+  zipBtn.click();
+  await waitFor(()=>win.__dl.length>0, 15000);
+  const dl=win.__dl[0];
+  const entries=await zipEntries(win, dl.blob);
+  const keys=Object.keys(entries);
+  const txtKey=keys.find(k=>k.endsWith('.txt')); const pdfKey=keys.find(k=>k.endsWith('.pdf'));
+  let txt=''; try{ txt=new TextDecoder('utf-8').decode(entries[txtKey]); }catch(e){}
+  let pdfTxt='', pdfPages=-1;
+  if(pdfKey){
+    const pb=new win.Blob([entries[pdfKey]],{type:'application/pdf'});
+    const pi=await pdfInfo(win, pb); pdfPages=pi.pageCount;
+    pdfTxt=await pdfText(win, pb);
+  }
+  const preview=el(win,'#ocr-out').value;
+  const koOk = /한국어|파일페더|문자|인식|테스트|OCR/.test(txt);
+  return {ok: !!dl && dl.name==='filefeather-ocr.zip' && keys.length===2 && koOk && pdfTxt.trim().length>0 && preview.length>0, dlName:dl?dl.name:null, keys, zipState, txtHead:txt.slice(0,300), pdfPages, pdfTextHead:pdfTxt.slice(0,300), notes:rowNotes(win)};
+}, 1100]);
+FUNC_TESTS.push(['to-pdf','to-pdf.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'photo-a.jpg', name:'photo-a.jpg', type:'image/jpeg'},{url:FX+'photo-c.jpg', name:'photo-c.jpg', type:'image/jpeg'}]);
+  await waitFor(()=>doc.querySelectorAll('#order-list .order-item').length===2, 8000);
+  el(win,'#make').click();
+  await waitFor(()=>win.__dl.length>0, 20000);
+  await sleep(200);
+  const dl=win.__dl[0];
+  const info=await pdfInfo(win, dl.blob);
+  return {ok: dl.name.indexOf('photo-a')===0 && dl.name.endsWith('.pdf') && info.pageCount===2, dlName:dl.name, info};
+}]);
+FUNC_TESTS.push(['pdf-to-img','pdf-to-img.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'report.pdf', name:'report.pdf', type:'application/pdf'}]);
+  await waitFor(()=>doc.querySelectorAll('#page-grid .page-card').length===3, 12000);
+  setVal(win,'#range','1-2'); el(win,'#apply-range').click();
+  await sleep(150);
+  el(win,'#zip').click();
+  await waitFor(()=>win.__dl.length>0, 20000);
+  const dl=win.__dl[0];
+  const entries=await zipEntries(win, dl.blob);
+  const keys=Object.keys(entries);
+  let dims=null;
+  if(keys[0]){
+    const bmp=await win.createImageBitmap(new win.Blob([entries[keys[0]]],{type:'image/jpeg'}));
+    dims=[bmp.width,bmp.height]; if(bmp.close) bmp.close();
+  }
+  return {ok: dl.name==='filefeather-pdf-pages.zip' && keys.length===2 && keys.indexOf('report-p01.jpg')>=0 && keys.indexOf('report-p02.jpg')>=0, dlName:dl.name, keys, dims};
+}]);
+FUNC_TESTS.push(['image-compress','compress.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'photo-a.jpg', name:'photo-a.jpg', type:'image/jpeg'},{url:FX+'photo-c.jpg', name:'photo-c.jpg', type:'image/jpeg'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===2, 8000);
+  await waitFor(()=>!el(win,'#zip').disabled, 30000);
+  await sleep(300);
+  const orderBefore=[...doc.querySelectorAll('#rows .row .name')].map(x=>x.textContent);
+  // 정렬 바: Z → A
+  const sortDesc=doc.querySelector('.sortbar .chip[data-sort="desc"]');
+  if(sortDesc) sortDesc.click();
+  await sleep(200);
+  const orderDesc=[...doc.querySelectorAll('#rows .row .name')].map(x=>x.textContent);
+  const sortAsc=doc.querySelector('.sortbar .chip[data-sort="asc"]');
+  if(sortAsc) sortAsc.click();
+  await sleep(200);
+  const orderAsc=[...doc.querySelectorAll('#rows .row .name')].map(x=>x.textContent);
+  el(win,'#zip').click();
+  await waitFor(()=>win.__dl.length>0, 8000);
+  const dl=win.__dl[0];
+  const entries=await zipEntries(win, dl.blob);
+  const keys=Object.keys(entries);
+  const origA=241831, origC=243367;
+  const smaller=entries['photo-a.jpg'] && entries['photo-a.jpg'].length < origA && entries['photo-c.jpg'] && entries['photo-c.jpg'].length < origC;
+  return {ok: dl.name==='filefeather-compressed.zip' && keys.length===2 && keys.indexOf('photo-a.jpg')>=0 && keys.indexOf('photo-c.jpg')>=0 && smaller, dlName:dl.name, keys, sizes:keys.map(k=>entries[k].length), orderBefore, orderDesc, orderAsc, smaller};
+}]);
+FUNC_TESTS.push(['image-resize','resize.html', async (win, doc)=>{
+  doc.querySelector('#mode-chips .chip[data-mode="pct"]').click();
+  await sleep(100);
+  doc.querySelector('#pct-chips .chip[data-pct="25"]').click();
+  await sleep(100);
+  await addFiles(win, [{url:FX+'photo-a.jpg', name:'photo-a.jpg', type:'image/jpeg'}]);
+  await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+  await waitFor(()=>!el(win,'#zip').disabled, 20000);
+  await sleep(300);
+  el(win,'#zip').click();
+  await waitFor(()=>win.__dl.length>0, 8000);
+  const dl=win.__dl[0];
+  const blob=dl.blob;
+  const bmp=await win.createImageBitmap(blob); const dims=[bmp.width,bmp.height]; if(bmp.close) bmp.close();
+  const origBmp=await win.createImageBitmap(await (await fetch(FX+'photo-a.jpg')).blob()); const od=[origBmp.width,origBmp.height]; if(origBmp.close) origBmp.close();
+  const okScale = Math.abs(dims[0]-Math.round(od[0]*0.75))<=1 && Math.abs(dims[1]-Math.round(od[1]*0.75))<=1;
+  return {ok: dl.name==='photo-a.jpg' && okScale, dlName:dl.name, dims, origDims:od, expected:[Math.round(od[0]*0.75),Math.round(od[1]*0.75)]};
+}]);
+FUNC_TESTS.push(['image-crop-seq','crop.html', async (win, doc)=>{
+  await addFiles(win, [{url:FX+'photo-a.jpg', name:'photo-a.jpg', type:'image/jpeg'},{url:FX+'photo-c.jpg', name:'photo-c.jpg', type:'image/jpeg'}]);
+  await waitFor(()=>!el(win,'#queue-panel').hidden && doc.querySelectorAll('#queue-list .row').length===2, 10000);
+  await waitFor(()=>!el(win,'#apply').disabled, 8000);
+  const pos1=el(win,'#queue-pos').textContent;
+  const name1=el(win,'#queue-name').textContent;
+  el(win,'#apply').click();
+  await waitFor(()=>!el(win,'#apply').disabled && el(win,'#queue-done').textContent.indexOf('1')>=0, 15000);
+  await sleep(800);
+  const pos2=el(win,'#queue-pos').textContent;
+  const name2=el(win,'#queue-name').textContent;
+  await waitFor(()=>!el(win,'#apply').disabled, 8000);
+  el(win,'#apply').click();
+  await waitFor(()=>!el(win,'#queue-zip').disabled, 15000);
+  await sleep(600);
+  el(win,'#queue-zip').click();
+  await waitFor(()=>win.__dl.length>0, 8000);
+  const dl=win.__dl[0];
+  const entries=await zipEntries(win, dl.blob);
+  const keys=Object.keys(entries);
+  return {ok: dl.name==='filefeather-cropped.zip' && keys.length===2 && keys.indexOf('photo-a.jpg')>=0 && keys.indexOf('photo-c.jpg')>=0 && pos1!==pos2 && name1!==name2, dlName:dl.name, keys, pos1, pos2, name1, name2, done:el(win,'#queue-done').textContent};
+}]);
+
+async function runFunc(only){
+  for(const t of FUNC_TESTS){
+    const [name,page,fn,width]=t;
+    if(only && only!==name) continue;
+    await runOne(name, page, fn, width);
+    await sleep(200);
+  }
+  // OCR PDF 입력은 따로: 이미지 OCR 이후에만 (only 필터가 없을 때 또는 ocr-pdf 지정 시)
+  if(!only || only==='pdf-ocr-pdf'){
+    await runOne('pdf-ocr-pdf','pdf-ocr.html', async (win, doc)=>{
+      await addFiles(win, [{url:FX+'scan-ko.pdf', name:'scan-ko.pdf', type:'application/pdf'}]);
+      await waitFor(()=>doc.querySelectorAll('#rows .row').length===1, 8000);
+      setVal(win,'#lang','kor+eng'); setVal(win,'#out-type','pdf');
+      doc.querySelector('#run').click();
+      await waitQueueDone(win, 180000);
+      await sleep(400);
+      const dl=win.__dl[0];
+      let pdfTxt='', pdfPages=-1;
+      if(dl){ const pi=await pdfInfo(win, dl.blob); pdfPages=pi.pageCount; pdfTxt=await pdfText(win, dl.blob); }
+      return {ok: !!dl && dl.name==='scan-ko.pdf' && pdfPages===1 && /한국어|파일페더|문자|인식|OCR/.test(pdfTxt), dlName:dl?dl.name:null, pdfPages, pdfTextHead:pdfTxt.slice(0,300), notes:rowNotes(win)};
+    }, 1100);
+  }
+}
+
+(async ()=>{
+  try{
+    const p=new URLSearchParams(location.search);
+    const mode=p.get('mode')||'layout';
+    const only=p.get('only')||'';
+    if(mode==='layout') await runLayout();
+    else if(mode==='func') await runFunc(only);
+    else if(mode==='all'){ await runLayout(); await runFunc(only); }
+  }catch(e){
+    log('[fatal] '+(e && e.stack || e));
+  }
+  finish();
+})();
+</script>
+</body></html>
