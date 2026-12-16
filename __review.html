@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixKite review harness (temporary)</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font: 12px/1.45 ui-monospace, monospace; margin: 0; background: #fff; }
+  #out { white-space: pre-wrap; padding: 8px; margin: 0; }
+  #stage iframe { display: block; border: 0; }
+</style>
+</head>
+<body>
+<pre id="out">running…</pre>
+<div id="stage"></div>
+<script>
+(function () {
+  'use strict';
+  var PAGES = ['', 'compress.html', 'resize.html', 'crop.html', 'convert.html', 'watermark.html',
+               'heic.html', 'white-bg.html', 'to-pdf.html', 'privacy.html', 'terms.html', 'contact.html', '404.html'];
+  var WIDTHS = [1280, 390];
+  var BASE = location.origin + '/img-studio/';
+
+  var CAP = '<' + 'script>' + [
+    'window.__logs = [];',
+    'window.onerror = function (m, s, l) { window.__logs.push("onerror: " + m + " @" + String(s || "").split("/").pop() + ":" + l); };',
+    'window.addEventListener("unhandledrejection", function (e) { window.__logs.push("rejection: " + e.reason); });',
+    '(function () { var ce = console.error; console.error = function () { window.__logs.push("console.error: " + Array.prototype.join.call(arguments, " ")); ce.apply(console, arguments); }; })();'
+  ].join('\n') + '<' + '/script>';
+
+  var out = document.getElementById('out');
+  var stage = document.getElementById('stage');
+  var results = [];
+
+  function load(page, width, height, keep) {
+    return fetch('/img-studio/' + page).then(function (r) {
+      return r.text().then(function (html) {
+        var injected = html.replace('<head>', '<head><base href="' + BASE + '">' + CAP);
+        var f = document.createElement('iframe');
+        f.setAttribute('width', String(width));
+        f.setAttribute('height', String(height));
+        f.style.width = width + 'px';
+        f.style.height = height + 'px';
+        var done = new Promise(function (res) {
+          f.addEventListener('load', function () { setTimeout(res, 2500); }, { once: true });
+        });
+        stage.appendChild(f);
+        var d = f.contentDocument;
+        d.open();
+        d.write(injected);
+        d.close();
+        return done.then(function () {
+          var doc = f.contentDocument;
+          var de = doc.documentElement;
+          var wide = [];
+          var all = doc.querySelectorAll('body *');
+          for (var i = 0; i < all.length; i++) {
+            var r2 = all[i].getBoundingClientRect();
+            if (r2.right > width + 1 && r2.width > 0) {
+              wide.push(all[i].tagName.toLowerCase() + (all[i].className ? '.' + String(all[i].className).split(' ')[0] : '') + ' right=' + Math.round(r2.right));
+              if (wide.length >= 4) break;
+            }
+          }
+          var rec = {
+            page: page || 'index.html',
+            width: width,
+            http: r.status,
+            title: doc.title,
+            brand: (doc.querySelector('.brand') || {}).innerText,
+            footer: (doc.querySelector('.site-footer p') || {}).innerText,
+            docScrollWidth: de.scrollWidth,
+            bodyScrollWidth: doc.body.scrollWidth,
+            overflow: Math.max(0, de.scrollWidth - width),
+            offenders: wide,
+            logs: f.contentWindow.__logs
+          };
+          if (!keep) stage.removeChild(f);
+          return rec;
+        });
+      });
+    });
+  }
+
+  function run() {
+    var chain = Promise.resolve();
+    results.push({ harness: 'start', base: BASE });
+    WIDTHS.forEach(function (w) {
+      PAGES.forEach(function (p) {
+        chain = chain.then(function () {
+          return load(p, w, w < 500 ? 900 : 1000).catch(function (e) {
+            return { page: p, width: w, error: String(e) };
+          });
+        }).then(function (rec) {
+          results.push(rec);
+          out.textContent = 'progress ' + results.length + '/' + (PAGES.length * WIDTHS.length + 1) + '\n' + JSON.stringify(rec);
+        });
+      });
+    });
+    chain.then(function () {
+      out.textContent = 'DONE\n' + JSON.stringify(results, null, 1);
+      window.__done = true;
+    });
+  }
+
+  // single-page render mode for screenshots: ?page=compress.html&w=390
+  var q = new URLSearchParams(location.search);
+  if (q.get('page')) {
+    var pw = parseInt(q.get('w') || '390', 10);
+    load(q.get('page'), pw, q.get('h') ? parseInt(q.get('h'), 10) : 900, true).then(function (rec) {
+      out.textContent = 'READY ' + JSON.stringify(rec);
+      window.__done = true;
+    });
+  } else {
+    run();
+  }
+})();
+</script>
+</body>
+</html>
