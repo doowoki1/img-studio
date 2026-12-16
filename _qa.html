@@ -243,7 +243,7 @@ async function getPdfJsWin(win){
 async function inspectPdf(win, blob, opts){
   opts = opts || {};
   const pw0 = await getPdfJsWin(win);
-  const PL = win.PDFLib || pw0.PDFLib;
+  const PL = pw0.PDFLib;
   const buf = await blob.arrayBuffer();
   const doc = await PL.PDFDocument.load(new pw0.Uint8Array(buf.slice(0)), { ignoreEncryption: true, updateMetadata: false });
   const round = v => Math.round(v * 100) / 100;
