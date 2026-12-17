@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M19FHYZKV8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M19FHYZKV8');
+</script>
 <title>Privacy Policy — No Uploads | ImgFeather</title>
-<meta name="description" content="Everything runs in your browser and files are never uploaded. No ad or analytics cookies at all.">
+<meta name="description" content="All processing runs in your browser; files never leave it. Visit stats use Google Analytics only.">
 <link rel="canonical" href="https://imgfeather.com/en/privacy.html">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -15,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImgFeather">
 <meta property="og:title" content="Privacy Policy — No Uploads | ImgFeather">
-<meta property="og:description" content="Everything runs in your browser and files are never uploaded. No ad or analytics cookies at all.">
+<meta property="og:description" content="All processing runs in your browser; files never leave it. Visit stats use Google Analytics only.">
 <meta property="og:url" content="https://imgfeather.com/en/privacy.html">
 <meta property="og:image" content="https://imgfeather.com/assets/og.png?v=23">
 <meta property="og:image:alt" content="ImgFeather — Privacy policy">
@@ -78,7 +86,7 @@
   </div>
 
   <div class="prose">
-    <p class="meta">Effective 16 December 2026</p>
+    <p class="meta">Effective 17 December 2026</p>
 
     <h2>1. Images and PDFs are never sent to a server</h2>
     <p>All image and PDF processing on this site runs inside your browser using the <b>Canvas API</b> and libraries served from this site (pdf-lib, pdf.js, Tesseract.js, HEIC decoding, ZIP unpacking and WASM included). At no step of image compression, resizing, cropping, format conversion, watermarking, HEIC conversion, white background removal, EXIF removal, rotation, merging or photos → PDF, nor of PDF merging, page organizing and extraction, splitting, compression, rotation, page deletion, cropping, watermarking, page numbering, metadata removal, signing, redaction, flattening, OCR, text extraction or TXT/CSV → PDF is a file uploaded to this site's server or any outside server.</p>
@@ -97,12 +105,14 @@
     </ul>
 
     <h2>4. Cookies and access logs</h2>
-    <p>The site currently uses no advertising or analytics tools (Google Analytics, Google AdSense and the like) and sets no cookies of its own.</p>
+    <p>The site uses <b>Google Analytics 4 (GA4)</b> to see visit statistics. GA4 may collect non-identifying access information such as cookies (including _ga), browser and device information, pages visited, access time and approximate region, and Google processes this information in its analytics service.</p>
+    <p>Statistics are collected only about page visits. The images and PDFs you convert or edit are still never sent to any server, GA4 included, and are processed only on your device.</p>
+    <p>No advertising service (Google AdSense and the like) is used yet. If advertising is introduced later, the cookies it uses and how to refuse or opt out will be announced in this policy first, with any consent required by law obtained beforehand.</p>
     <p>The site is served through <b>GitHub Pages</b>, so the hosting provider may keep basic access logs such as IP address, browser information and request time for operations and security. Those logs are not used to inspect your photos or edits.</p>
-    <p>If advertising or analytics are introduced later, the cookies used and how to refuse or opt out will be announced in this policy first, with any consent required by law obtained beforehand.</p>
+    <p>To refuse statistics collection, block or delete this site's cookies in your browser. Every tool on the site keeps working as before.</p>
 
     <h2>5. Requests made outside the site</h2>
-    <p>The libraries needed for processing (HEIC decoding, ZIP unpacking, pdf-lib for creating and editing PDFs, pdf.js for viewing, Tesseract.js and its language data for OCR, Korean fonts such as fontkit and Noto Sans KR) are all downloaded directly from this site. Opening a page here requests the page and its files from the host (GitHub Pages) and nothing else — no fonts, images or scripts are requested from other services.</p>
+    <p>Libraries needed to process files (HEIC decoding, ZIP extraction, PDF creation and editing with pdf-lib, PDF viewing with pdf.js, OCR with Tesseract.js and its language data, Korean typefaces such as fontkit and Noto Sans KR) are all downloaded from the site itself. When a page opens it receives the page and its files from the host (GitHub Pages) and runs the GA4 script fetched from Google Tag Manager (googletagmanager.com) for visit statistics. Beyond that it requests no fonts, images or scripts from other services, and image or PDF files are never sent anywhere.</p>
 
     <h2>6. What you write in an enquiry</h2>
     <p>Enquiries are accepted through the GitHub issue described in <a href="contact.html">Contact</a>. Anything written in a GitHub issue becomes public, so do not include personal details, sensitive content or personal photos and documents. The site does not separately ask for your name or contact details.</p>

@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M19FHYZKV8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M19FHYZKV8');
+</script>
 <title>개인정보처리방침 — 서버 전송 없음 | ImgFeather</title>
-<meta name="description" content="모든 처리는 기기 브라우저 안에서 실행되고 파일은 서버로 전송되지 않습니다. 광고·분석 쿠키도 쓰지 않습니다.">
+<meta name="description" content="모든 처리는 기기 브라우저 안에서 실행되고 파일은 서버로 전송되지 않습니다. 방문 통계는 Google Analytics로만 확인합니다.">
 <link rel="canonical" href="https://imgfeather.com/privacy.html">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImgFeather">
 <meta property="og:title" content="개인정보처리방침 — 서버 전송 없음 | ImgFeather">
-<meta property="og:description" content="모든 처리는 기기 브라우저 안에서 실행되고 파일은 서버로 전송되지 않습니다. 광고·분석 쿠키도 쓰지 않습니다.">
+<meta property="og:description" content="모든 처리는 기기 브라우저 안에서 실행되고 파일은 서버로 전송되지 않습니다. 방문 통계는 Google Analytics로만 확인합니다.">
 <meta property="og:url" content="https://imgfeather.com/privacy.html">
 <meta property="og:image" content="https://imgfeather.com/assets/og.png?v=23">
 <meta property="og:image:alt" content="ImgFeather — 개인정보처리방침">
@@ -80,7 +88,7 @@
   </div>
 
   <div class="prose">
-    <p class="meta">시행일 2026년 12월 16일</p>
+    <p class="meta">시행일 2026년 12월 17일</p>
 
     <h2>1. 이미지와 PDF는 서버로 전송되지 않습니다</h2>
     <p>사이트의 모든 이미지·PDF 처리는 이용자의 기기 브라우저 안에서 <b>Canvas API</b>와 사이트에 함께 둔 라이브러리(pdf-lib, pdf.js, Tesseract.js, HEIC 해독, ZIP 해제, WASM 포함)로 실행됩니다. 이미지 압축 · 크기 조절 · 자르기 · 포맷 변환 · 워터마크 · HEIC 변환 · 흰 배경 제거 · EXIF 제거 · 회전 · 합치기 · 사진 → PDF와 PDF 합치기 · 페이지 정리·추출 · 나누기 · 압축 · 회전 · 페이지 삭제 · 자르기 · 워터마크 · 페이지 번호 · 메타데이터 제거 · 서명 · 개인정보 가리기 · 평면화 · OCR · 텍스트 추출 · TXT/CSV → PDF의 어느 단계에서도 파일이 사이트 서버나 외부 서버로 업로드되지 않습니다.</p>
@@ -99,12 +107,14 @@
     </ul>
 
     <h2>4. 쿠키와 접속 기록</h2>
-    <p>현재 사이트는 광고 · 접속 분석 도구(Google Analytics, Google AdSense 등)를 사용하지 않으며, 사이트가 직접 설정하는 쿠키가 없습니다.</p>
+    <p>사이트는 방문 통계를 확인하기 위해 <b>Google Analytics 4(GA4)</b>를 사용합니다. GA4는 쿠키(_ga 등)와 브라우저·기기 정보, 방문한 페이지, 접속 시각, 대략적인 접속 지역 같은 비식별 접속 정보를 수집할 수 있으며, 이 정보는 Google의 분석 서비스에서 처리됩니다.</p>
+    <p>통계는 페이지 방문에 대해서만 수집됩니다. 이용자가 변환·편집하는 이미지와 PDF 파일 자체는 GA4를 포함한 어느 서버로도 전송되지 않고 기기 안에서만 처리됩니다.</p>
+    <p>광고 서비스(Google AdSense 등)는 아직 사용하지 않습니다. 앞으로 광고를 도입하면 사용하는 쿠키와 거부·선택 방법을 이 방침에 먼저 알리고 관련 법령이 요구하는 동의를 받겠습니다.</p>
     <p>사이트는 <b>GitHub Pages</b>로 제공되므로, 호스팅 제공자가 서비스 운영과 보안을 위해 접속 IP, 브라우저 정보, 요청 시각 같은 기본 접속 기록을 남길 수 있습니다. 이 기록은 사이트가 이용자의 사진이나 편집 내용을 확인하는 데 쓰이지 않습니다.</p>
-    <p>앞으로 광고나 접속 분석을 도입하면, 사용하는 쿠키와 거부·선택 방법을 이 방침에 먼저 알리고 관련 법령이 요구하는 동의를 받겠습니다.</p>
+    <p>통계 수집을 거부하려면 브라우저에서 이 사이트의 쿠키를 차단하거나 삭제하면 됩니다. 거부해도 사이트의 모든 도구를 그대로 쓸 수 있습니다.</p>
 
     <h2>5. 외부로 나가는 요청</h2>
-    <p>파일 처리에 필요한 라이브러리(HEIC 해독, ZIP 해제, PDF 생성·편집 pdf-lib, PDF 보기 pdf.js, OCR Tesseract.js와 인식 언어 데이터, 한국어 글꼴 fontkit·Noto Sans KR 등)는 모두 사이트에서 직접 내려받아 씁니다. 사이트 화면을 열 때는 호스팅(GitHub Pages)에서 페이지와 필요한 파일을 받는 것 외에, 글꼴 · 이미지 · 스크립트를 다른 서비스에 요청하지 않습니다.</p>
+    <p>파일 처리에 필요한 라이브러리(HEIC 해독, ZIP 해제, PDF 생성·편집 pdf-lib, PDF 보기 pdf.js, OCR Tesseract.js와 인식 언어 데이터, 한국어 글꼴 fontkit·Noto Sans KR 등)는 모두 사이트에서 직접 내려받아 씁니다. 사이트 화면을 열 때는 호스팅(GitHub Pages)에서 페이지와 필요한 파일을 받고, 방문 통계를 위해 Google 태그(googletagmanager.com)에서 GA4 스크립트를 받아 실행합니다. 그 밖에 글꼴 · 이미지 · 스크립트를 다른 서비스에 요청하지 않으며, 이미지나 PDF 파일을 어디로 보내지도 않습니다.</p>
 
     <h2>6. 문의에 남기는 내용</h2>
     <p>문의는 <a href="contact.html">문의하기</a>에 안내된 GitHub 이슈로 접수합니다. GitHub 이슈에 적은 내용은 GitHub에 공개되므로, 개인정보나 민감한 내용, 개인 사진이나 문서는 올리지 마세요. 사이트는 문의를 위해 별도로 이름이나 연락처를 요구하지 않습니다.</p>
