@@ -1,9 +1,9 @@
-1	FileFeather privacy policy. All image and PDF processing runs only inside the visitor's browser (Canvas/WASM) and files are never sent to a server. No sign-up or login, no advertising or analytics cookies at present, plus browser temporary storage and how to get in touch.
-2	Privacy Policy | FileFeather
+1	ImgFeather privacy policy. All image and PDF processing runs only inside the visitor's browser (Canvas/WASM) and files are never sent to a server. No sign-up or login, no advertising or analytics cookies at present, plus browser temporary storage and how to get in touch.
+2	Privacy Policy | ImgFeather
 3	Photos are never sent to a server; they are processed only in your browser. What we do not collect, browser temporary storage, and cookies.
-4	FileFeather — Privacy policy
+4	ImgFeather — Privacy policy
 5	{{e0}} › Privacy policy
-6	FileFeather processes photos and PDFs inside your browser and never sends them to a server. This page explains what information it handles and what it does not.
+6	ImgFeather processes photos and PDFs inside your browser and never sends them to a server. This page explains what information it handles and what it does not.
 7	Effective 16 December 2026
 8	1. Images and PDFs are never sent to a server
 9	All image and PDF processing on this site runs inside your browser using the <b>Canvas API</b> and libraries served from this site (pdf-lib, pdf.js, Tesseract.js, HEIC decoding, ZIP unpacking and WASM included). At no step of image compression, resizing, cropping, format conversion, watermarking, HEIC conversion, white background removal, EXIF removal, rotation, merging or photos → PDF, nor of PDF merging, page organizing and extraction, splitting, compression, rotation, page deletion, cropping, watermarking, page numbering, metadata removal, signing, redaction, flattening, OCR, text extraction or TXT/CSV → PDF is a file uploaded to this site's server or any outside server.

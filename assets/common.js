@@ -1,4 +1,4 @@
-/* FileFeather — 공통 유틸리티 (외부 라이브러리 없음) */
+/* ImgFeather — 공통 유틸리티 (외부 라이브러리 없음) */
 (function () {
   'use strict';
 
@@ -674,7 +674,7 @@
   }
 
   /* ── 홈 → 도구 파일 전달 (IndexedDB) ──────────── */
-  const HANDOFF_DB = 'filefeather-handoff';
+  const HANDOFF_DB = 'imgfeather-handoff';
   const HANDOFF_STORE = 'files';
   const HANDOFF_TTL = 60 * 60 * 1000;
 

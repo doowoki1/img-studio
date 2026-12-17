@@ -1,7 +1,7 @@
 {
  "PDF 미리보기에서 가릴 부분을 드래그해 검은 박스로 덮고, 페이지를 이미지로 평탄화해 가린 내용을 복원·검색할 수 없게 합니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Drag over the parts to hide in the PDF preview, cover them with black boxes, and flatten the pages into images so the hidden content cannot be restored or searched. Nothing uploaded; everything runs in your browser.",
- "PDF 개인정보 가리기 — 검은 박스로 평탄화(무료) | FileFeather": "Redact a PDF — Black Boxes and Flattening (Free) | FileFeather",
- "FileFeather — 개인정보 가리기": "FileFeather — Redact",
+ "PDF 개인정보 가리기 — 검은 박스로 평탄화(무료) | ImgFeather": "Redact a PDF — Black Boxes and Flattening (Free) | ImgFeather",
+ "ImgFeather — 개인정보 가리기": "ImgFeather — Redact",
  "가린 내용을 정말 복원할 수 없나요?": "Can the hidden content really not be restored?",
  "네. 결과 PDF는 페이지 전체를 이미지로 다시 그린 뒤 박스를 검게 칠해 만든 새 PDF입니다. 원래 글자가 들어 있지 않아 텍스트 선택·검색·복사로 가린 내용을 꺼낼 수 없습니다.": "Right. The result PDF is drawn from scratch with every page turned into an image and the boxes painted black. The original text is not inside it, so selecting, searching or copying cannot pull out what was hidden.",
  "박스를 여러 개 그릴 수 있나요?": "Can I draw several boxes?",

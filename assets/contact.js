@@ -1,4 +1,4 @@
-/* FileFeather — 문의 양식: GitHub 이슈 프리필 · 내용 복사 · 환경 자동 채움 */
+/* ImgFeather — 문의 양식: GitHub 이슈 프리필 · 내용 복사 · 환경 자동 채움 */
 (function () {
   'use strict';
 
@@ -55,7 +55,7 @@
     if (t) return t;
     var first = (elBody.value || '').trim().split('\n')[0] || '';
     if (first) return first.slice(0, 80);
-    return '[FileFeather] ' + kind();
+    return '[ImgFeather] ' + kind();
   }
 
   function issueUrl() {

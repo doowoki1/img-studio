@@ -1,6 +1,6 @@
 1	See every page of a PDF as a thumbnail, drag to reorder, duplicate or delete pages, and extract just the pages you select into a new PDF. Nothing uploaded; everything runs in your browser.
-2	Organize & Extract PDF Pages — Reorder, Duplicate, Delete, Extract (Free) | FileFeather
-3	FileFeather — Organize & extract PDF pages
+2	Organize & Extract PDF Pages — Reorder, Duplicate, Delete, Extract (Free) | ImgFeather
+3	ImgFeather — Organize & extract PDF pages
 4	Drag a page card onto another card and it moves into that place. The ← · → buttons under a card move it one place, the ↑ · ↓ buttons move it one row. On mobile, use the buttons.
 5	Does duplicating or deleting a page change the original?
 6	No. The original PDF file is left as it is; a new PDF is built inside the browser and saved. Deleted pages are only missing from the result.

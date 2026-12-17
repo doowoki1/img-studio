@@ -1,7 +1,7 @@
 1	Resize → compress to a target (100KB·200KB·500KB·1MB) → strip EXIF metadata, all on one screen. Presets for government forms, résumés and Smart Store listings, whole-ZIP batch processing with the folder structure kept, and file sizes and metadata status before and after. Photos are never sent to a server.
-2	Submission Pipeline — Resize · Compress · Remove EXIF | FileFeather
+2	Submission Pipeline — Resize · Compress · Remove EXIF | ImgFeather
 3	Resize → compress to target → remove EXIF in one flow. Meet rules like 200KB and 1200 px for many photos at once.
-4	FileFeather — Submission pipeline
+4	ImgFeather — Submission pipeline
 5	Resize, compress and remove EXIF in one pass to meet a 200KB · 1200 px rule.
 6	Presets by purpose
 7	Longest side presets

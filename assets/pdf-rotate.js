@@ -1,4 +1,4 @@
-/* FileFeather — PDF 회전 */
+/* ImgFeather — PDF 회전 */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -22,7 +22,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-rotated.zip',
+    zipName: 'imgfeather-pdf-rotated.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const angle = parseInt($('#angle').value, 10) || 90;

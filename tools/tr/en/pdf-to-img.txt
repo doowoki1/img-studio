@@ -1,7 +1,7 @@
 1	Pull the pages of a PDF out as JPG·PNG·WebP. Choose pages and download them one by one or all at once as a ZIP. The PDF is never sent anywhere and is opened only inside your browser.
-2	PDF to Image — Turn PDF Pages into JPG | FileFeather
+2	PDF to Image — Turn PDF Pages into JPG | ImgFeather
 3	Export PDF pages as JPG·PNG·WebP. Page selection (1-3, 5), 1x·2x scale, save all as a ZIP.
-4	FileFeather — PDF → image
+4	ImgFeather — PDF → image
 5	Page range
 6	e.g. 1-3, 5
 7	Choose PDF files

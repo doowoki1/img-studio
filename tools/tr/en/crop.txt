@@ -1,7 +1,7 @@
 1	Crop just the part you want by dragging with a mouse or a finger. 1:1, 4:3 and 16:9 ratio presets, 90° rotation, and with several photos you crop them one after another. Right in your browser, no install.
-2	Crop Image — Photo Cropper | FileFeather
+2	Crop Image — Photo Cropper | ImgFeather
 3	Drag to keep just the part you want, with 1:1·4:3·16:9 ratios. With several photos, crop them one after another.
-4	FileFeather — Crop image
+4	ImgFeather — Crop image
 5	Choose the image to crop
 6	Crop workspace
 7	Crop area

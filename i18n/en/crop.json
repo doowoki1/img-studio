@@ -1,8 +1,8 @@
 {
  "마우스나 손가락으로 드래그해 사진을 원하는 부분만 잘라냅니다. 1:1, 4:3, 16:9 비율 프리셋과 90° 회전, 여러 장을 올리면 한 장씩 이어서 자르기. 설치 없이 브라우저에서 바로.": "Crop just the part you want by dragging with a mouse or a finger. 1:1, 4:3 and 16:9 ratio presets, 90° rotation, and with several photos you crop them one after another. Right in your browser, no install.",
- "이미지 자르기 — 사진 크롭 | FileFeather": "Crop Image — Photo Cropper | FileFeather",
+ "이미지 자르기 — 사진 크롭 | ImgFeather": "Crop Image — Photo Cropper | ImgFeather",
  "드래그로 원하는 부분만 자르고 1:1·4:3·16:9 비율로 맞추세요. 여러 장은 한 장씩 이어서 자릅니다.": "Drag to keep just the part you want, with 1:1·4:3·16:9 ratios. With several photos, crop them one after another.",
- "FileFeather — 이미지 자르기": "FileFeather — Crop image",
+ "ImgFeather — 이미지 자르기": "ImgFeather — Crop image",
  "자를 이미지 선택": "Choose the image to crop",
  "자르기 작업 영역": "Crop workspace",
  "자르기 영역": "Crop area",

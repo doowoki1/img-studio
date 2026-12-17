@@ -1,7 +1,7 @@
 1	Enter width and height in pixels, or shrink by 75%·50%·25%. Lock the ratio to process several photos without distortion, and download them as a ZIP.
-2	Resize Image — Photo Resizer | FileFeather
+2	Resize Image — Photo Resizer | ImgFeather
 3	Set pixels or use the 75%·50%·25% presets to change photo size. Ratio lock and batch processing.
-4	FileFeather — Resize image
+4	ImgFeather — Resize image
 5	Width (px)
 6	Width
 7	Height (px)

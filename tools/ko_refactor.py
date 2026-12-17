@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FileFeather 한국어 페이지 일괄 개편 (1회성·멱등).
+"""ImgFeather 한국어 페이지 일괄 개편 (1회성·멱등).
 
 - 상단 헤더: 언어 전환(KO/EN/日) 추가
 - 본문 바로가기(skip link), <main id="main">
@@ -88,7 +88,7 @@ def header_html(page, dds):
   <div class="wrap nav-bar">
     <a class="brand" href="{ko_href}">
       <span class="brand-mark" aria-hidden="true">{BRAND_SVG}</span>
-      FileFeather <small>이미지 · PDF 도구</small>
+      ImgFeather <small>이미지 · PDF 도구</small>
     </a>
     <nav class="nav-links" aria-label="도구 메뉴">
       {dd_with_current(dds[0], page)}

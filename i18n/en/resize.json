@@ -1,8 +1,8 @@
 {
  "사진 가로·세로 픽셀을 직접 입력하거나 75%·50%·25% 축소로 줄이세요. 비율 고정으로 왜곡 없이 여러 장을 한 번에 처리하고 ZIP으로 다운로드할 수 있습니다.": "Enter width and height in pixels, or shrink by 75%·50%·25%. Lock the ratio to process several photos without distortion, and download them as a ZIP.",
- "이미지 크기 조절 — 사진 리사이즈 | FileFeather": "Resize Image — Photo Resizer | FileFeather",
+ "이미지 크기 조절 — 사진 리사이즈 | ImgFeather": "Resize Image — Photo Resizer | ImgFeather",
  "픽셀 입력 또는 75%·50%·25% 축소 프리셋으로 사진 크기를 바꿉니다. 비율 고정·일괄 처리 지원.": "Set pixels or use the 75%·50%·25% presets to change photo size. Ratio lock and batch processing.",
- "FileFeather — 이미지 크기 조절": "FileFeather — Resize image",
+ "ImgFeather — 이미지 크기 조절": "ImgFeather — Resize image",
  "가로 픽셀": "Width (px)",
  "가로": "Width",
  "세로 픽셀": "Height (px)",

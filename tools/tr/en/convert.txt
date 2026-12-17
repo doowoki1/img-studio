@@ -1,7 +1,7 @@
 1	Convert JPG, PNG and WebP into one another. Quality control, a background color for transparent PNG → JPG, batch processing and ZIP download. Photos are never sent to a server.
-2	Convert Image Format — JPG·PNG·WebP | FileFeather
+2	Convert Image Format — JPG·PNG·WebP | ImgFeather
 3	JPG·PNG·WebP conversion both ways, quality control and a background color for transparent areas.
-4	FileFeather — Convert format
+4	ImgFeather — Convert format
 5	Choose image files
 6	Can I convert between JPG, PNG and WebP?
 7	Yes, all three ways. Photos in other formats such as GIF or BMP are also saved in the format you choose. If the original is already that format, it is re-saved with the same content and quality.

@@ -1,8 +1,8 @@
 {
  "옆으로 누운 사진을 90°씩 돌리거나 180° 회전, 좌우·상하 반전합니다. 바꾸는 즉시 미리보기로 확인하고 여러 장을 같은 설정으로 한 번에 처리해 ZIP으로 다운로드하세요.": "Turn sideways photos 90° at a time, rotate by 180°, or mirror and flip them. Check the result instantly in the preview, process several photos with the same settings, and download them as a ZIP.",
- "이미지 회전·뒤집기 — 사진 90°·180° 돌리기 | FileFeather": "Rotate & Flip Image — Turn Photos 90°·180° | FileFeather",
+ "이미지 회전·뒤집기 — 사진 90°·180° 돌리기 | ImgFeather": "Rotate & Flip Image — Turn Photos 90°·180° | ImgFeather",
  "90° 왼쪽·오른쪽, 180°, 좌우·상하 반전. 실시간 미리보기와 일괄 처리·ZIP.": "90° left or right, 180°, mirror and flip. Live preview, batch processing and ZIP.",
- "FileFeather — 이미지 회전·뒤집기": "FileFeather — Rotate & flip images",
+ "ImgFeather — 이미지 회전·뒤집기": "ImgFeather — Rotate & flip images",
  "회전 미리보기": "Rotation preview",
  "여러 장을 같은 각도로 한 번에 돌릴 수 있나요?": "Can I rotate several photos by the same angle at once?",
  "<b>모든 사진에 적용</b>이 켜져 있으면 회전·반전 버튼이 목록의 모든 사진에 적용됩니다. 끄면 목록에서 고른 사진 한 장만 바뀌므로, 사진마다 방향이 다를 때 씁니다.": "With <b>Apply to all photos</b> on, the rotate and flip buttons apply to every photo in the list. Turn it off to change only the photo selected in the list, which is what you need when photos were taken in different orientations.",

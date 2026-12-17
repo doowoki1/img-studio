@@ -1,7 +1,7 @@
 {
  "PDF 미리보기에서 남길 영역을 드래그해 페이지 여백을 잘라냅니다. 페이지를 이미지로 다시 그리지 않아 원본 벡터·텍스트 품질이 그대로 유지됩니다. 브라우저에서만 처리합니다.": "Drag the area to keep in the PDF preview to trim the page margins. Pages are not redrawn as images, so the original vector and text quality is kept. Runs only in your browser.",
- "PDF 자르기 — 여백을 드래그로 잘라내기(무료) | FileFeather": "Crop PDF — Trim Margins by Dragging (Free) | FileFeather",
- "FileFeather — PDF 자르기": "FileFeather — Crop PDF",
+ "PDF 자르기 — 여백을 드래그로 잘라내기(무료) | ImgFeather": "Crop PDF — Trim Margins by Dragging (Free) | ImgFeather",
+ "ImgFeather — PDF 자르기": "ImgFeather — Crop PDF",
  "이전 페이지": "Previous page",
  "다음 페이지": "Next page",
  "PDF 미리보기": "PDF preview",

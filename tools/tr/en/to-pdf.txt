@@ -1,7 +1,7 @@
 1	Turn several photos into one PDF in the order you set. A4 portrait, A4 landscape or fit to the image, with no or normal margins, reorder with up and down, and photos from a ZIP included. Photos are never sent to a server; the PDF is built in your browser.
-2	Photos to PDF — Many Photos, One File | FileFeather
+2	Photos to PDF — Many Photos, One File | ImgFeather
 3	Set the order, then make one PDF at A4 or image size in a single go. Nothing uploaded.
-4	FileFeather — Photos to PDF
+4	ImgFeather — Photos to PDF
 5	Turn several photos into one PDF in the order you set.
 6	Choose photos or ZIP files
 7	Can I turn several photos into one PDF?

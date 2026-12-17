@@ -1,4 +1,4 @@
-/* FileFeather — TXT · CSV → PDF 변환 (로컬 Noto Sans KR 글꼴 · CSV 표 · 마크다운 · 여러 파일 정렬/ZIP) */
+/* ImgFeather — TXT · CSV → PDF 변환 (로컬 Noto Sans KR 글꼴 · CSV 표 · 마크다운 · 여러 파일 정렬/ZIP) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -40,7 +40,7 @@
          대신 한글 뒤 공백이 넓은 글리프로 치환되지 않도록 drawRuns()로 낱말 단위로 나눠 그린다. */
       font = await doc.embedFont(await loadFontBytes(), { subset: false });
     } catch (e) {
-      console.warn('FileFeather text-to-pdf font fallback', e);
+      console.warn('ImgFeather text-to-pdf font fallback', e);
       font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
     }
     return { doc: doc, font: font };
@@ -452,7 +452,7 @@
     acceptText: true,
     sortable: true,
     unitLabel: t('pdftool.unitFile'),
-    zipName: 'filefeather-text-to-pdf.zip',
+    zipName: 'imgfeather-text-to-pdf.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const buf = await item.file.arrayBuffer();

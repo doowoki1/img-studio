@@ -1,7 +1,7 @@
 1	Join several photos side by side or stacked, or collect them in a 2–4 column grid. Set the gap, background color and output format, check the preview, then save one image. Processed only in your browser.
-2	Merge Images — Photo Join and Grid | FileFeather
+2	Merge Images — Photo Join and Grid | ImgFeather
 3	Side by side, stacked, or a 2–4 column grid. Gap, background color and format settings with a live preview.
-4	FileFeather — Merge images
+4	ImgFeather — Merge images
 5	Gap between photos (px)
 6	Merged preview
 7	Can I merge photos of different sizes?

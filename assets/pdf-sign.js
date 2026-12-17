@@ -1,4 +1,4 @@
-/* FileFeather — PDF 서명 넣기 (손그림 서명을 미리보기에서 끌어 위치 지정) */
+/* ImgFeather — PDF 서명 넣기 (손그림 서명을 미리보기에서 끌어 위치 지정) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -242,7 +242,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-signed.zip',
+    zipName: 'imgfeather-pdf-signed.zip',
     onChange: function () { renderPreview(); },
     process: async function (item) {
       if (!hasInk || !trimmed) throw new Error(t('pdftool.sign.need'));

@@ -1,7 +1,7 @@
 1	Erase the white background of a scanned document, stamp or signature photo to transparent (PNG alpha 0). Adjust the tolerance and edge softness (feathering), boost red stamps and black signatures, check a live checkerboard preview, and batch several photos and ZIPs. Photos are never sent to a server.
-2	Remove White Background — Stamps & Signatures to PNG | FileFeather
+2	Remove White Background — Stamps & Signatures to PNG | ImgFeather
 3	Erase the white background to transparent and keep just the stamp or signature. Tolerance, feathering and a live preview.
-4	FileFeather — Remove white background
+4	ImgFeather — Remove white background
 5	Erases the white background to alpha 0 and saves a transparent PNG.
 6	Preview of the result with the white background removed
 7	Can I remove only the white background of a stamp or signature?

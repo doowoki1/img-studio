@@ -1,6 +1,6 @@
 1	Add a hand-drawn signature to a PDF. Drag it into place in the preview and apply it to the first page, the last page or every page. Nothing uploaded; everything runs in your browser.
-2	Sign a PDF — Place a Handwritten Signature (Free) | FileFeather
-3	FileFeather — Add signature
+2	Sign a PDF — Place a Handwritten Signature (Free) | ImgFeather
+3	ImgFeather — Add signature
 4	Signature pad
 5	Signature position
 6	Can I redraw the signature if I do not like it?

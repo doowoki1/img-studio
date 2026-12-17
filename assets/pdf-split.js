@@ -1,4 +1,4 @@
-/* FileFeather — PDF 나누기 */
+/* ImgFeather — PDF 나누기 */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -22,7 +22,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-split.zip',
+    zipName: 'imgfeather-split.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const src = await P.loadDoc(item.file);

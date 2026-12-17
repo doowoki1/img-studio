@@ -1,5 +1,5 @@
 1	Convert txt·csv·md files or pasted text into a PDF. CSV becomes a clean table, TXT keeps its line breaks and Korean font. Several files support A→Z·Z→A sorting and ZIP output. Nothing uploaded; everything runs in your browser.
-2	TXT·CSV → PDF — Keep Tables and Korean Fonts (Free) | FileFeather
+2	TXT·CSV → PDF — Keep Tables and Korean Fonts (Free) | ImgFeather
 3	Text to convert
 4	Paste your text here. txt keeps its line breaks; for CSV the first row is drawn as a table header.
 5	File name to save

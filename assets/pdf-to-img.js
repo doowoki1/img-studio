@@ -379,7 +379,7 @@
         showProgress(true, (i + 1) / picked.length);
       }
       const zipBlob = await I.buildZip(entries);
-      I.downloadBlob(zipBlob, 'filefeather-pdf-pages.zip');
+      I.downloadBlob(zipBlob, 'imgfeather-pdf-pages.zip');
       I.toast(t('pdf.done', { count: entries.length }));
     } catch (err) {
       I.toast(t('common.zip.failedDetail', { error: err && err.message ? err.message : t('common.error.unknown') }), true);

@@ -1,11 +1,11 @@
-1	FileFeather terms of use. The conditions for using the free client-side image and PDF tools, your responsibilities, the limits of warranty and liability, prohibited conduct, intellectual property and governing law.
-2	Terms of Use | FileFeather
+1	ImgFeather terms of use. The conditions for using the free client-side image and PDF tools, your responsibilities, the limits of warranty and liability, prohibited conduct, intellectual property and governing law.
+2	Terms of Use | ImgFeather
 3	Conditions and disclaimers for the free browser image tools.
-4	FileFeather — Terms of use
+4	ImgFeather — Terms of use
 5	{{e0}} › Terms of use
-6	Please read this before using FileFeather's free image and PDF tools. The tools run entirely in your browser; what you do with the results and how you keep the originals is up to you.
+6	Please read this before using ImgFeather's free image and PDF tools. The tools run entirely in your browser; what you do with the results and how you keep the originals is up to you.
 7	1. What the service is
-8	FileFeather ("the site") provides 29 tools free of charge, with no install and no sign-up: 11 image tools (compression, format conversion, HEIC conversion, photos → PDF, image merging, rotation and flipping, resizing, cropping, watermarking, white background removal, EXIF removal), 17 PDF tools (compression, TXT/CSV → PDF, PDF → image, merging, page organizing and extraction, splitting, page deletion, rotation, cropping, watermarking, page numbering, redaction, metadata removal, signing, flattening, OCR, text extraction) and one submission pipeline. Everything runs in your browser.
+8	ImgFeather ("the site") provides 29 tools free of charge, with no install and no sign-up: 11 image tools (compression, format conversion, HEIC conversion, photos → PDF, image merging, rotation and flipping, resizing, cropping, watermarking, white background removal, EXIF removal), 17 PDF tools (compression, TXT/CSV → PDF, PDF → image, merging, page organizing and extraction, splitting, page deletion, rotation, cropping, watermarking, page numbering, redaction, metadata removal, signing, flattening, OCR, text extraction) and one submission pipeline. Everything runs in your browser.
 9	2. Conditions of use
 10	You may use the site freely for personal and business purposes. Please do not do the following.
 11	Processing or distributing images and documents that break the law or infringe the rights of others

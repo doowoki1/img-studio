@@ -1,4 +1,4 @@
-/* FileFeather — 상단 도구 메뉴 드롭다운 (이미지 도구 ▾ · PDF 도구 ▾) */
+/* ImgFeather — 상단 도구 메뉴 드롭다운 (이미지 도구 ▾ · PDF 도구 ▾) */
 (function () {
   'use strict';
 

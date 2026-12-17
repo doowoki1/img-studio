@@ -1,4 +1,4 @@
-/* FileFeather — 다국어(i18n) 사전과 헬퍼
+/* ImgFeather — 다국어(i18n) 사전과 헬퍼
    common.js보다 먼저 로드합니다.
    <html lang="ko|en|ja"> 값을 읽어 언어를 고르고, 값이 없거나 지원하지 않는 언어면 ko로 동작합니다.
    도구 스크립트는 t('key') / t('key', { 변수 }) 로 UI 문구를 읽습니다. (IMF.t 로도 같은 함수를 씁니다.)
@@ -76,7 +76,7 @@
       'contact.body.none': '해당 없음',
       'contact.body.unknown': '(모름)',
       'contact.body.placeholder': '(내용을 적어 주세요)',
-      'contact.body.footer': '_FileFeather 문의 양식으로 작성했습니다._',
+      'contact.body.footer': '_ImgFeather 문의 양식으로 작성했습니다._',
       'contact.status.copied': '작성 내용을 복사했습니다. GitHub 새 이슈에 붙여넣으세요.',
       'contact.status.copyFail': '복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.',
 
@@ -310,7 +310,7 @@
       'pdf.range.applied': '{count}페이지를 선택했습니다.',
       'pdf.renderFail': '페이지를 그리지 못했습니다.',
 
-      /* ── PDF 도구 (FileFeather) ─────────────────── */
+      /* ── PDF 도구 (ImgFeather) ─────────────────── */
       'pdftool.reading': '파일을 읽는 중…',
       'pdftool.added': '파일 {count}개를 추가했습니다.',
       'pdftool.unitPdf': 'PDF',
@@ -482,7 +482,7 @@
       'contact.body.none': 'Not applicable',
       'contact.body.unknown': '(unknown)',
       'contact.body.placeholder': '(please describe the issue)',
-      'contact.body.footer': '_Written with the FileFeather contact form._',
+      'contact.body.footer': '_Written with the ImgFeather contact form._',
       'contact.status.copied': 'Copied. Paste it into a new GitHub issue.',
       'contact.status.copyFail': 'Could not copy. Please select the text and copy it yourself.',
 
@@ -716,7 +716,7 @@
       'pdf.range.applied': 'Selected {count} page.||Selected {count} pages.',
       'pdf.renderFail': 'Could not render the page.',
 
-      /* ── PDF 도구 (FileFeather) ─────────────────── */
+      /* ── PDF 도구 (ImgFeather) ─────────────────── */
       'pdftool.reading': 'Reading files…',
       'pdftool.added': 'Added {count} file.||Added {count} files.',
       'pdftool.unitPdf': 'PDF',
@@ -888,7 +888,7 @@
       'contact.body.none': '該当なし',
       'contact.body.unknown': '(不明)',
       'contact.body.placeholder': '(内容を書いてください)',
-      'contact.body.footer': '_FileFeatherのお問い合わせフォームで作成しました。_',
+      'contact.body.footer': '_ImgFeatherのお問い合わせフォームで作成しました。_',
       'contact.status.copied': 'コピーしました。GitHubの新しいイシューに貼り付けてください。',
       'contact.status.copyFail': 'コピーできませんでした。内容を選択してコピーしてください。',
 
@@ -1122,7 +1122,7 @@
       'pdf.range.applied': '{count}ページを選択しました。',
       'pdf.renderFail': 'ページを描画できませんでした。',
 
-      /* ── PDF 도구 (FileFeather) ─────────────────── */
+      /* ── PDF 도구 (ImgFeather) ─────────────────── */
       'pdftool.reading': 'ファイルを読み込み中…',
       'pdftool.added': '{count}個のファイルを追加しました。',
       'pdftool.unitPdf': 'PDF',

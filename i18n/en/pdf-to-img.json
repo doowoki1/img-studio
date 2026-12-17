@@ -1,8 +1,8 @@
 {
  "PDF의 페이지를 JPG·PNG·WebP로 꺼냅니다. 페이지를 골라 한 장씩 또는 ZIP으로 한 번에 다운로드하세요. PDF는 외부로 전송되지 않고 브라우저 안에서만 열립니다.": "Pull the pages of a PDF out as JPG·PNG·WebP. Choose pages and download them one by one or all at once as a ZIP. The PDF is never sent anywhere and is opened only inside your browser.",
- "PDF → 이미지 변환 — PDF 페이지를 JPG로 | FileFeather": "PDF to Image — Turn PDF Pages into JPG | FileFeather",
+ "PDF → 이미지 변환 — PDF 페이지를 JPG로 | ImgFeather": "PDF to Image — Turn PDF Pages into JPG | ImgFeather",
  "PDF 페이지를 JPG·PNG·WebP로 추출. 페이지 선택(1-3, 5), 1x·2x 배율, ZIP 일괄 저장.": "Export PDF pages as JPG·PNG·WebP. Page selection (1-3, 5), 1x·2x scale, save all as a ZIP.",
- "FileFeather — PDF → 이미지": "FileFeather — PDF → image",
+ "ImgFeather — PDF → 이미지": "ImgFeather — PDF → image",
  "페이지 범위": "Page range",
  "예: 1-3, 5": "e.g. 1-3, 5",
  "PDF 파일 선택": "Choose PDF files",

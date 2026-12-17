@@ -1,4 +1,4 @@
-/* FileFeather — PDF 워터마크 (한글 문구도 캔버스로 그려 넣는다) */
+/* ImgFeather — PDF 워터마크 (한글 문구도 캔버스로 그려 넣는다) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -40,7 +40,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-watermarked.zip',
+    zipName: 'imgfeather-pdf-watermarked.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const text = String($('#text').value || '').trim() || 'CONFIDENTIAL';

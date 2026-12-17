@@ -1,7 +1,7 @@
-1	FileFeather contact form. Pick a type, add a subject and message, and a GitHub issue page opens with everything filled in. You can report a problem without sharing any personal information, and the most common questions are answered here too.
-2	Contact — Form and Common Questions | FileFeather
+1	ImgFeather contact form. Pick a type, add a subject and message, and a GitHub issue page opens with everything filled in. You can report a problem without sharing any personal information, and the most common questions are answered here too.
+2	Contact — Form and Common Questions | ImgFeather
 3	Write the type, subject and message and it goes straight to a GitHub issue. No personal details needed.
-4	FileFeather — Contact
+4	ImgFeather — Contact
 5	e.g. The third file is missing from the merged PDF
 6	Describe what you were trying to do, what you expected and what actually happened, in that order — it is the fastest way to get it checked. Copy any error message exactly.
 7	e.g. Chrome 131 · Galaxy S23

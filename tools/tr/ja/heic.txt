@@ -1,7 +1,7 @@
 1	iPhoneのHEIC·HEIF写真をJPGまたはPNGに無料で変換します。複数枚やZIPファイルを一度に変換してZIPでダウンロードでき、写真はサーバーに送信されずブラウザ内だけで処理されます。
-2	iPhone HEIC → JPG·PNG 変換 | FileFeather
+2	iPhone HEIC → JPG·PNG 変換 | ImgFeather
 3	HEIC·HEIF写真をJPG·PNGに一括変換。ZIP入力とZIPダウンロード、アップロードなし。
-4	FileFeather — HEIC変換
+4	ImgFeather — HEIC変換
 5	HEIC·HEIF写真をJPG·PNGに一度に変換します。
 6	HEICまたはZIPファイルを選択
 7	iPhoneのHEIC写真をJPGにするには?

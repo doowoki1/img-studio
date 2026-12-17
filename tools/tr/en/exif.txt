@@ -1,7 +1,7 @@
 1	Strip the GPS location, camera model and capture time hidden in your photos, in your browser. Add a photo and it first shows what it contains, then scans the result again to confirm zero metadata remains. ZIP batches with the folder structure kept.
-2	Remove EXIF Metadata — Delete GPS and Camera Data | FileFeather
+2	Remove EXIF Metadata — Delete GPS and Camera Data | ImgFeather
 3	Remove GPS location, camera model and capture time, then confirm zero metadata. ZIP batch processing.
-4	FileFeather — Remove EXIF metadata
+4	ImgFeather — Remove EXIF metadata
 5	What is removed from the photo?
 6	The whole metadata block goes: GPS coordinates, camera make and model, capture time, exposure settings such as aperture and ISO, and XMP·IPTC·comments. Only the visible pixels are drawn onto a new canvas to make the new file.
 7	How do I know it really is zero?

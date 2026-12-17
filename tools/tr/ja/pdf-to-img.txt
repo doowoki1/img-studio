@@ -1,7 +1,7 @@
 1	PDFのページをJPG·PNG·WebPで取り出します。ページを選んで1枚ずつ、またはZIPでまとめてダウンロードしてください。PDFは外部に送信されずブラウザ内だけで開きます。
-2	PDF → 画像変換 — PDFページをJPGに | FileFeather
+2	PDF → 画像変換 — PDFページをJPGに | ImgFeather
 3	PDFページをJPG·PNG·WebPで抽出。ページ選択(1-3, 5)、1x·2x倍率、ZIP一括保存。
-4	FileFeather — PDF → 画像
+4	ImgFeather — PDF → 画像
 5	ページ範囲
 6	例: 1-3, 5
 7	PDFファイルを選択

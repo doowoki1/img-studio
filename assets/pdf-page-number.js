@@ -1,4 +1,4 @@
-/* FileFeather — PDF 페이지 번호 */
+/* ImgFeather — PDF 페이지 번호 */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -22,7 +22,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-numbered.zip',
+    zipName: 'imgfeather-pdf-numbered.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const doc = await P.loadDoc(item.file);

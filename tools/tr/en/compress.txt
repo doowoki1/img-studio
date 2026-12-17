@@ -1,8 +1,8 @@
 1	Compress JPG·PNG·WebP photos automatically to a 100KB·200KB·500KB·1MB target. Quality mode, target-size mode and manual input. See the reduction against the original, download many as a ZIP — and photos are never sent to a server.
-2	Compress Images — Hit 100KB·200KB·500KB Targets | FileFeather
+2	Compress Images — Hit 100KB·200KB·500KB Targets | ImgFeather
 3	Shrink photos to 100KB·200KB·500KB·1MB automatically. Quality control, batch ZIP, right in your browser.
-4	FileFeather — Compress Images
-5	Compress Images — Reduce to 100KB·200KB·500KB | FileFeather
+4	ImgFeather — Compress Images
+5	Compress Images — Reduce to 100KB·200KB·500KB | ImgFeather
 6	Pick a target size and your photos are compressed below it automatically.
 7	Tool menu
 8	Language
@@ -105,7 +105,7 @@
 105	Compressed {{e0}}
 106	{{e0}} View at 100%
 107	Download result
-108	© 2026 FileFeather · everything runs in your browser.
+108	© 2026 ImgFeather · everything runs in your browser.
 109	Privacy policy
 110	Terms of use
 111	Contact

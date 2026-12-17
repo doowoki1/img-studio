@@ -1,7 +1,7 @@
 {
  "스캔 PDF와 사진(JPG·PNG·WebP)에서 한국어·영어 글자를 인식해 텍스트(txt)나 검색 가능한 PDF로 저장합니다. 인식 엔진과 언어 데이터도 사이트에서 직접 불러오며 파일은 서버로 전송되지 않습니다.": "Recognize Korean and English text in scanned PDFs and photos (JPG·PNG·WebP) and save it as text (txt) or a searchable PDF. The recognition engine and language data are loaded from this site and files are never sent to a server.",
- "OCR 문자 인식 — 스캔 PDF·사진에서 한글·영어 글자 추출(무료) | FileFeather": "OCR Text Recognition — Extract Korean & English from Scans (Free) | FileFeather",
- "FileFeather — OCR 문자 인식": "FileFeather — OCR",
+ "OCR 문자 인식 — 스캔 PDF·사진에서 한글·영어 글자 추출(무료) | ImgFeather": "OCR Text Recognition — Extract Korean & English from Scans (Free) | ImgFeather",
+ "ImgFeather — OCR 문자 인식": "ImgFeather — OCR",
  "OCR 결과가 여기에 표시됩니다.": "OCR results appear here.",
  "한국어도 인식되나요?": "Does it recognize Korean?",
  "네. 한국어+영어, 한국어, 영어 중에서 고를 수 있습니다. 한국어 인식은 글자가 또렷하고 기울지 않은 스캔에서 가장 잘 됩니다.": "Yes. Choose Korean + English, Korean only or English only. Korean recognition works best on sharp, straight scans.",

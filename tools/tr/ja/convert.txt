@@ -1,7 +1,7 @@
 1	JPG、PNG、WebPを相互に変換します。画質調整、透過PNG→JPGのときの背景色指定、複数枚の一括処理とZIPダウンロードに対応。写真はサーバーに送信されません。
-2	画像形式の変換 — JPG·PNG·WebP | FileFeather
+2	画像形式の変換 — JPG·PNG·WebP | ImgFeather
 3	JPG·PNG·WebPの相互変換、画質調整、透過部分の背景色指定まで。
-4	FileFeather — 形式変換
+4	ImgFeather — 形式変換
 5	画像ファイルを選択
 6	JPG·PNG·WebPを相互に変換できますか?
 7	はい。3つの形式を相互に変換します。GIF·BMPなど他の形式の写真を置いても、選んだ形式で保存します。元がすでに同じ形式なら、内容と画質のまま保存し直します。

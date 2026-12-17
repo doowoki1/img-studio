@@ -1,4 +1,4 @@
-/* FileFeather — PDF 페이지 삭제 */
+/* ImgFeather — PDF 페이지 삭제 */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -22,7 +22,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-trimmed.zip',
+    zipName: 'imgfeather-pdf-trimmed.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const src = await P.loadDoc(item.file);

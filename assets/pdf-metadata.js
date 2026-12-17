@@ -1,4 +1,4 @@
-/* FileFeather — PDF 메타데이터 제거 */
+/* ImgFeather — PDF 메타데이터 제거 */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -23,7 +23,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-clean.zip',
+    zipName: 'imgfeather-pdf-clean.zip',
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const doc = await P.loadDoc(item.file);

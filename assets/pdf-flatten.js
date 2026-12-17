@@ -1,4 +1,4 @@
-/* FileFeather — PDF 평면화 (각 페이지를 150~300dpi 이미지로 렌더링해 새 PDF로 저장) */
+/* ImgFeather — PDF 평면화 (각 페이지를 150~300dpi 이미지로 렌더링해 새 PDF로 저장) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -22,7 +22,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-flattened.zip',
+    zipName: 'imgfeather-pdf-flattened.zip',
     process: async function (item, helpers) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const dpiSel = $('#dpi');

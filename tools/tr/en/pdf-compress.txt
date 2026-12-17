@@ -1,13 +1,13 @@
 1	Shrink a PDF to a target size such as 100KB·200KB·500KB·1MB. It first tries re-saving, and when that is not enough it redraws pages as images and fits the target automatically. Runs only in your browser.
-2	Compress PDF — Shrink a PDF to a Target Size (Free) | FileFeather
-3	FileFeather — Compress PDF
+2	Compress PDF — Shrink a PDF to a Target Size (Free) | ImgFeather
+3	ImgFeather — Compress PDF
 4	Does the PDF really get under the target?
 5	It first re-saves the PDF structure and checks whether that lands under the target. If not, it redraws pages as images and binary-searches the scale in 7 steps, taking the largest result under the target. A PDF that is already very small may not shrink further.
 6	Will the text get blurry or unselectable?
 7	When pages are redrawn as images the text looks the same on screen, but inside the PDF it becomes a picture instead of text, so selecting and searching can stop working. PDFs that hit the target by re-saving keep their text.
 8	Is the PDF sent to a server?
 9	No. Compression runs only on your device with pdf-lib and pdf.js served from this site. Nothing goes over the network.
-10	Results keep the original file name. With several files they download as a ZIP (filefeather-pdf-compressed.zip).
+10	Results keep the original file name. With several files they download as a ZIP (imgfeather-pdf-compressed.zip).
 11	Can I shrink a password-protected PDF?
 12	It will not open. Save a copy without the password and upload that.
 13	Compress PDF — shrink to a target size
@@ -24,4 +24,4 @@
 24	With several files use <b>Download all as ZIP</b>. Result names match the originals.
 25	FAQ — compress PDF
 26	No. Compression runs only on your device with <b>pdf-lib</b> and <b>pdf.js</b> served from this site. Nothing goes over the network.
-27	Results keep the original file name. With several files they download as a ZIP (<code>filefeather-pdf-compressed.zip</code>).
+27	Results keep the original file name. With several files they download as a ZIP (<code>imgfeather-pdf-compressed.zip</code>).

@@ -1,8 +1,8 @@
 {
- "FileFeather 문의 양식. 문의 유형과 제목·내용을 적으면 제목과 본문이 채워진 GitHub 이슈 화면이 바로 열립니다. 개인정보 없이 증상만으로도 접수할 수 있고, 자주 묻는 문의를 함께 정리했습니다.": "FileFeather contact form. Pick a type, add a subject and message, and a GitHub issue page opens with everything filled in. You can report a problem without sharing any personal information, and the most common questions are answered here too.",
- "문의하기 — 문의 양식과 자주 묻는 문의 | FileFeather": "Contact — Form and Common Questions | FileFeather",
+ "ImgFeather 문의 양식. 문의 유형과 제목·내용을 적으면 제목과 본문이 채워진 GitHub 이슈 화면이 바로 열립니다. 개인정보 없이 증상만으로도 접수할 수 있고, 자주 묻는 문의를 함께 정리했습니다.": "ImgFeather contact form. Pick a type, add a subject and message, and a GitHub issue page opens with everything filled in. You can report a problem without sharing any personal information, and the most common questions are answered here too.",
+ "문의하기 — 문의 양식과 자주 묻는 문의 | ImgFeather": "Contact — Form and Common Questions | ImgFeather",
  "문의 유형·제목·내용을 적으면 GitHub 이슈로 바로 이어집니다. 개인정보는 적지 않아도 됩니다.": "Write the type, subject and message and it goes straight to a GitHub issue. No personal details needed.",
- "FileFeather — 문의": "FileFeather — Contact",
+ "ImgFeather — 문의": "ImgFeather — Contact",
  "예: PDF 합치기에서 세 번째 파일이 결과에서 빠집니다": "e.g. The third file is missing from the merged PDF",
  "하려던 작업, 기대한 결과, 실제로 나타난 결과 순서로 적으면 확인이 빠릅니다. 오류 문구가 있으면 그대로 적어 주세요.": "Describe what you were trying to do, what you expected and what actually happened, in that order — it is the fastest way to get it checked. Copy any error message exactly.",
  "예: Chrome 131 · 갤럭시 S23": "e.g. Chrome 131 · Galaxy S23",

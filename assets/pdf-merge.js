@@ -1,4 +1,4 @@
-/* FileFeather — PDF 합치기 */
+/* ImgFeather — PDF 합치기 */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -62,7 +62,7 @@
         queue.render();
       }
       const blob = await P.saveBlob(out);
-      const name = 'filefeather-merged.pdf';
+      const name = 'imgfeather-merged.pdf';
       const note = t('pdftool.merge.done', { files: queue.items.length, pages: pages });
       queue.items.forEach(function (it) { it.status = 'done'; it.workNote = ''; });
       showResult(blob, name, note);

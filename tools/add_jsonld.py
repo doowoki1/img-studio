@@ -27,7 +27,7 @@ def head_blocks(page, h1, desc):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "FileFeather", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "ImgFeather", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": cat, "item": SITE + "/" + anchor},
             {"@type": "ListItem", "position": 3, "name": h1, "item": url},
         ],
@@ -44,7 +44,7 @@ def head_blocks(page, h1, desc):
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
         "description": desc[:300],
-        "isPartOf": {"@type": "WebSite", "name": "FileFeather", "url": SITE + "/"},
+        "isPartOf": {"@type": "WebSite", "name": "ImgFeather", "url": SITE + "/"},
     }
     out = ''
     if page in POLICY:

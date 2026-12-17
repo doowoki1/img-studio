@@ -474,7 +474,7 @@
         I.toast(t('watermark.oneDone'));
       } else {
         const zipBlob = await I.buildZip(entries);
-        I.downloadBlob(zipBlob, 'filefeather-watermark.zip');
+        I.downloadBlob(zipBlob, 'imgfeather-watermark.zip');
         I.toast(t('watermark.manyDone', { n: entries.length }));
       }
     } catch (err) {

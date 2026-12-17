@@ -1,8 +1,8 @@
 {
  "사진에 문구 또는 로고 이미지 워터마크를 넣습니다. 크기·색상·투명도·9개 위치·타일 반복, 여러 장 일괄 적용과 ZIP 다운로드, 실시간 미리보기. 사진은 서버로 전송되지 않습니다.": "Add a text or logo watermark to your photos. Size, color, opacity, 9 positions and tiling, batch application to many photos with ZIP download, and a live preview. Photos are never sent to a server.",
- "워터마크 넣기 — 문구·로고 이미지, 여러 장 일괄 | FileFeather": "Add a Watermark — Text or Logo, Batch | FileFeather",
+ "워터마크 넣기 — 문구·로고 이미지, 여러 장 일괄 | ImgFeather": "Add a Watermark — Text or Logo, Batch | ImgFeather",
  "문구나 로고 이미지로 워터마크를 넣고 9개 위치·타일 반복·투명도까지 조절합니다. 여러 장은 ZIP으로 한 번에.": "Add a text or logo watermark and adjust 9 positions, tiling and opacity. Several photos at once as a ZIP.",
- "FileFeather — 워터마크": "FileFeather — Watermark",
+ "ImgFeather — 워터마크": "ImgFeather — Watermark",
  "워터마크 종류": "Watermark type",
  "예: © 내 브랜드 또는 닉네임": "e.g. © your brand or nickname",
  "워터마크 색상": "Watermark color",

@@ -1,4 +1,4 @@
-/* FileFeather — PDF 텍스트 추출 (페이지 구분 txt) */
+/* ImgFeather — PDF 텍스트 추출 (페이지 구분 txt) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -72,7 +72,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-text.zip',
+    zipName: 'imgfeather-text.zip',
     onChange: function (queue) {
       if (queue.busy) return;
       previews = [];

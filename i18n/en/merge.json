@@ -1,8 +1,8 @@
 {
  "여러 장을 가로·세로로 이어 붙이거나 2·3열 그리드로 모읍니다. 간격과 배경색, 저장 형식을 정하고 미리보기로 확인한 뒤 한 장으로 저장하세요. 브라우저에서만 처리합니다.": "Join several photos side by side or stacked, or collect them in a 2–4 column grid. Set the gap, background color and output format, check the preview, then save one image. Processed only in your browser.",
- "이미지 합치기 — 사진 이어붙이기·그리드 | FileFeather": "Merge Images — Photo Join and Grid | FileFeather",
+ "이미지 합치기 — 사진 이어붙이기·그리드 | ImgFeather": "Merge Images — Photo Join and Grid | ImgFeather",
  "가로·세로 이어붙이기, 2~4열 그리드. 간격·배경색·형식 설정과 실시간 미리보기.": "Side by side, stacked, or a 2–4 column grid. Gap, background color and format settings with a live preview.",
- "FileFeather — 이미지 합치기": "FileFeather — Merge images",
+ "ImgFeather — 이미지 합치기": "ImgFeather — Merge images",
  "사진 사이 간격(px)": "Gap between photos (px)",
  "합친 미리보기": "Merged preview",
  "크기가 다른 사진도 합칠 수 있나요?": "Can I merge photos of different sizes?",

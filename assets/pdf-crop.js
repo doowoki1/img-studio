@@ -1,4 +1,4 @@
-/* FileFeather — PDF 자르기 (미리보기 위에서 영역 지정 → MediaBox·CropBox 조정, 벡터·텍스트 품질 유지) */
+/* ImgFeather — PDF 자르기 (미리보기 위에서 영역 지정 → MediaBox·CropBox 조정, 벡터·텍스트 품질 유지) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -246,7 +246,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-cropped.zip',
+    zipName: 'imgfeather-pdf-cropped.zip',
     onChange: function () { curPage = 1; renderPreview(); },
     process: async function (item) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));

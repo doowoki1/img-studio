@@ -1,4 +1,4 @@
-/* FileFeather — 공통 스타일
+/* ImgFeather — 공통 스타일
    컨셉: 깃털처럼 가벼운 실무 워크벤치 (딥 틸 · 에메랄드 + 클린 슬레이트) */
 :root {
   --bg: #f8fafc;
@@ -2082,7 +2082,7 @@ textarea {
 textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 
 /* ══════════════════════════════════════════════════════
-   FileFeather v2 — 카테고리 컬러 아이콘 · 강점 카드 · 컴팩트 도구 그리드
+   ImgFeather v2 — 카테고리 컬러 아이콘 · 강점 카드 · 컴팩트 도구 그리드
    ──────────────────────────────────────────────────── */
 :root {
   --c-compress: #E53935; --c-compress-d: #C62828; --c-compress-s: #FDECEA;

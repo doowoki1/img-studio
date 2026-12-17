@@ -694,7 +694,7 @@
           return { name: I.uniqueName(I.zipPath(x, x.outName), used), blob: x.blob };
         });
         const zipBlob = await I.buildZip(entries);
-        I.downloadBlob(zipBlob, 'filefeather-cropped.zip');
+        I.downloadBlob(zipBlob, 'imgfeather-cropped.zip');
         I.toast(t('crop.zip.created'));
       } catch (err) {
         I.toast(t('crop.zip.failed'), true);

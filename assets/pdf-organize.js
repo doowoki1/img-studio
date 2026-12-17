@@ -1,4 +1,4 @@
-/* FileFeather — PDF 페이지 정리·추출 (썸네일 그리드 · 끌어서 순서 변경 · 복제 · 삭제 · 선택 추출) */
+/* ImgFeather — PDF 페이지 정리·추출 (썸네일 그리드 · 끌어서 순서 변경 · 복제 · 삭제 · 선택 추출) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -375,7 +375,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-organized.zip',
+    zipName: 'imgfeather-organized.zip',
     onChange: function (q) {
       if (!q.items.length) {
         activeId = 0;

@@ -1,4 +1,4 @@
-/* FileFeather — PDF 압축 (목표 용량 맞춤) */
+/* ImgFeather — PDF 압축 (목표 용량 맞춤) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -63,7 +63,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-compressed.zip',
+    zipName: 'imgfeather-pdf-compressed.zip',
     process: async function (item, helpers) {
       if (!P.hasPdfLib()) throw new Error(t('pdftool.error.lib'));
       const target = parseInt($('#target').value, 10) || 500;

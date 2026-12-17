@@ -1,6 +1,6 @@
 1	Render every page of a PDF as a high-resolution 150–300 dpi image and save it as a new PDF. Signatures, annotations and filled form fields become impossible to edit or select. Nothing uploaded; everything runs in your browser.
-2	Flatten PDF — Lock Signatures, Forms and Annotations (150–300 dpi) (Free) | FileFeather
-3	FileFeather — Flatten PDF
+2	Flatten PDF — Lock Signatures, Forms and Annotations (150–300 dpi) (Free) | ImgFeather
+3	ImgFeather — Flatten PDF
 4	What changes when I flatten it?
 5	Text, graphics, annotations and form fields on each page are baked into an image, so PDF viewers can no longer select, copy or search the text, fill forms or edit annotations. Use it to lock signatures, stamps and completed forms.
 6	Which resolution should I choose?

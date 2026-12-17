@@ -1,7 +1,7 @@
 {
  "PDF 모든 페이지에 텍스트 워터마크를 대각선으로 넣습니다. 한글 문구도 되고 투명도·크기를 고를 수 있습니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Add a diagonal text watermark to every page of a PDF. Korean wording works, and you can choose the opacity and size. Nothing uploaded; everything runs in your browser.",
- "PDF 워터마크 넣기 — 한글 문구도 대각선으로(무료) | FileFeather": "Add a PDF Watermark — Korean Text, Diagonal (Free) | FileFeather",
- "FileFeather — PDF 워터마크": "FileFeather — PDF watermark",
+ "PDF 워터마크 넣기 — 한글 문구도 대각선으로(무료) | ImgFeather": "Add a PDF Watermark — Korean Text, Diagonal (Free) | ImgFeather",
+ "ImgFeather — PDF 워터마크": "ImgFeather — PDF watermark",
  "한글 워터마크도 되나요?": "Does a Korean watermark work?",
  "됩니다. 문구를 글꼴이 아니라 그림으로 그려 PDF에 넣기 때문에 한글이나 다른 언어도 깨지지 않습니다. 표준 PDF 글꼴로는 한글을 쓸 수 없다는 점을 피한 방식입니다.": "Yes. The wording is drawn as a picture rather than set in a font and placed in the PDF, so Korean and other languages do not break. That avoids the limitation that standard PDF fonts cannot render Korean.",
  "워터마크를 지우거나 복원할 수 있나요?": "Can the watermark be removed or restored?",
@@ -9,7 +9,7 @@
  "아니요. 워터마크는 브라우저의 Canvas로 문구를 그린 뒤 pdf-lib으로 PDF에 넣습니다. 파일이 서버로 나가지 않습니다.": "No. The wording is drawn with the browser's Canvas and placed into the PDF with pdf-lib. Files never go to a server.",
  "투명도와 크기는 어떻게 고르나요?": "How do I choose the opacity and size?",
  "투명도는 15%·30%·50%, 크기는 36pt·54pt·72pt 중에서 고릅니다. 큰 PDF에서는 큰 크기를, 여러 줄 글자가 많은 문서에서는 15~30% 투명도를 권합니다.": "Opacity is 15%·30%·50% and size is 36pt·54pt·72pt. Use a larger size on large PDFs and 15–30% opacity on documents with a lot of multi-line text.",
- "원본 파일 이름 그대로 저장합니다. 여러 개면 filefeather-pdf-watermarked.zip로 다운로드합니다.": "Results keep the original file name. With several files they download as filefeather-pdf-watermarked.zip.",
+ "원본 파일 이름 그대로 저장합니다. 여러 개면 imgfeather-pdf-watermarked.zip로 다운로드합니다.": "Results keep the original file name. With several files they download as imgfeather-pdf-watermarked.zip.",
  "PDF 워터마크 — 한글 문구도 대각선으로 넣기": "PDF watermark — add Korean wording diagonally",
  "{{e0}} › PDF 도구 › PDF 워터마크": "{{e0}} › PDF tools › PDF watermark",
  "PDF 모든 페이지 가운데에 반투명 워터마크를 35° 기울여 넣습니다. 문구를 직접 적고 투명도와 크기를 고르세요. 한글도 그대로 표현됩니다.": "A semi-transparent watermark is placed in the middle of every page, tilted 35°. Type the wording and choose the opacity and size. Korean is rendered as it is.",
@@ -24,5 +24,5 @@
  "<b>실행하고 다운로드</b>를 누르면 워터마크가 들어간 PDF가 만들어집니다.": "Press <b>Run and download</b> and a PDF with the watermark is made.",
  "자주 묻는 질문 — PDF 워터마크": "FAQ — PDF watermark",
  "아니요. 워터마크는 브라우저의 Canvas로 문구를 그린 뒤 <b>pdf-lib</b>으로 PDF에 넣습니다. 파일이 서버로 나가지 않습니다.": "No. The wording is drawn with the browser's Canvas and placed into the PDF with <b>pdf-lib</b>. Files never go to a server.",
- "원본 파일 이름 그대로 저장합니다. 여러 개면 <code>filefeather-pdf-watermarked.zip</code>로 다운로드합니다.": "Results keep the original file name. With several files they download as <code>filefeather-pdf-watermarked.zip</code>."
+ "원본 파일 이름 그대로 저장합니다. 여러 개면 <code>imgfeather-pdf-watermarked.zip</code>로 다운로드합니다.": "Results keep the original file name. With several files they download as <code>imgfeather-pdf-watermarked.zip</code>."
 }

@@ -1,7 +1,7 @@
 {
  "PDF를 페이지 범위(1-3, 5)마다 또는 페이지마다 나누어 ZIP으로 다운로드합니다. 서버 업로드 없이 브라우저에서만 처리하며 가입·제한이 없습니다.": "Split a PDF by page ranges (1-3, 5) or page by page and download the parts as a ZIP. Nothing uploaded; everything runs in your browser, with no sign-up and no limits.",
- "PDF 나누기 — 페이지 범위별로 분리해 ZIP으로(무료) | FileFeather": "Split PDF — Separate by Page Ranges as a ZIP (Free) | FileFeather",
- "FileFeather — PDF 나누기": "FileFeather — Split PDF",
+ "PDF 나누기 — 페이지 범위별로 분리해 ZIP으로(무료) | ImgFeather": "Split PDF — Separate by Page Ranges as a ZIP (Free) | ImgFeather",
+ "ImgFeather — PDF 나누기": "ImgFeather — Split PDF",
  "페이지 범위는 어떻게 적나요?": "How do I write page ranges?",
  "쉼표로 구분해 1-3, 5, 8-10처럼 적습니다. 1-3은 하나의 파일(1~3페이지), 5는 5페이지 한 장짜리 파일, 8-10은 8~10페이지 파일이 됩니다. 범위를 비워 두면 페이지마다 하나의 파일로 나뉩니다.": "Separate them with commas, like 1-3, 5, 8-10. 1-3 becomes one file (pages 1–3), 5 becomes a one-page file with page 5 and 8-10 becomes a file with pages 8–10. Leave the range empty to get one file per page.",
  "나눈 파일 이름은 어떻게 되나요?": "What are the split files named?",
@@ -10,7 +10,7 @@
  "범위를 벗어난 페이지를 적으면?": "What if I write a page outside the range?",
  "PDF의 전체 페이지 수를 벗어난 번호는 무시합니다. 그래도 쓸 수 있는 범위가 하나도 없으면 페이지 수를 안내하는 오류가 나옵니다.": "Numbers beyond the PDF's page count are ignored. If no usable range is left, an error tells you how many pages the file has.",
  "한 번에 여러 PDF를 나눌 수 있나요?": "Can I split several PDFs at once?",
- "됩니다. 올린 PDF마다 각각 나누고, 모든 결과를 하나의 ZIP(filefeather-split.zip)으로 다운로드합니다.": "Yes. Every PDF you add is split separately, and all results download as one ZIP (filefeather-split.zip).",
+ "됩니다. 올린 PDF마다 각각 나누고, 모든 결과를 하나의 ZIP(imgfeather-split.zip)으로 다운로드합니다.": "Yes. Every PDF you add is split separately, and all results download as one ZIP (imgfeather-split.zip).",
  "PDF 나누기 — 페이지 범위마다 파일로 분리": "Split PDF — separate by page range",
  "{{e0}} › PDF 도구 › PDF 나누기": "{{e0}} › PDF tools › Split PDF",
  "하나의 PDF를 원하는 페이지 범위마다 별도의 PDF로 나눕니다. 범위를 비워 두면 페이지마다 하나씩 나뉩니다. 결과가 여러 개면 ZIP 하나로 다운로드합니다.": "Split one PDF into separate PDFs by the page ranges you want. Leave the range empty and every page becomes its own file. With several results they download as one ZIP.",
@@ -27,5 +27,5 @@
  "쉼표로 구분해 <code>1-3, 5, 8-10</code>처럼 적습니다. <code>1-3</code>은 하나의 파일(1~3페이지), <code>5</code>는 5페이지 한 장짜리 파일, <code>8-10</code>은 8~10페이지 파일이 됩니다. 범위를 비워 두면 페이지마다 하나의 파일로 나뉩니다.": "Separate them with commas, like <code>1-3, 5, 8-10</code>. <code>1-3</code> becomes one file (pages 1–3), <code>5</code> becomes a one-page file with page 5 and <code>8-10</code> becomes a file with pages 8–10. Leave the range empty to get one file per page.",
  "<code>보고서.pdf</code>를 1-3페이지와 4-5페이지로 나누면 <code>보고서-1-3.pdf</code>, <code>보고서-4-5.pdf</code>가 만들어집니다. 결과가 여러 개면 ZIP으로 다운로드합니다.": "Splitting <code>report.pdf</code> into pages 1-3 and 4-5 gives <code>report-1-3.pdf</code> and <code>report-4-5.pdf</code>. With several results they download as a ZIP.",
  "아니요. 나누기는 브라우저에 함께 둔 <b>pdf-lib</b>으로 기기 안에서만 실행됩니다. 파일이 네트워크로 나가지 않습니다.": "No. Splitting runs only on your device with <b>pdf-lib</b> served from this site. Files never go over the network.",
- "됩니다. 올린 PDF마다 각각 나누고, 모든 결과를 하나의 ZIP(<code>filefeather-split.zip</code>)으로 다운로드합니다.": "Yes. Every PDF you add is split separately, and all results download as one ZIP (<code>filefeather-split.zip</code>)."
+ "됩니다. 올린 PDF마다 각각 나누고, 모든 결과를 하나의 ZIP(<code>imgfeather-split.zip</code>)으로 다운로드합니다.": "Yes. Every PDF you add is split separately, and all results download as one ZIP (<code>imgfeather-split.zip</code>)."
 }

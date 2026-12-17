@@ -1,6 +1,6 @@
 1	Drag the area to keep in the PDF preview to trim the page margins. Pages are not redrawn as images, so the original vector and text quality is kept. Runs only in your browser.
-2	Crop PDF — Trim Margins by Dragging (Free) | FileFeather
-3	FileFeather — Crop PDF
+2	Crop PDF — Trim Margins by Dragging (Free) | ImgFeather
+3	ImgFeather — Crop PDF
 4	Previous page
 5	Next page
 6	PDF preview

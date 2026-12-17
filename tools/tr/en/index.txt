@@ -1,15 +1,15 @@
 1	Compress, crop and convert images, strip HEIC and EXIF, merge, organize, crop, compress, flatten, sign, redact, OCR and extract text from PDFs, and turn TXT/CSV into PDF — 29 tools in one place. Photos and PDFs are never sent to a server; everything runs in your own browser.
-2	FileFeather — 29 Image & PDF Tools · Free, No Upload
+2	ImgFeather — 29 Image & PDF Tools · Free, No Upload
 3	Compress, crop and convert images, and merge, organize, crop, flatten, sign or OCR PDFs — 29 tools. Batch ZIP, right in your browser, nothing uploaded.
-4	FileFeather — 29 image and PDF tools plus the submission pipeline
-5	FileFeather — 29 Image & PDF Tools
+4	ImgFeather — 29 image and PDF tools plus the submission pipeline
+5	ImgFeather — 29 Image & PDF Tools
 6	11 image tools, 17 PDF tools and the submission pipeline — 29 in one place. Batch ZIP, nothing uploaded.
 7	Category colors
 8	Are all the image and PDF tools free?
 9	Yes. All 29 tools — 11 image tools, 17 PDF tools and the submission pipeline — are free with no sign-up or install. No daily limits or file size caps.
 10	No. Images are processed with the browser's Canvas API and PDFs with pdf-lib, pdf.js and Tesseract.js served from this site. No code sends your files over the network, and passing files from the home screen to a tool uses only storage inside your browser (IndexedDB).
 11	Can I upload ZIP files?
-12	Yes. Drop a .zip in the upload box and the browser unpacks it and adds every file inside to the list (subfolders included, __MACOSX and hidden files excluded). When you download results as a ZIP, the original folder structure is kept and the ZIP name starts with filefeather-.
+12	Yes. Drop a .zip in the upload box and the browser unpacks it and adds every file inside to the list (subfolders included, __MACOSX and hidden files excluded). When you download results as a ZIP, the original folder structure is kept and the ZIP name starts with imgfeather-.
 13	Can I reorder PDF pages or trim the margins?
 14	Yes. In PDF organize &amp; extract you can drag thumbnails or use the arrow buttons to reorder, duplicate, delete and extract selected pages. In PDF crop, drag the margins in the preview and the original vector and text quality is kept.
 15	What if a submission asks for "under 200 KB and longest side under 1200 px"?
@@ -17,10 +17,10 @@
 17	Are photo location and camera details (EXIF) removed too?
 18	Yes, with the EXIF remover or the submission pipeline. Results are re-encoded through Canvas, so GPS coordinates, camera model, capture time and XMP metadata do not survive. For PDFs, the PDF metadata remover clears the title, author and XMP.
 19	What happens to result file names?
-20	Original names are kept; only the extension changes when the format changes (photo.jpg → photo.png, report.pdf → report.txt, memo.txt → memo.pdf). When there are several results you get one ZIP whose name starts with filefeather-.
+20	Original names are kept; only the extension changes when the format changes (photo.jpg → photo.png, report.pdf → report.txt, memo.txt → memo.pdf). When there are several results you get one ZIP whose name starts with imgfeather-.
 21	Why don't HEIC photos from my iPhone work?
 22	HEIC is Apple's own format and browsers cannot open it directly. Convert it to JPG or PNG in the HEIC converter first. On the iPhone, Settings &gt; Camera &gt; Formats &gt; "Most Compatible" makes new photos save as JPG.
-23	FileFeather
+23	ImgFeather
 24	A free tool collection that runs in your browser: image compression, resize, crop, format conversion, watermark, HEIC conversion, white background removal, EXIF removal, rotation and merging, plus PDF merge, page organizing, split, compress, rotate, delete, crop, watermark, page numbers, metadata removal, signing, redaction, flattening, OCR and text extraction, and photo↔PDF and TXT/CSV→PDF conversion.
 25	Image and PDF tools, <em>right</em> when you need them
 26	From compression, cropping and conversion to PDF organizing, cropping, flattening, signing and OCR. Photos and PDFs are never sent to a server — everything runs inside this browser.
@@ -42,7 +42,7 @@
 42	{{e0}}Add watermark
 43	{{e0}}Remove white background · stamp/signature
 44	{{e0}}Remove EXIF
-45	Why FileFeather
+45	Why ImgFeather
 46	Unlike other converters, your files never travel to a server
 47	ZIP · folder structure kept
 48	Upload ZIPs as they are &amp; keep the folder structure

@@ -296,7 +296,7 @@
       const canvas = I.makeCanvas(plan.w, plan.h);
       paint(canvas.getContext('2d'), plan, 1);
       const blob = await I.canvasToBlob(canvas, type, type === 'image/png' ? undefined : 0.92);
-      I.downloadBlob(blob, 'filefeather-merged.' + I.mimeExt(type));
+      I.downloadBlob(blob, 'imgfeather-merged.' + I.mimeExt(type));
       I.toast(t('merge.downloaded'));
     } catch (err) {
       I.toast(t('merge.error.build'), true);

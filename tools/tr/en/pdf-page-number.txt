@@ -1,6 +1,6 @@
 1	Add page numbers to every page of a PDF. Choose bottom or top, center or right, and the format 1, 1 / 10 or - 1 -. Runs only in your browser.
-2	Add PDF Page Numbers — Choose Position and Format (Free) | FileFeather
-3	FileFeather — Page numbers
+2	Add PDF Page Numbers — Choose Position and Format (Free) | ImgFeather
+3	ImgFeather — Page numbers
 4	In what order are page numbers added?
 5	The first page of the PDF is 1, then 2, 3 and so on. The total page count appears only in the 1 / 10 format.
 6	Can I change where the number goes?
@@ -8,7 +8,7 @@
 8	Can I use a Korean font for the numbers?
 9	Numbers only use digits and / and -, so the standard font (Helvetica) is enough. No separate font file is downloaded.
 10	No. Numbering runs only on your device with pdf-lib served from this site.
-11	Results keep the original file name. With several files they download as filefeather-pdf-numbered.zip.
+11	Results keep the original file name. With several files they download as imgfeather-pdf-numbered.zip.
 12	PDF page numbers — put numbers where you want, top or bottom
 13	{{e0}} › PDF tools › Page numbers
 14	Numbers every page of the PDF in order from 1. Choose the position (bottom or top, center or right) and the display format.
@@ -28,4 +28,4 @@
 28	The first page of the PDF is 1, then 2, 3 and so on. The total page count appears only in the <code>1 / 10</code> format.
 29	Numbers only use digits and <code>/</code> and <code>-</code>, so the standard font (Helvetica) is enough. No separate font file is downloaded.
 30	No. Numbering runs only on your device with <b>pdf-lib</b> served from this site.
-31	Results keep the original file name. With several files they download as <code>filefeather-pdf-numbered.zip</code>.
+31	Results keep the original file name. With several files they download as <code>imgfeather-pdf-numbered.zip</code>.

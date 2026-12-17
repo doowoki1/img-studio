@@ -1,8 +1,8 @@
 {
  "리사이즈 → 목표 용량 압축(100KB·200KB·500KB·1MB) → EXIF 메타데이터 자동 제거를 한 화면에서. 관공서·이력서·스마트스토어 프리셋, ZIP 통째 일괄 처리와 폴더 구조 유지 ZIP 출력, 처리 전후 파일 크기와 메타데이터 상태 표시. 사진은 서버로 전송되지 않습니다.": "Resize → compress to a target (100KB·200KB·500KB·1MB) → strip EXIF metadata, all on one screen. Presets for government forms, résumés and Smart Store listings, whole-ZIP batch processing with the folder structure kept, and file sizes and metadata status before and after. Photos are never sent to a server.",
- "제출용 파이프라인 — 리사이즈·압축·EXIF 제거 | FileFeather": "Submission Pipeline — Resize · Compress · Remove EXIF | FileFeather",
+ "제출용 파이프라인 — 리사이즈·압축·EXIF 제거 | ImgFeather": "Submission Pipeline — Resize · Compress · Remove EXIF | ImgFeather",
  "리사이즈 → 목표 용량 압축 → EXIF 제거를 한 흐름으로. 200KB·1200px 같은 제출 규격에 맞춰 여러 장을 한 번에.": "Resize → compress to target → remove EXIF in one flow. Meet rules like 200KB and 1200 px for many photos at once.",
- "FileFeather — 제출용 파이프라인": "FileFeather — Submission pipeline",
+ "ImgFeather — 제출용 파이프라인": "ImgFeather — Submission pipeline",
  "200KB·1200px 규격에 맞춰 리사이즈·압축·EXIF 제거를 한 번에 처리합니다.": "Resize, compress and remove EXIF in one pass to meet a 200KB · 1200 px rule.",
  "목적별 프리셋": "Presets by purpose",
  "긴 변 프리셋": "Longest side presets",

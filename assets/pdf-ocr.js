@@ -1,4 +1,4 @@
-/* FileFeather — OCR 문자 인식 (로컬 tesseract.js · 한국어/영어 · 검색 가능한 PDF) */
+/* ImgFeather — OCR 문자 인식 (로컬 tesseract.js · 한국어/영어 · 검색 가능한 PDF) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -80,7 +80,7 @@
       doc.registerFontkit(window.fontkit);
       font = await doc.embedFont(await loadFontBytes(), { subset: false });
     } catch (e) {
-      console.warn('FileFeather OCR font fallback', e);
+      console.warn('ImgFeather OCR font fallback', e);
       font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
     }
     for (let i = 0; i < pages.length; i++) {
@@ -127,7 +127,7 @@
     acceptPdf: true,
     acceptImages: true,
     sortable: true,
-    zipName: 'filefeather-ocr.zip',
+    zipName: 'imgfeather-ocr.zip',
     onChange: function (queue) {
       if (queue.busy) return;
       previews = [];

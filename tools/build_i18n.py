@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FileFeather 다국어 정적 페이지 빌드.
+"""ImgFeather 다국어 정적 페이지 빌드.
 
 한국어 HTML(원본)을 번역 메모리(i18n/<lang>/*.json)로 en/·ja/ 페이지에 그대로 만들어 낸다.
 - 텍스트 단위: 위치 기반 innerHTML 치환({{eN}} 토큰은 원본 마크업으로 복원)
@@ -224,7 +224,7 @@ def static_dictionary(tm):
 
 
 def write_i18n_static(strings, tms):
-    lines = ['/* FileFeather — 공용 UI 문구 번역(data-i18n). tools/build_i18n.py 가 만든다. */',
+    lines = ['/* ImgFeather — 공용 UI 문구 번역(data-i18n). tools/build_i18n.py 가 만든다. */',
              '(function () {', '  window.IMF_STATIC = {', ]
     for lang in ['ko', 'en', 'ja']:
         lines.append("    %s: {" % lang)

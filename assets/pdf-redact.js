@@ -1,4 +1,4 @@
-/* FileFeather — PDF 개인정보 가리기 (검은 박스로 가리고 이미지 PDF로 평탄화) */
+/* ImgFeather — PDF 개인정보 가리기 (검은 박스로 가리고 이미지 PDF로 평탄화) */
 (function () {
   'use strict';
   const I = window.IMF;
@@ -193,7 +193,7 @@
     acceptPdf: true,
     acceptImages: false,
     sortable: true,
-    zipName: 'filefeather-pdf-redacted.zip',
+    zipName: 'imgfeather-pdf-redacted.zip',
     onChange: function () { renderPreview(); },
     process: async function (item) {
       if (!totalBoxes()) throw new Error(t('pdftool.redact.need'));

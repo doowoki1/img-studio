@@ -1,6 +1,6 @@
 {
-  "name": "FileFeather — 이미지·PDF 도구 29종",
-  "short_name": "FileFeather",
+  "name": "ImgFeather — 이미지·PDF 도구 29종",
+  "short_name": "ImgFeather",
   "description": "이미지 압축·변환·자르기부터 PDF 합치기·평면화·서명·OCR까지. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.",
   "start_url": "./",
   "scope": "./",

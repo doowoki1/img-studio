@@ -1,7 +1,7 @@
 {
  "PDF의 모든 페이지를 썸네일로 보고 끌어서 순서를 바꾸고, 복제·삭제하고 선택한 페이지만 새 PDF로 추출합니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "See every page of a PDF as a thumbnail, drag to reorder, duplicate or delete pages, and extract just the pages you select into a new PDF. Nothing uploaded; everything runs in your browser.",
- "PDF 페이지 정리·추출 — 순서 변경·복제·삭제·추출(무료) | FileFeather": "Organize & Extract PDF Pages — Reorder, Duplicate, Delete, Extract (Free) | FileFeather",
- "FileFeather — PDF 페이지 정리·추출": "FileFeather — Organize & extract PDF pages",
+ "PDF 페이지 정리·추출 — 순서 변경·복제·삭제·추출(무료) | ImgFeather": "Organize & Extract PDF Pages — Reorder, Duplicate, Delete, Extract (Free) | ImgFeather",
+ "ImgFeather — PDF 페이지 정리·추출": "ImgFeather — Organize & extract PDF pages",
  "페이지 카드를 다른 카드 위로 끌어다 놓으면 그 자리로 옮겨집니다. 카드 아래 ← · → 버튼은 한 칸씩, ↑ · ↓ 버튼은 한 줄씩 옮깁니다. 모바일에서는 버튼으로 옮기면 됩니다.": "Drag a page card onto another card and it moves into that place. The ← · → buttons under a card move it one place, the ↑ · ↓ buttons move it one row. On mobile, use the buttons.",
  "페이지를 복제하거나 지우면 원본이 바뀌나요?": "Does duplicating or deleting a page change the original?",
  "아니요. 원본 PDF 파일은 그대로 두고, 브라우저 안에서 새 PDF를 만들어 저장합니다. 삭제한 페이지는 결과에서만 빠집니다.": "No. The original PDF file is left as it is; a new PDF is built inside the browser and saved. Deleted pages are only missing from the result.",

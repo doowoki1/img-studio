@@ -1,6 +1,6 @@
 1	Drag over the parts to hide in the PDF preview, cover them with black boxes, and flatten the pages into images so the hidden content cannot be restored or searched. Nothing uploaded; everything runs in your browser.
-2	Redact a PDF — Black Boxes and Flattening (Free) | FileFeather
-3	FileFeather — Redact
+2	Redact a PDF — Black Boxes and Flattening (Free) | ImgFeather
+3	ImgFeather — Redact
 4	Can the hidden content really not be restored?
 5	Right. The result PDF is drawn from scratch with every page turned into an image and the boxes painted black. The original text is not inside it, so selecting, searching or copying cannot pull out what was hidden.
 6	Can I draw several boxes?

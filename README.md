@@ -1,4 +1,4 @@
-# FileFeather
+# ImgFeather
 
 > 2026-12-17: 다국어(ko·en·ja) 정적 페이지, 언어 전환, 연락 폼, 드롭존 접근성 개편 반영.
 > 빌드: `python3 tools/tm_extract.py && python3 tools/merge_tr.py && python3 tools/build_i18n.py`
@@ -15,7 +15,7 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 
 - 라이브: https://imgfeather.com/
 - 정적 사이트(GitHub Pages, `main` 브랜치 `/`) — 빌드 과정 없음
-- 결과 파일 이름은 **원본 파일 이름 그대로**(형식이 바뀔 때만 확장자 교체), 결과 ZIP은 `filefeather-*.zip`
+- 결과 파일 이름은 **원본 파일 이름 그대로**(형식이 바뀔 때만 확장자 교체), 결과 ZIP은 `imgfeather-*.zip`
 
 ## 페이지
 
@@ -23,7 +23,7 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 
 | 파일 | 기능 |
 | --- | --- |
-| `index.html` | 컴팩트 히어로 아래 **FileFeather만의 강점** 카드 4종, **이미지 도구**·**PDF 도구** 섹션별 29개 컬러 아이콘 카드 그리드(탭 없음). 상단 메뉴는 컬러 아이콘이 붙은 `이미지 도구 ▾` · `PDF 도구 ▾` 드롭다운. 사진을 먼저 올려 도구로 넘기는 빠른 업로드와, 최하단의 제출용 파이프라인 안내 포함 |
+| `index.html` | 컴팩트 히어로 아래 **ImgFeather만의 강점** 카드 4종, **이미지 도구**·**PDF 도구** 섹션별 29개 컬러 아이콘 카드 그리드(탭 없음). 상단 메뉴는 컬러 아이콘이 붙은 `이미지 도구 ▾` · `PDF 도구 ▾` 드롭다운. 사진을 먼저 올려 도구로 넘기는 빠른 업로드와, 최하단의 제출용 파이프라인 안내 포함 |
 
 ### 이미지 도구 (11)
 
@@ -46,8 +46,8 @@ ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.j
 | 파일 | 기능 |
 | --- | --- |
 | `pdf-organize.html` | PDF 페이지 정리·추출 — 썸네일 그리드에서 끌기/←→↑↓로 순서 변경, 복제·삭제, 선택 페이지 추출(`원본이름-추출.pdf`), pdf-lib + pdf.js |
-| `pdf-merge.html` | PDF 합치기 — 순서 바꾸기(↑↓·A→Z·Z→A), ZIP 입력, 결과 `filefeather-merged.pdf` |
-| `pdf-split.html` | PDF 나누기 — 페이지 범위(`1-3, 5`)마다 또는 페이지마다 분리, ZIP(`filefeather-split.zip`) |
+| `pdf-merge.html` | PDF 합치기 — 순서 바꾸기(↑↓·A→Z·Z→A), ZIP 입력, 결과 `imgfeather-merged.pdf` |
+| `pdf-split.html` | PDF 나누기 — 페이지 범위(`1-3, 5`)마다 또는 페이지마다 분리, ZIP(`imgfeather-split.zip`) |
 | `pdf-compress.html` | PDF 압축 — 목표 용량(100KB~5MB)에 맞춰 다시 저장 또는 페이지 이미지 재렌더로 이진 탐색 |
 | `pdf-rotate.html` | PDF 회전 — 모든 페이지를 90°·180°·270° |
 | `pdf-delete.html` | 페이지 삭제 — `2, 4-6`처럼 입력한 페이지 제거 |

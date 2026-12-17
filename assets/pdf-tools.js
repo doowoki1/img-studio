@@ -1,4 +1,4 @@
-/* FileFeather — PDF 도구 공통 도우미 (로컬 pdf-lib · pdf.js · fflate 사용)
+/* ImgFeather — PDF 도구 공통 도우미 (로컬 pdf-lib · pdf.js · fflate 사용)
    파일은 브라우저 안에서만 처리하고, 결과 파일 이름은 원본 이름을 유지한다(형식이 바뀔 때만 확장자 교체). */
 (function () {
   'use strict';
@@ -148,7 +148,7 @@
     }
     const entries = uniqueResults(list).map(function (r) { return { name: r.name, blob: r.blob }; });
     const zipBlob = await I.buildZip(entries);
-    I.downloadBlob(zipBlob, zipName || 'filefeather-files.zip');
+    I.downloadBlob(zipBlob, zipName || 'imgfeather-files.zip');
   }
 
   function guessMime(name) {
@@ -351,7 +351,7 @@
           try {
             const entries = uniqueResults(item.results).map(function (r) { return { name: r.name, blob: r.blob }; });
             const zipBlob = await I.buildZip(entries);
-            I.downloadBlob(zipBlob, 'filefeather-' + safeBase(item.name) + '.zip');
+            I.downloadBlob(zipBlob, 'imgfeather-' + safeBase(item.name) + '.zip');
           } catch (e) {
             I.toast(t('common.zip.failedDetail', { error: e && e.message ? e.message : e }), true);
           }
@@ -484,7 +484,7 @@
       try {
         const entries = uniqueResults(results).map(function (r) { return { name: r.name, blob: r.blob }; });
         const zipBlob = await I.buildZip(entries);
-        I.downloadBlob(zipBlob, opts.zipName || 'filefeather-files.zip');
+        I.downloadBlob(zipBlob, opts.zipName || 'imgfeather-files.zip');
         I.toast(t('common.zip.created'));
       } catch (e) {
         I.toast(t('common.zip.failedDetail', { error: e && e.message ? e.message : e }), true);

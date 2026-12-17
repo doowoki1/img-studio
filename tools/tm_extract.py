@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FileFeather 번역 메모리 관리.
+"""ImgFeather 번역 메모리 관리.
 
 - 각 번역 단위(문자열)를 처음 나온 페이지에 배정해 i18n/<lang>/<page>.json 초안을 만든다.
 - 한 번 번역한 문자열은 다른 페이지에서도 재사용된다(전역 사전).

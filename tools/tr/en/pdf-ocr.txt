@@ -1,6 +1,6 @@
 1	Recognize Korean and English text in scanned PDFs and photos (JPG·PNG·WebP) and save it as text (txt) or a searchable PDF. The recognition engine and language data are loaded from this site and files are never sent to a server.
-2	OCR Text Recognition — Extract Korean & English from Scans (Free) | FileFeather
-3	FileFeather — OCR
+2	OCR Text Recognition — Extract Korean & English from Scans (Free) | ImgFeather
+3	ImgFeather — OCR
 4	OCR results appear here.
 5	Does it recognize Korean?
 6	Yes. Choose Korean + English, Korean only or English only. Korean recognition works best on sharp, straight scans.
