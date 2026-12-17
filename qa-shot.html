@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>FileFeather shot</title>
+<style>
+  html, body { margin: 0; background: #eef2f7; }
+  iframe { display: block; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<script>
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || 'index.html';
+  var w = parseInt(q.get('w') || '1280', 10);
+  var h = parseInt(q.get('h') || (w < 500 ? '844' : '900'), 10);
+  var fr = document.createElement('iframe');
+  fr.width = w; fr.height = h;
+  fr.src = '/img-studio/' + p + '?shot=' + Date.now();
+  document.body.appendChild(fr);
+  document.title = 'SHOT ' + p + ' ' + w;
+</script>
+</body>
+</html>
