@@ -20,7 +20,7 @@ ROOT = U.ROOT
 SITE = 'https://doowoki1.github.io/img-studio'
 PAGES = U.KO_PAGES
 LANGS = ['en', 'ja']
-VER = '20'
+VER = '21'
 
 
 def load_tm(lang):
