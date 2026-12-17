@@ -2531,9 +2531,12 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 @media (max-width: 480px) {
   .lg-full { display: none; }
   .lg-short { display: inline; }
-  .nav-bar { gap: 4px; padding: 7px 10px; }
-  .brand { font-size: 15px; gap: 6px; }
-  .nav-dd-btn { padding: 6px 7px; font-size: 12px; }
-  .lang-switch { margin-left: 0; padding-left: 3px; }
-  .lang-switch .lang-link { min-width: 26px; min-height: 30px; padding: 3px 4px; font-size: 11.5px; }
+  .nav-bar { gap: 3px; padding: 6px 8px; }
+  .brand { font-size: 14.5px; gap: 5px; }
+  .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
+  .nav-links { gap: 2px; }
+  .nav-dd-btn { padding: 5px 6px; font-size: 11.5px; }
+  .nav-dd-btn .caret { font-size: 9px; }
+  .lang-switch { margin-left: 0; padding-left: 2px; }
+  .lang-switch .lang-link { min-width: 23px; min-height: 28px; padding: 2px 3px; font-size: 11px; }
 }

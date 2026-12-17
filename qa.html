@@ -58,7 +58,7 @@
   (async function () {
     for (var p = 0; p < pages.length; p++) {
       for (var w = 0; w < widths.length; w++) {
-        await load(base + pages[p], widths[w]);
+        await load(base + pages[p] + '?qa=' + Date.now(), widths[w]);
         out.push(pages[p] + '  ' + measure(widths[w], ''));
         document.getElementById('out').textContent = out.join('\n') + '\n…';
       }
