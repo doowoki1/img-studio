@@ -1,6 +1,6 @@
 {
- "PDF의 제목·작성자·주제·키워드·생성 프로그램·작성 시각과 XMP 메타데이터를 지웁니다. 결과를 다시 열어 남은 흔적 0건인지 확인합니다. 브라우저에서만 처리합니다.": "Erase a PDF's title, author, subject, keywords, producing application, creation dates and XMP metadata. The result is reopened to confirm zero traces remain. Runs only in your browser.",
- "PDF 메타데이터 제거 — 제목·작성자 등 문서 정보 삭제(무료) | ImgFeather": "Remove PDF Metadata — Delete Title, Author and Document Info (Free) | ImgFeather",
+ "PDF의 제목·작성자·키워드·생성 프로그램과 XMP를 지우고, 결과를 다시 열어 남은 흔적 0건을 확인합니다.": "Erase title, author, keywords, producer and XMP data, then reopen the result to confirm 0 remains.",
+ "PDF 메타데이터 삭제 — 문서 정보 제거 | ImgFeather": "Remove PDF Metadata | ImgFeather",
  "ImgFeather — PDF 메타데이터 제거": "ImgFeather — Remove PDF metadata",
  "PDF 메타데이터에는 무엇이 들어 있나요?": "What is in PDF metadata?",
  "제목, 작성자, 주제, 키워드, 만든 프로그램, 작성·수정 시각 같은 문서 정보(Info 사전)와 XMP 메타데이터가 들어 있을 수 있습니다. 이 도구는 두 곳의 흔적을 모두 지웁니다.": "A PDF may carry document info such as title, author, subject, keywords, producing application and creation and modification dates (the Info dictionary), plus XMP metadata. This tool clears both.",
@@ -23,5 +23,6 @@
  "결과 목록에서 제거한 항목 수와 <b>남은 흔적 0건</b> 여부를 확인합니다.": "Check the number of removed items and whether <b>0 traces remain</b> in the result list.",
  "자주 묻는 질문 — PDF 메타데이터 제거": "FAQ — remove PDF metadata",
  "아니요. 메타데이터 제거는 브라우저에 함께 둔 <b>pdf-lib</b>으로 기기 안에서만 실행됩니다.": "No. Metadata removal runs only on your device with <b>pdf-lib</b> served from this site.",
- "됩니다. 올린 PDF마다 메타데이터를 지우고 결과가 여러 개면 <code>imgfeather-pdf-clean.zip</code>로 다운로드합니다.": "Yes. Metadata is cleared from every PDF you add, and with several results they download as <code>imgfeather-pdf-clean.zip</code>."
+ "됩니다. 올린 PDF마다 메타데이터를 지우고 결과가 여러 개면 <code>imgfeather-pdf-clean.zip</code>로 다운로드합니다.": "Yes. Metadata is cleared from every PDF you add, and with several results they download as <code>imgfeather-pdf-clean.zip</code>.",
+ "PDF의 제목·작성자·주제·키워드·생성 프로그램·작성 시각과 XMP 메타데이터를 지웁니다. 결과를 다시 열어 남은 흔적 0건인지 확인합니다. 브라우저에서만 처리합니다.": "Erase a PDF's title, author, subject, keywords, producing application, creation dates and XMP metadata. The result is reopened to confirm zero traces remain. Runs only in your browser."
 }

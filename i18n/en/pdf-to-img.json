@@ -1,7 +1,6 @@
 {
- "PDF의 페이지를 JPG·PNG·WebP로 꺼냅니다. 페이지를 골라 한 장씩 또는 ZIP으로 한 번에 다운로드하세요. PDF는 외부로 전송되지 않고 브라우저 안에서만 열립니다.": "Pull the pages of a PDF out as JPG·PNG·WebP. Choose pages and download them one by one or all at once as a ZIP. The PDF is never sent anywhere and is opened only inside your browser.",
- "PDF → 이미지 변환 — PDF 페이지를 JPG로 | ImgFeather": "PDF to Image — Turn PDF Pages into JPG | ImgFeather",
- "PDF 페이지를 JPG·PNG·WebP로 추출. 페이지 선택(1-3, 5), 1x·2x 배율, ZIP 일괄 저장.": "Export PDF pages as JPG·PNG·WebP. Page selection (1-3, 5), 1x·2x scale, save all as a ZIP.",
+ "PDF 페이지를 JPG·PNG·WebP로 꺼냅니다. 한 장씩 또는 ZIP으로 한 번에 받습니다. 서버 전송 없음.": "Export PDF pages as JPG, PNG or WebP, one by one or all at once as a ZIP, with no upload.",
+ "PDF → JPG 변환 — 페이지를 이미지로 | ImgFeather": "PDF to JPG — Pages as Images | ImgFeather",
  "ImgFeather — PDF → 이미지": "ImgFeather — PDF → image",
  "페이지 범위": "Page range",
  "예: 1-3, 5": "e.g. 1-3, 5",
@@ -37,5 +36,6 @@
  "페이지 카드의 체크로 고르거나, <b>1-3, 5</b>처럼 범위를 입력해 <b>적용</b>을 누릅니다.": "Pick pages with the checkboxes on the page cards, or type a range like <b>1-3, 5</b> and press <b>Apply</b>.",
  "출력 형식(<b>JPG·PNG·WebP</b>)과 해상도 배율(<b>1x·2x</b>)을 정합니다.": "Choose the output format (<b>JPG·PNG·WebP</b>) and the scale (<b>1x·2x</b>).",
  "한 페이지만 필요하면 카드의 <b>저장</b>, 여러 페이지는 <b>ZIP으로 모두 다운로드</b>를 누릅니다.": "For a single page press <b>Save</b> on its card; for several pages press <b>Download all as ZIP</b>.",
- "자주 묻는 질문 — PDF → 이미지": "FAQ — PDF → image"
+ "자주 묻는 질문 — PDF → 이미지": "FAQ — PDF → image",
+ "PDF의 페이지를 JPG·PNG·WebP로 꺼냅니다. 페이지를 골라 한 장씩 또는 ZIP으로 한 번에 다운로드하세요. PDF는 외부로 전송되지 않고 브라우저 안에서만 열립니다.": "Pull the pages of a PDF out as JPG·PNG·WebP. Choose pages and download them one by one or all at once as a ZIP. The PDF is never sent anywhere and is opened only inside your browser."
 }

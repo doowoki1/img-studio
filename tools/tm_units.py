@@ -10,7 +10,10 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KO_PAGES = [f for f in sorted(os.listdir(ROOT)) if f.endswith('.html') and f != '404.html']
+# 검색엔진 소유확인 파일(google*.html·naver*.html)은 페이지가 아니므로 번역·사이트맵 대상에서 뺀다.
+KO_PAGES = [f for f in sorted(os.listdir(ROOT))
+            if f.endswith('.html') and f != '404.html'
+            and not f.startswith(('google', 'naver'))]
 HANGUL = re.compile(r'[\uac00-\ud7a3]')
 
 SAFE_INLINE = {'b', 'strong', 'em', 'i', 'code', 'br', 'small', 'sup', 'u', 'mark', 'kbd', 'abbr', 'span', 's', 'wbr'}

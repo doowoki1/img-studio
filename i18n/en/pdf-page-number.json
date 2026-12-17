@@ -1,6 +1,6 @@
 {
- "PDF 모든 페이지에 페이지 번호를 넣습니다. 아래·위, 가운데·오른쪽 위치와 1 / 1 / 10 / - 1 - 형식을 고릅니다. 브라우저에서만 처리합니다.": "Add page numbers to every page of a PDF. Choose bottom or top, center or right, and the format 1, 1 / 10 or - 1 -. Runs only in your browser.",
- "PDF 페이지 번호 넣기 — 위치·형식 선택(무료) | ImgFeather": "Add PDF Page Numbers — Choose Position and Format (Free) | ImgFeather",
+ "모든 페이지에 페이지 번호를 넣습니다. 아래·위, 가운데·오른쪽 위치와 1, 1/10, - 1 - 형식을 고릅니다.": "Stamp page numbers on every page. Pick top or bottom, center or right, and 1, 1/10 or - 1 - format.",
+ "PDF 페이지 번호 — 위치·형식 선택 | ImgFeather": "Add PDF Page Numbers | ImgFeather",
  "ImgFeather — 페이지 번호": "ImgFeather — Page numbers",
  "페이지 번호는 어떤 순서로 붙나요?": "In what order are page numbers added?",
  "PDF의 첫 페이지가 1이고, 그다음부터 2, 3… 순서대로 붙습니다. 전체 페이지 수는 1 / 10 형식에만 표시됩니다.": "The first page of the PDF is 1, then 2, 3 and so on. The total page count appears only in the 1 / 10 format.",
@@ -29,5 +29,6 @@
  "PDF의 첫 페이지가 1이고, 그다음부터 2, 3… 순서대로 붙습니다. 전체 페이지 수는 <code>1 / 10</code> 형식에만 표시됩니다.": "The first page of the PDF is 1, then 2, 3 and so on. The total page count appears only in the <code>1 / 10</code> format.",
  "번호는 숫자와 <code>/</code>, <code>-</code>만 쓰므로 표준 글꼴(Helvetica)로 충분합니다. 별도 글꼴 파일을 내려받지 않습니다.": "Numbers only use digits and <code>/</code> and <code>-</code>, so the standard font (Helvetica) is enough. No separate font file is downloaded.",
  "아니요. 번호 넣기는 브라우저에 함께 둔 <b>pdf-lib</b>으로 기기 안에서만 실행됩니다.": "No. Numbering runs only on your device with <b>pdf-lib</b> served from this site.",
- "원본 파일 이름 그대로 저장합니다. 여러 개면 <code>imgfeather-pdf-numbered.zip</code>로 다운로드합니다.": "Results keep the original file name. With several files they download as <code>imgfeather-pdf-numbered.zip</code>."
+ "원본 파일 이름 그대로 저장합니다. 여러 개면 <code>imgfeather-pdf-numbered.zip</code>로 다운로드합니다.": "Results keep the original file name. With several files they download as <code>imgfeather-pdf-numbered.zip</code>.",
+ "PDF 모든 페이지에 페이지 번호를 넣습니다. 아래·위, 가운데·오른쪽 위치와 1 / 1 / 10 / - 1 - 형식을 고릅니다. 브라우저에서만 처리합니다.": "Add page numbers to every page of a PDF. Choose bottom or top, center or right, and the format 1, 1 / 10 or - 1 -. Runs only in your browser."
 }

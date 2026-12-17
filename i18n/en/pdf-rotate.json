@@ -1,6 +1,6 @@
 {
- "PDF의 모든 페이지를 90°·180°·270° 회전합니다. 여러 PDF를 한 번에 처리하고 ZIP으로 다운로드합니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Rotate every page of a PDF by 90°·180°·270°. Process several PDFs at once and download them as a ZIP. Nothing uploaded; everything runs in your browser.",
- "PDF 회전 — 90°·180°·270° 돌리기(무료) | ImgFeather": "Rotate PDF — Turn Pages 90°·180°·270° (Free) | ImgFeather",
+ "모든 페이지를 90°·180°·270° 회전합니다. 여러 PDF를 한 번에 처리해 ZIP으로 내려받습니다.": "Turn every page 90°, 180° or 270°. Process several PDFs at once and download them as one ZIP.",
+ "PDF 회전 — 90°·180°·270° | ImgFeather": "Rotate PDF 90°·180°·270° | ImgFeather",
  "ImgFeather — PDF 회전": "ImgFeather — Rotate PDF",
  "모든 페이지를 한 번에 돌리나요?": "Does it rotate every page at once?",
  "네. 이 도구는 PDF의 모든 페이지에 같은 각도를 적용합니다. 특정 페이지만 돌리려면 해당 페이지만 떼어 낸 뒤 회전해 다시 합치는 방법을 씁니다.": "Yes. This tool applies the same angle to every page of the PDF. To rotate only certain pages, extract those pages, rotate them and merge them back.",
@@ -24,5 +24,6 @@
  "<b>실행하고 다운로드</b>를 누르면 모든 페이지가 그 각도로 회전합니다.": "Press <b>Run and download</b> and every page is rotated by that angle.",
  "자주 묻는 질문 — PDF 회전": "FAQ — rotate PDF",
  "아니요. 회전은 브라우저에 함께 둔 <b>pdf-lib</b>으로 기기 안에서만 실행됩니다.": "No. Rotation runs only on your device with <b>pdf-lib</b> served from this site.",
- "됩니다. 올린 PDF마다 모두 같은 각도로 돌리고, 결과가 여러 개면 <code>imgfeather-pdf-rotated.zip</code>로 다운로드합니다.": "Yes. Every PDF you add is rotated by the same angle, and with several results they download as <code>imgfeather-pdf-rotated.zip</code>."
+ "됩니다. 올린 PDF마다 모두 같은 각도로 돌리고, 결과가 여러 개면 <code>imgfeather-pdf-rotated.zip</code>로 다운로드합니다.": "Yes. Every PDF you add is rotated by the same angle, and with several results they download as <code>imgfeather-pdf-rotated.zip</code>.",
+ "PDF의 모든 페이지를 90°·180°·270° 회전합니다. 여러 PDF를 한 번에 처리하고 ZIP으로 다운로드합니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Rotate every page of a PDF by 90°·180°·270°. Process several PDFs at once and download them as a ZIP. Nothing uploaded; everything runs in your browser."
 }

@@ -1,9 +1,7 @@
 {
- "스캔한 문서·도장·서명 사진의 흰 배경을 투명(PNG 알파 0)으로 지웁니다. 허용 오차와 경계 부드럽게(페더링) 조절, 빨간 도장·검정 서명 강조, 체커보드 실시간 미리보기, 여러 장과 ZIP 일괄 처리. 사진은 서버로 전송되지 않습니다.": "Erase the white background of a scanned document, stamp or signature photo to transparent (PNG alpha 0). Adjust the tolerance and edge softness (feathering), boost red stamps and black signatures, check a live checkerboard preview, and batch several photos and ZIPs. Photos are never sent to a server.",
- "흰 배경 제거 — 도장·서명 투명 PNG | ImgFeather": "Remove White Background — Stamps & Signatures to PNG | ImgFeather",
- "흰 배경을 투명으로 지우고 도장·서명만 남깁니다. 오차·페더링 조절과 실시간 미리보기.": "Erase the white background to transparent and keep just the stamp or signature. Tolerance, feathering and a live preview.",
+ "스캔한 도장·서명의 흰 배경을 투명 PNG로 지웁니다. 허용 오차·페더링 조절, 여러 장 ZIP 일괄 처리.": "Erase the white background from scanned stamps and signatures into a transparent PNG. Batch ZIP.",
+ "흰 배경 제거 — 도장·서명 투명 PNG | ImgFeather": "Remove White Background — PNG | ImgFeather",
  "ImgFeather — 흰 배경 제거": "ImgFeather — Remove white background",
- "흰색 배경을 알파 0으로 지워 투명 PNG로 저장합니다.": "Erases the white background to alpha 0 and saves a transparent PNG.",
  "흰 배경을 지운 결과 미리보기": "Preview of the result with the white background removed",
  "도장이나 서명의 흰 배경만 지울 수 있나요?": "Can I remove only the white background of a stamp or signature?",
  "허용 오차와 경계 부드럽게를 조절하면 도장·서명의 가장자리를 남기고 흰 배경만 투명으로 지울 수 있습니다. 테두리와 이어진 흰색만 지우는 옵션도 있습니다.": "By adjusting the tolerance and edge softness you can keep the edges of the stamp or signature and clear only the white background. There is also an option that removes only the white connected to the border.",
@@ -40,5 +38,6 @@
  "결과 PNG를 한글·워드에 넣으면 흰 사각형이 생기나요?": "Will a white rectangle appear when I place the PNG in Hangul or Word?",
  "생기지 않습니다. 배경 픽셀의 알파 값을 0으로 만들어 완전히 투명하게 저장하기 때문입니다. 투명을 지원하지 않는 프로그램(일부 구버전 워드 등)에서는 흰색으로 보일 수 있습니다.": "No. Background pixels are set to alpha 0 and saved fully transparent. Programs that do not support transparency (some older versions of Word) may still show white.",
  "여러 장을 한 번에 처리할 수 있나요?": "Can I process several at once?",
- "여러 장을 올리거나 ZIP으로 묶어 올리면 목록 전체에 같은 설정을 적용합니다. 결과는 한 장씩 또는 <b>ZIP으로 모두 다운로드</b>로 한 번에 다운로드할 수 있습니다.": "Add several photos or a ZIP and the same settings apply to the whole list. Download the results one by one, or all at once with <b>Download all as ZIP</b>."
+ "여러 장을 올리거나 ZIP으로 묶어 올리면 목록 전체에 같은 설정을 적용합니다. 결과는 한 장씩 또는 <b>ZIP으로 모두 다운로드</b>로 한 번에 다운로드할 수 있습니다.": "Add several photos or a ZIP and the same settings apply to the whole list. Download the results one by one, or all at once with <b>Download all as ZIP</b>.",
+ "스캔한 문서·도장·서명 사진의 흰 배경을 투명(PNG 알파 0)으로 지웁니다. 허용 오차와 경계 부드럽게(페더링) 조절, 빨간 도장·검정 서명 강조, 체커보드 실시간 미리보기, 여러 장과 ZIP 일괄 처리. 사진은 서버로 전송되지 않습니다.": "Erase the white background of a scanned document, stamp or signature photo to transparent (PNG alpha 0). Adjust the tolerance and edge softness (feathering), boost red stamps and black signatures, check a live checkerboard preview, and batch several photos and ZIPs. Photos are never sent to a server."
 }

@@ -1,7 +1,6 @@
 {
- "마우스나 손가락으로 드래그해 사진을 원하는 부분만 잘라냅니다. 1:1, 4:3, 16:9 비율 프리셋과 90° 회전, 여러 장을 올리면 한 장씩 이어서 자르기. 설치 없이 브라우저에서 바로.": "Crop just the part you want by dragging with a mouse or a finger. 1:1, 4:3 and 16:9 ratio presets, 90° rotation, and with several photos you crop them one after another. Right in your browser, no install.",
- "이미지 자르기 — 사진 크롭 | ImgFeather": "Crop Image — Photo Cropper | ImgFeather",
- "드래그로 원하는 부분만 자르고 1:1·4:3·16:9 비율로 맞추세요. 여러 장은 한 장씩 이어서 자릅니다.": "Drag to keep just the part you want, with 1:1·4:3·16:9 ratios. With several photos, crop them one after another.",
+ "드래그해 원하는 부분만 잘라냅니다. 1:1·4:3·16:9 비율, 90° 회전, 여러 장 이어서. 브라우저에서 바로.": "Drag to crop the part you want. Ratio presets, 90° rotation, one photo after another in the browser.",
+ "이미지 자르기 — 1:1·4:3·16:9 크롭 | ImgFeather": "Crop Images — 1:1·4:3·16:9 | ImgFeather",
  "ImgFeather — 이미지 자르기": "ImgFeather — Crop image",
  "자를 이미지 선택": "Choose the image to crop",
  "자르기 작업 영역": "Crop workspace",
@@ -45,5 +44,6 @@
  "<b>잘라내고 다운로드</b>를 누르면 원본 해상도로 잘라 다운로드하고, 다음 사진이 자동으로 열립니다. 건너뛰기·이전·다음으로 이동하고, 완료한 사진은 <b>ZIP으로 다운로드</b>로 한 번에 다운로드합니다.": "Press <b>Crop and download</b> to download the crop at the original resolution, and the next photo opens automatically. Move with Skip · Previous · Next, and download finished photos together with <b>Download as ZIP</b>.",
  "자주 묻는 질문 — 이미지 자르기": "FAQ — crop image",
  "네. 여러 장(또는 ZIP)을 한 번에 올린 뒤 한 장씩 자릅니다. <b>잘라내고 다운로드</b>를 누르면 저장과 동시에 다음 사진이 캔버스에 열려 끊김 없이 이어서 작업할 수 있습니다. 완료한 사진은 목록에서 개별로 다운로드하거나 <b>ZIP으로 다운로드</b>로 한 번에 다운로드합니다.": "Yes. Add several photos (or a ZIP) and crop them one by one. Pressing <b>Crop and download</b> saves and opens the next photo on the canvas so you can keep going without a break. Finished photos can be downloaded one by one from the list, or together with <b>Download as ZIP</b>.",
- "자른 사진은 <b>원본 파일 이름 그대로</b> 저장됩니다(형식이 바뀔 때만 확장자가 바뀝니다). ZIP 안의 파일 이름도 원본 이름 그대로입니다.": "Cropped photos are saved under <b>their original file name</b> (only the extension changes if the format changes). Files inside the ZIP keep their original names too."
+ "자른 사진은 <b>원본 파일 이름 그대로</b> 저장됩니다(형식이 바뀔 때만 확장자가 바뀝니다). ZIP 안의 파일 이름도 원본 이름 그대로입니다.": "Cropped photos are saved under <b>their original file name</b> (only the extension changes if the format changes). Files inside the ZIP keep their original names too.",
+ "마우스나 손가락으로 드래그해 사진을 원하는 부분만 잘라냅니다. 1:1, 4:3, 16:9 비율 프리셋과 90° 회전, 여러 장을 올리면 한 장씩 이어서 자르기. 설치 없이 브라우저에서 바로.": "Crop just the part you want by dragging with a mouse or a finger. 1:1, 4:3 and 16:9 ratio presets, 90° rotation, and with several photos you crop them one after another. Right in your browser, no install."
 }

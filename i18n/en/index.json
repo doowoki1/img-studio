@@ -1,10 +1,7 @@
 {
- "이미지 압축·자르기·변환·HEIC·EXIF 제거부터 PDF 합치기·페이지 정리·자르기·압축·평면화·서명·개인정보 가리기·OCR·텍스트 추출, TXT·CSV→PDF까지 29종 도구를 한 곳에서. 사진과 PDF는 서버로 전송되지 않고 내 기기 브라우저 안에서만 처리됩니다.": "Compress, crop and convert images, strip HEIC and EXIF, merge, organize, crop, compress, flatten, sign, redact, OCR and extract text from PDFs, and turn TXT/CSV into PDF — 29 tools in one place. Photos and PDFs are never sent to a server; everything runs in your own browser.",
- "ImgFeather — 이미지·PDF 도구 29종 · 서버 전송 없는 무료 파일 도구": "ImgFeather — 29 Image & PDF Tools · Free, No Upload",
- "이미지 압축·자르기·변환부터 PDF 합치기·페이지 정리·자르기·평면화·서명·OCR까지 29종. ZIP 일괄 처리, 브라우저에서 바로, 서버 전송 없음.": "Compress, crop and convert images, and merge, organize, crop, flatten, sign or OCR PDFs — 29 tools. Batch ZIP, right in your browser, nothing uploaded.",
+ "이미지 압축·변환·HEIC부터 PDF 합치기·압축·서명·OCR까지 29종. 서버 전송 없이 브라우저에서 바로 처리됩니다.": "29 free image and PDF tools — compress, convert, HEIC, merge, sign and OCR, all in your browser.",
+ "ImgFeather — 무료 이미지·PDF 도구 29종": "ImgFeather — Free Image & PDF Tools (29)",
  "ImgFeather — 이미지·PDF 도구 29종과 제출용 파이프라인": "ImgFeather — 29 image and PDF tools plus the submission pipeline",
- "ImgFeather — 이미지·PDF 도구 29종": "ImgFeather — 29 Image & PDF Tools",
- "이미지 11종 + PDF 17종 + 제출용 파이프라인까지 29종을 한 곳에서. ZIP 일괄 처리, 서버 전송 없음.": "11 image tools, 17 PDF tools and the submission pipeline — 29 in one place. Batch ZIP, nothing uploaded.",
  "기능 카테고리 색상": "Category colors",
  "이미지와 PDF 도구는 모두 무료인가요?": "Are all the image and PDF tools free?",
  "네. ImgFeather의 이미지 11종·PDF 17종 도구와 제출용 파이프라인 1종, 모두 29종을 회원가입이나 설치 없이 무료로 쓸 수 있습니다. 하루 횟수나 용량 제한도 없습니다.": "Yes. All 29 tools — 11 image tools, 17 PDF tools and the submission pipeline — are free with no sign-up or install. No daily limits or file size caps.",
@@ -134,5 +131,6 @@
  "<b>도구 고르기</b>위의 이미지 도구·PDF 도구 카드나 상단 메뉴에서 필요한 도구를 누릅니다.": "<b>Pick a tool</b>Use the image or PDF tool cards above, or the menu at the top.",
  "<b>파일 올리기</b>드롭존에 파일을 끌어다 놓거나 눌러서 고릅니다. ZIP은 안의 파일을 풀어 목록에 담습니다.": "<b>Add files</b>Drag files into the drop zone or click to choose. A ZIP is unpacked into the list.",
  "<b>실행하고 다운로드</b>옵션을 고르고 실행하고 다운로드를 누릅니다. 한 파일은 바로, 여러 파일은 ZIP으로 다운로드합니다.": "<b>Run and download</b>Choose your options, run, then press download. One file arrives straight away; several arrive as a ZIP.",
- "{{e0}}자주 묻는 질문": "{{e0}}FAQ"
+ "{{e0}}자주 묻는 질문": "{{e0}}FAQ",
+ "ImgFeather — 이미지·PDF 도구 29종": "ImgFeather — 29 Image & PDF Tools"
 }

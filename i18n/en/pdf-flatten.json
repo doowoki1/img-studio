@@ -1,6 +1,6 @@
 {
- "PDF의 각 페이지를 150~300dpi 고해상도 이미지로 렌더링해 새 PDF로 저장합니다. 서명·주석·작성된 양식 필드를 수정·선택할 수 없게 고정합니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Render every page of a PDF as a high-resolution 150–300 dpi image and save it as a new PDF. Signatures, annotations and filled form fields become impossible to edit or select. Nothing uploaded; everything runs in your browser.",
- "PDF 평면화 — 서명·양식·주석 고정(150~300dpi)(무료) | ImgFeather": "Flatten PDF — Lock Signatures, Forms and Annotations (150–300 dpi) (Free) | ImgFeather",
+ "페이지를 150~300dpi 이미지로 구워 서명·주석·양식 필드를 수정할 수 없게 고정한 PDF를 만듭니다.": "Bake pages into 150–300 dpi images so signatures, notes and filled form fields cannot be changed.",
+ "PDF 평면화 — 서명·양식·주석 고정 | ImgFeather": "Flatten PDF — Lock Signatures | ImgFeather",
  "ImgFeather — PDF 평면화": "ImgFeather — Flatten PDF",
  "평면화하면 무엇이 바뀌나요?": "What changes when I flatten it?",
  "페이지의 글자·그림·주석·양식 필드를 모두 이미지로 구워 넣어, PDF 뷰어에서 글자 선택·복사·검색, 양식 입력, 주석 수정이 되지 않습니다. 서명·도장·작성 완료된 양식을 고정할 때 씁니다.": "Text, graphics, annotations and form fields on each page are baked into an image, so PDF viewers can no longer select, copy or search the text, fill forms or edit annotations. Use it to lock signatures, stamps and completed forms.",
@@ -26,5 +26,6 @@
  "<b>해상도</b>를 고릅니다. 150dpi는 문서 확인용, 200dpi는 인쇄 직전, 300dpi는 인쇄용으로 선명합니다.": "Choose the <b>resolution</b>. 150 dpi is for checking a document, 200 dpi for just before printing and 300 dpi is sharp for print.",
  "<b>실행하고 다운로드</b>를 누르면 각 페이지를 이미지로 다시 그려 새 PDF로 저장합니다. 결과에서 남은 글자 레이어가 0건인지도 확인해 보여 드립니다.": "Press <b>Run and download</b> and every page is redrawn as an image into a new PDF. The result also shows whether any text layer is left (0 items).",
  "자주 묻는 질문 — PDF 평면화": "FAQ — flatten PDF",
- "아니요. 페이지 그리기는 <b>pdf.js</b>, 새 PDF 만들기는 <b>pdf-lib</b>으로 브라우저 안에서만 실행됩니다.": "No. Pages are drawn with <b>pdf.js</b> and the new PDF is built with <b>pdf-lib</b>, all inside the browser."
+ "아니요. 페이지 그리기는 <b>pdf.js</b>, 새 PDF 만들기는 <b>pdf-lib</b>으로 브라우저 안에서만 실행됩니다.": "No. Pages are drawn with <b>pdf.js</b> and the new PDF is built with <b>pdf-lib</b>, all inside the browser.",
+ "PDF의 각 페이지를 150~300dpi 고해상도 이미지로 렌더링해 새 PDF로 저장합니다. 서명·주석·작성된 양식 필드를 수정·선택할 수 없게 고정합니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Render every page of a PDF as a high-resolution 150–300 dpi image and save it as a new PDF. Signatures, annotations and filled form fields become impossible to edit or select. Nothing uploaded; everything runs in your browser."
 }

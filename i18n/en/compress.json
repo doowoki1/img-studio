@@ -1,10 +1,7 @@
 {
- "JPG·PNG·WebP 사진을 100KB·200KB·500KB·1MB 목표 용량에 맞춰 자동 압축합니다. 품질 조절 모드와 목표 용량 맞춤 모드, 직접 입력까지. 원본 대비 감소율 확인과 여러 장 ZIP 다운로드, 사진은 서버로 전송되지 않습니다.": "Compress JPG·PNG·WebP photos automatically to a 100KB·200KB·500KB·1MB target. Quality mode, target-size mode and manual input. See the reduction against the original, download many as a ZIP — and photos are never sent to a server.",
- "이미지 압축 — 100KB·200KB·500KB 목표 용량 맞춤 | ImgFeather": "Compress Images — Hit 100KB·200KB·500KB Targets | ImgFeather",
- "사진 용량을 100KB·200KB·500KB·1MB에 자동으로 맞춥니다. 품질 조절과 ZIP 일괄 처리, 브라우저에서 바로.": "Shrink photos to 100KB·200KB·500KB·1MB automatically. Quality control, batch ZIP, right in your browser.",
+ "사진을 100KB·200KB·500KB·1MB 목표 용량에 자동으로 맞춥니다. 품질 조절, ZIP 일괄 처리, 서버 전송 없음.": "Shrink photos to 100KB·200KB·500KB·1MB automatically. Quality control, batch ZIP, no upload.",
+ "이미지 압축 — 100KB·200KB 용량 줄이기 | ImgFeather": "Compress Images to 100KB·200KB | ImgFeather",
  "ImgFeather — 이미지 압축": "ImgFeather — Compress Images",
- "이미지 압축 — 100KB·200KB·500KB 줄이기 | ImgFeather": "Compress Images — Reduce to 100KB·200KB·500KB | ImgFeather",
- "목표 용량을 고르면 사진 용량을 그 이하로 자동 압축합니다.": "Pick a target size and your photos are compressed below it automatically.",
  "도구 메뉴": "Tool menu",
  "언어": "Language",
  "압축 방식": "Compression mode",
@@ -110,5 +107,6 @@
  "개인정보처리방침": "Privacy policy",
  "이용약관": "Terms of use",
  "문의": "Contact",
- "한국어": "한국어"
+ "한국어": "한국어",
+ "JPG·PNG·WebP 사진을 100KB·200KB·500KB·1MB 목표 용량에 맞춰 자동 압축합니다. 품질 조절 모드와 목표 용량 맞춤 모드, 직접 입력까지. 원본 대비 감소율 확인과 여러 장 ZIP 다운로드, 사진은 서버로 전송되지 않습니다.": "Compress JPG·PNG·WebP photos automatically to a 100KB·200KB·500KB·1MB target. Quality mode, target-size mode and manual input. See the reduction against the original, download many as a ZIP — and photos are never sent to a server."
 }

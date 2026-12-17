@@ -1,7 +1,6 @@
 {
- "옆으로 누운 사진을 90°씩 돌리거나 180° 회전, 좌우·상하 반전합니다. 바꾸는 즉시 미리보기로 확인하고 여러 장을 같은 설정으로 한 번에 처리해 ZIP으로 다운로드하세요.": "Turn sideways photos 90° at a time, rotate by 180°, or mirror and flip them. Check the result instantly in the preview, process several photos with the same settings, and download them as a ZIP.",
- "이미지 회전·뒤집기 — 사진 90°·180° 돌리기 | ImgFeather": "Rotate & Flip Image — Turn Photos 90°·180° | ImgFeather",
- "90° 왼쪽·오른쪽, 180°, 좌우·상하 반전. 실시간 미리보기와 일괄 처리·ZIP.": "90° left or right, 180°, mirror and flip. Live preview, batch processing and ZIP.",
+ "90°씩 돌리거나 180° 회전, 좌우·상하 반전합니다. 즉시 미리보기, 여러 장 같은 설정으로 ZIP 저장.": "Turn photos 90° or 180° and mirror them left to right or top to bottom. Live preview, batch ZIP.",
+ "이미지 회전·뒤집기 — 90°·180° | ImgFeather": "Rotate & Flip Images | ImgFeather",
  "ImgFeather — 이미지 회전·뒤집기": "ImgFeather — Rotate & flip images",
  "회전 미리보기": "Rotation preview",
  "여러 장을 같은 각도로 한 번에 돌릴 수 있나요?": "Can I rotate several photos by the same angle at once?",
@@ -34,5 +33,6 @@
  "사진을 끌어다 놓거나 <b>파일 선택</b>(또는 <b>Ctrl+V</b>)으로 올립니다. 목록에서 미리 볼 사진을 누릅니다.": "Drop photos or add them with <b>Choose files</b> (or <b>Ctrl+V</b>). Click a photo in the list to preview it.",
  "<b>90° 왼쪽 · 90° 오른쪽 · 180° · 좌우 반전 · 상하 반전</b>을 누릅니다. 누른 만큼 각도가 쌓입니다.": "Press <b>90° left · 90° right · 180° · Mirror · Flip</b>. Each press adds to the angle.",
  "<b>모든 사진에 적용</b>이 켜져 있으면 전부, 끄면 고른 사진에만 적용됩니다. 위 미리보기로 확인합니다.": "With <b>Apply to all photos</b> on it changes everything, off it changes only the selected photo. Check it in the preview above.",
- "자주 묻는 질문 — 회전·뒤집기": "FAQ — rotate & flip"
+ "자주 묻는 질문 — 회전·뒤집기": "FAQ — rotate & flip",
+ "옆으로 누운 사진을 90°씩 돌리거나 180° 회전, 좌우·상하 반전합니다. 바꾸는 즉시 미리보기로 확인하고 여러 장을 같은 설정으로 한 번에 처리해 ZIP으로 다운로드하세요.": "Turn sideways photos 90° at a time, rotate by 180°, or mirror and flip them. Check the result instantly in the preview, process several photos with the same settings, and download them as a ZIP."
 }

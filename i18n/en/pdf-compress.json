@@ -1,6 +1,6 @@
 {
- "PDF를 100KB·200KB·500KB·1MB 등 목표 용량에 맞춰 줄입니다. 먼저 다시 저장해 보고, 부족하면 페이지를 이미지로 다시 그려 자동으로 맞춥니다. 브라우저에서만 처리합니다.": "Shrink a PDF to a target size such as 100KB·200KB·500KB·1MB. It first tries re-saving, and when that is not enough it redraws pages as images and fits the target automatically. Runs only in your browser.",
- "PDF 압축 — 목표 용량에 맞춰 PDF 줄이기(무료) | ImgFeather": "Compress PDF — Shrink a PDF to a Target Size (Free) | ImgFeather",
+ "PDF를 100KB·200KB·500KB·1MB 목표 용량에 맞춰 줄입니다. 필요하면 페이지를 이미지로 다시 그려 맞춥니다.": "Shrink a PDF to 100KB·200KB·500KB·1MB. If re-saving fails, pages are re-rendered as images to fit.",
+ "PDF 압축 — 목표 용량에 맞춰 줄이기 | ImgFeather": "Compress PDF to a Target Size | ImgFeather",
  "ImgFeather — PDF 압축": "ImgFeather — Compress PDF",
  "PDF 용량이 정말 목표 이하로 줄어드나요?": "Does the PDF really get under the target?",
  "먼저 PDF 구조를 다시 저장해 목표 이하가 되는지 확인하고, 부족하면 페이지를 이미지로 다시 그리며 배율을 7단계로 이진 탐색해 목표 이하가 되는 가장 큰 결과를 고릅니다. 다만 이미 아주 작은 PDF는 더 이상 줄지 않을 수 있습니다.": "It first re-saves the PDF structure and checks whether that lands under the target. If not, it redraws pages as images and binary-searches the scale in 7 steps, taking the largest result under the target. A PDF that is already very small may not shrink further.",
@@ -25,5 +25,6 @@
  "여러 개면 <b>ZIP으로 모두 다운로드</b>로 다운로드합니다. 결과 파일 이름은 원본과 같습니다.": "With several files use <b>Download all as ZIP</b>. Result names match the originals.",
  "자주 묻는 질문 — PDF 압축": "FAQ — compress PDF",
  "아니요. 압축은 브라우저에 함께 둔 <b>pdf-lib</b>과 <b>pdf.js</b>로 기기 안에서만 실행됩니다. 파일이 네트워크로 나가지 않습니다.": "No. Compression runs only on your device with <b>pdf-lib</b> and <b>pdf.js</b> served from this site. Nothing goes over the network.",
- "원본 파일 이름 그대로 저장합니다. 여러 개를 처리하면 ZIP(<code>imgfeather-pdf-compressed.zip</code>)으로 다운로드합니다.": "Results keep the original file name. With several files they download as a ZIP (<code>imgfeather-pdf-compressed.zip</code>)."
+ "원본 파일 이름 그대로 저장합니다. 여러 개를 처리하면 ZIP(<code>imgfeather-pdf-compressed.zip</code>)으로 다운로드합니다.": "Results keep the original file name. With several files they download as a ZIP (<code>imgfeather-pdf-compressed.zip</code>).",
+ "PDF를 100KB·200KB·500KB·1MB 등 목표 용량에 맞춰 줄입니다. 먼저 다시 저장해 보고, 부족하면 페이지를 이미지로 다시 그려 자동으로 맞춥니다. 브라우저에서만 처리합니다.": "Shrink a PDF to a target size such as 100KB·200KB·500KB·1MB. It first tries re-saving, and when that is not enough it redraws pages as images and fits the target automatically. Runs only in your browser."
 }

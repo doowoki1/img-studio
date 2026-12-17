@@ -1,6 +1,6 @@
 {
- "PDF 모든 페이지에 텍스트 워터마크를 대각선으로 넣습니다. 한글 문구도 되고 투명도·크기를 고를 수 있습니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Add a diagonal text watermark to every page of a PDF. Korean wording works, and you can choose the opacity and size. Nothing uploaded; everything runs in your browser.",
- "PDF 워터마크 넣기 — 한글 문구도 대각선으로(무료) | ImgFeather": "Add a PDF Watermark — Korean Text, Diagonal (Free) | ImgFeather",
+ "모든 페이지에 텍스트 워터마크를 대각선으로 넣습니다. 한글 문구, 투명도·크기 조절. 서버 전송 없음.": "Stamp a diagonal text watermark on every page. Korean text works, and opacity and size are yours.",
+ "PDF 워터마크 — 한글 문구도 대각선 | ImgFeather": "Add a PDF Watermark | ImgFeather",
  "ImgFeather — PDF 워터마크": "ImgFeather — PDF watermark",
  "한글 워터마크도 되나요?": "Does a Korean watermark work?",
  "됩니다. 문구를 글꼴이 아니라 그림으로 그려 PDF에 넣기 때문에 한글이나 다른 언어도 깨지지 않습니다. 표준 PDF 글꼴로는 한글을 쓸 수 없다는 점을 피한 방식입니다.": "Yes. The wording is drawn as a picture rather than set in a font and placed in the PDF, so Korean and other languages do not break. That avoids the limitation that standard PDF fonts cannot render Korean.",
@@ -24,5 +24,6 @@
  "<b>실행하고 다운로드</b>를 누르면 워터마크가 들어간 PDF가 만들어집니다.": "Press <b>Run and download</b> and a PDF with the watermark is made.",
  "자주 묻는 질문 — PDF 워터마크": "FAQ — PDF watermark",
  "아니요. 워터마크는 브라우저의 Canvas로 문구를 그린 뒤 <b>pdf-lib</b>으로 PDF에 넣습니다. 파일이 서버로 나가지 않습니다.": "No. The wording is drawn with the browser's Canvas and placed into the PDF with <b>pdf-lib</b>. Files never go to a server.",
- "원본 파일 이름 그대로 저장합니다. 여러 개면 <code>imgfeather-pdf-watermarked.zip</code>로 다운로드합니다.": "Results keep the original file name. With several files they download as <code>imgfeather-pdf-watermarked.zip</code>."
+ "원본 파일 이름 그대로 저장합니다. 여러 개면 <code>imgfeather-pdf-watermarked.zip</code>로 다운로드합니다.": "Results keep the original file name. With several files they download as <code>imgfeather-pdf-watermarked.zip</code>.",
+ "PDF 모든 페이지에 텍스트 워터마크를 대각선으로 넣습니다. 한글 문구도 되고 투명도·크기를 고를 수 있습니다. 서버 업로드 없이 브라우저에서만 처리합니다.": "Add a diagonal text watermark to every page of a PDF. Korean wording works, and you can choose the opacity and size. Nothing uploaded; everything runs in your browser."
 }

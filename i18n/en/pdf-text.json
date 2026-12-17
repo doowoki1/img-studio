@@ -1,6 +1,6 @@
 {
- "PDF에 들어 있는 글자를 페이지 구분과 함께 txt 파일로 추출합니다. 여러 PDF 일괄 처리, 결과 복사까지. 서버 업로드 없이 브라우저에서만 처리합니다.": "Extract the text inside a PDF into a txt file with page separators. Batch several PDFs and copy the result. Nothing uploaded; everything runs in your browser.",
- "PDF 텍스트 추출 — 페이지별 글자 txt 저장(무료) | ImgFeather": "Extract PDF Text — Save Page-by-Page Text as txt (Free) | ImgFeather",
+ "PDF의 글자를 페이지 구분과 함께 txt로 추출합니다. 여러 PDF 일괄 처리와 결과 복사까지 지원합니다.": "Pull the text out of a PDF as a txt file, page by page. Batch several PDFs and copy the result.",
+ "PDF 텍스트 추출 — 페이지별 txt | ImgFeather": "Extract PDF Text to txt | ImgFeather",
  "ImgFeather — 텍스트 추출": "ImgFeather — Extract text",
  "추출한 글자가 여기에 표시됩니다.": "Extracted text appears here.",
  "글자가 추출되지 않을 때는?": "What if no text is extracted?",
@@ -27,5 +27,6 @@
  "자주 묻는 질문 — 텍스트 추출": "FAQ — extract text",
  "각 페이지의 글자 앞에 <code>--- 페이지 1 ---</code>처럼 페이지 번호를 적어 주는 표시입니다. 끄면 페이지 글자만 이어집니다.": "It writes the page number before each page's text, like <code>--- Page 1 ---</code>. With it off, the page text runs together.",
  "아니요. 글자 추출은 브라우저에 함께 둔 <b>pdf.js</b>로 기기 안에서만 실행됩니다.": "No. Text extraction runs only on your device with <b>pdf.js</b> served from this site.",
- "<code>보고서.pdf</code>는 <code>보고서.txt</code>로 저장됩니다. 여러 개면 <code>imgfeather-text.zip</code>으로 다운로드합니다.": "<code>report.pdf</code> is saved as <code>report.txt</code>. With several files they download as <code>imgfeather-text.zip</code>."
+ "<code>보고서.pdf</code>는 <code>보고서.txt</code>로 저장됩니다. 여러 개면 <code>imgfeather-text.zip</code>으로 다운로드합니다.": "<code>report.pdf</code> is saved as <code>report.txt</code>. With several files they download as <code>imgfeather-text.zip</code>.",
+ "PDF에 들어 있는 글자를 페이지 구분과 함께 txt 파일로 추출합니다. 여러 PDF 일괄 처리, 결과 복사까지. 서버 업로드 없이 브라우저에서만 처리합니다.": "Extract the text inside a PDF into a txt file with page separators. Batch several PDFs and copy the result. Nothing uploaded; everything runs in your browser."
 }

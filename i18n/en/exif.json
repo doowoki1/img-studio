@@ -1,7 +1,6 @@
 {
- "사진에 숨은 GPS 위치·카메라 기종·촬영 시각을 브라우저에서 지웁니다. 올리면 무엇이 들어 있는지 먼저 보여 주고, 처리한 결과를 다시 스캔해 메타데이터 0건인지 확인합니다. ZIP 일괄·폴더 구조 유지.": "Strip the GPS location, camera model and capture time hidden in your photos, in your browser. Add a photo and it first shows what it contains, then scans the result again to confirm zero metadata remains. ZIP batches with the folder structure kept.",
- "EXIF 메타데이터 제거 — 사진 GPS·촬영정보 삭제 | ImgFeather": "Remove EXIF Metadata — Delete GPS and Camera Data | ImgFeather",
- "GPS 위치·카메라 기종·촬영 시각을 지우고 메타데이터 0건을 재확인합니다. ZIP 일괄 처리.": "Remove GPS location, camera model and capture time, then confirm zero metadata. ZIP batch processing.",
+ "사진의 GPS 위치·카메라 기종·촬영 시각을 지우고, 처리 후 메타데이터 0건인지 다시 확인합니다. ZIP 일괄 처리.": "Erase GPS location, camera model and capture time, then rescan the result to confirm zero metadata.",
+ "EXIF 제거 — 사진 GPS·촬영정보 삭제 | ImgFeather": "Remove EXIF — GPS & Camera Data | ImgFeather",
  "ImgFeather — EXIF 메타데이터 제거": "ImgFeather — Remove EXIF metadata",
  "사진에서 무엇이 지워지나요?": "What is removed from the photo?",
  "GPS 좌표, 카메라 제조사·기종, 촬영 시각, 조리개·ISO 같은 촬영 설정, XMP·IPTC·코멘트까지 원본 파일의 메타데이터 블록이 통째로 사라집니다. 화면에 보이는 픽셀만 새 캔버스에 다시 그려 새 파일을 만들기 때문입니다.": "The whole metadata block goes: GPS coordinates, camera make and model, capture time, exposure settings such as aperture and ISO, and XMP·IPTC·comments. Only the visible pixels are drawn onto a new canvas to make the new file.",
@@ -29,5 +28,6 @@
  "목록에서 파일마다 들어 있는 항목(<b>GPS 위치 · 카메라 기종 · 촬영 시각 · 방향 정보</b> 등)을 확인합니다.": "Check what each file contains in the list (<b>GPS location · camera model · capture time · orientation</b> and more).",
  "필요하면 <b>저장 형식</b>을 고릅니다. 바꾸면 새 형식으로 다시 처리합니다.": "Choose the <b>output format</b> if you need to. Changing it processes everything again in the new format.",
  "결과의 <b>메타데이터 0건</b> 배지를 확인하고, 한 장은 다운로드, 여러 장은 ZIP으로 다운로드합니다.": "Check the <b>zero metadata</b> badge on the results, then download one file at a time or everything as a ZIP.",
- "자주 묻는 질문 — EXIF 제거": "FAQ — remove EXIF"
+ "자주 묻는 질문 — EXIF 제거": "FAQ — remove EXIF",
+ "사진에 숨은 GPS 위치·카메라 기종·촬영 시각을 브라우저에서 지웁니다. 올리면 무엇이 들어 있는지 먼저 보여 주고, 처리한 결과를 다시 스캔해 메타데이터 0건인지 확인합니다. ZIP 일괄·폴더 구조 유지.": "Strip the GPS location, camera model and capture time hidden in your photos, in your browser. Add a photo and it first shows what it contains, then scans the result again to confirm zero metadata remains. ZIP batches with the folder structure kept."
 }

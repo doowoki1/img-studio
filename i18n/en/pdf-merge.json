@@ -1,6 +1,6 @@
 {
- "여러 PDF를 순서대로 하나로 합칩니다. 순서 바꾸기, ZIP 입력, 여러 개 일괄 처리까지. 서버 업로드 없이 브라우저에서만 처리하며 가입·제한이 없습니다.": "Merge several PDFs into one, in the order you set. Reordering, ZIP input and batch processing. Nothing uploaded; everything runs in your browser, with no sign-up and no limits.",
- "PDF 합치기 — 여러 PDF를 하나로 합치기(무료) | ImgFeather": "Merge PDF — Combine Several PDFs into One (Free) | ImgFeather",
+ "여러 PDF를 순서대로 하나로 합칩니다. 순서 바꾸기, ZIP 입력, 일괄 처리까지. 가입·제한 없이 무료.": "Combine PDFs into one in the order you want. Reorder, upload a ZIP, no sign-up and no limits.",
+ "PDF 합치기 — 여러 PDF를 하나로 | ImgFeather": "Merge PDFs into One | ImgFeather",
  "ImgFeather — PDF 합치기": "ImgFeather — Merge PDF",
  "합친 PDF도 서버로 올라가나요?": "Is the merged PDF uploaded to a server?",
  "아니요. PDF를 합치는 작업은 브라우저에 함께 둔 pdf-lib으로 기기 안에서만 실행됩니다. 파일이 서버로 전송되지 않고 원본도 저장되지 않습니다.": "No. Merging runs only on your device with pdf-lib served from this site. Files are never sent to a server and originals are not stored.",
@@ -26,5 +26,6 @@
  "자주 묻는 질문 — PDF 합치기": "FAQ — merge PDF",
  "아니요. PDF를 합치는 작업은 브라우저에 함께 둔 <b>pdf-lib</b>으로 기기 안에서만 실행됩니다. 파일이 서버로 전송되지 않고 원본도 저장되지 않습니다.": "No. Merging runs only on your device with <b>pdf-lib</b> served from this site. Files are never sent to a server and originals are not stored.",
  "목록 오른쪽의 <b>↑ · ↓</b> 버튼으로 한 칸씩 옮기거나, 목록 위의 <b>A → Z · Z → A</b> 정렬을 눌러 파일명 순으로 한 번에 정렬할 수 있습니다. 정렬한 순서 그대로 합쳐집니다.": "Move files up and down with the <b>↑ · ↓</b> buttons on the right of the list, or press <b>A → Z · Z → A</b> above the list to sort everything by file name at once. They are merged in exactly the order shown.",
- "됩니다. ZIP을 올리면 안의 PDF를 폴더 순서대로 꺼내 목록에 담습니다. 결과는 <code>imgfeather-merged.pdf</code> 하나로 다운로드합니다.": "Yes. Drop a ZIP and its PDFs are taken out into the list in folder order. The result downloads as one <code>imgfeather-merged.pdf</code>."
+ "됩니다. ZIP을 올리면 안의 PDF를 폴더 순서대로 꺼내 목록에 담습니다. 결과는 <code>imgfeather-merged.pdf</code> 하나로 다운로드합니다.": "Yes. Drop a ZIP and its PDFs are taken out into the list in folder order. The result downloads as one <code>imgfeather-merged.pdf</code>.",
+ "여러 PDF를 순서대로 하나로 합칩니다. 순서 바꾸기, ZIP 입력, 여러 개 일괄 처리까지. 서버 업로드 없이 브라우저에서만 처리하며 가입·제한이 없습니다.": "Merge several PDFs into one, in the order you set. Reordering, ZIP input and batch processing. Nothing uploaded; everything runs in your browser, with no sign-up and no limits."
 }

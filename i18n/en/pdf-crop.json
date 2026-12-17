@@ -1,6 +1,6 @@
 {
- "PDF 미리보기에서 남길 영역을 드래그해 페이지 여백을 잘라냅니다. 페이지를 이미지로 다시 그리지 않아 원본 벡터·텍스트 품질이 그대로 유지됩니다. 브라우저에서만 처리합니다.": "Drag the area to keep in the PDF preview to trim the page margins. Pages are not redrawn as images, so the original vector and text quality is kept. Runs only in your browser.",
- "PDF 자르기 — 여백을 드래그로 잘라내기(무료) | ImgFeather": "Crop PDF — Trim Margins by Dragging (Free) | ImgFeather",
+ "미리보기에서 남길 영역을 드래그해 여백을 잘라냅니다. 원본 벡터·텍스트 품질이 그대로 유지됩니다.": "Drag the area to keep and trim margins. Pages are not re-rendered, so vector and text quality stays.",
+ "PDF 자르기 — 여백 드래그로 자르기 | ImgFeather": "Crop PDF Margins by Dragging | ImgFeather",
  "ImgFeather — PDF 자르기": "ImgFeather — Crop PDF",
  "이전 페이지": "Previous page",
  "다음 페이지": "Next page",
@@ -34,5 +34,6 @@
  "자주 묻는 질문 — PDF 자르기": "FAQ — crop PDF",
  "<b>적용 범위</b>를 <b>모든 페이지에 동일 적용</b>으로 두고 영역을 그리면 모든 페이지에서 같은 비율의 위치를 잘라냅니다. <b>현재 페이지만</b>을 고르면 페이지마다 다른 영역을 지정할 수 있습니다.": "With <b>Apply to</b> set to <b>all pages the same</b>, drawing an area crops the same relative position on every page. Choose <b>current page only</b> to set a different area per page.",
  "원본 파일은 바뀌지 않습니다. <b>영역 지우기</b>로 지정을 지우거나 다시 드래그한 뒤 실행하면 새 PDF로 저장됩니다. 미리보기에서 상자 밖은 어둡게 표시됩니다.": "The original file is not changed. Press <b>clear area</b> to remove the selection, or drag again and run, and it is saved as a new PDF. In the preview everything outside the box is dimmed.",
- "아니요. 미리보기는 <b>pdf.js</b>, 페이지 상자 조정과 저장은 <b>pdf-lib</b>으로 브라우저 안에서만 실행됩니다.": "No. The preview uses <b>pdf.js</b> and adjusting the page boxes and saving use <b>pdf-lib</b>, all inside the browser."
+ "아니요. 미리보기는 <b>pdf.js</b>, 페이지 상자 조정과 저장은 <b>pdf-lib</b>으로 브라우저 안에서만 실행됩니다.": "No. The preview uses <b>pdf.js</b> and adjusting the page boxes and saving use <b>pdf-lib</b>, all inside the browser.",
+ "PDF 미리보기에서 남길 영역을 드래그해 페이지 여백을 잘라냅니다. 페이지를 이미지로 다시 그리지 않아 원본 벡터·텍스트 품질이 그대로 유지됩니다. 브라우저에서만 처리합니다.": "Drag the area to keep in the PDF preview to trim the page margins. Pages are not redrawn as images, so the original vector and text quality is kept. Runs only in your browser."
 }
