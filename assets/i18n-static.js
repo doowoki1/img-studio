@@ -1,4 +1,4 @@
-/* ImgFeather — 공용 UI 문구 번역(data-i18n). tools/build_i18n.py 가 만든다. */
+/* ImgFeather — 공용 UI 문구 번역(data-i18n). work/img-studio-tools/build_i18n.py 가 만든다. */
 (function () {
   window.IMF_STATIC = {
     ko: {
