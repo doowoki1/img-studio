@@ -1084,6 +1084,71 @@ input[type="color"] {
   transition: width .2s ease;
 }
 
+/* ── 스폰서·광고 슬롯 (홈 하단) ─────────────────────── */
+.sponsor-slot { padding: 0 0 6px; }
+.sponsor-slot-card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  padding: 20px 24px;
+  border: 1.5px dashed var(--brand-line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(13, 148, 136, .08), rgba(13, 148, 136, 0) 62%),
+    linear-gradient(180deg, #ffffff 0%, #f4fbfa 100%);
+}
+.sponsor-slot-copy { flex: 1 1 320px; min-width: 0; }
+.sponsor-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--brand-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--brand-ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.sponsor-slot-copy h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.sponsor-slot-copy p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.sponsor-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--brand-ink);
+  border-radius: 10px;
+  background: var(--brand-ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 18px -14px rgba(15, 118, 110, .95);
+  transition: background .15s ease, transform .1s ease;
+}
+.sponsor-cta::after { content: "\2192"; font-size: 13px; opacity: .85; }
+.sponsor-cta:hover, .sponsor-cta:focus-visible { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sponsor-cta:active { transform: translateY(1px); }
+@media (max-width: 640px) {
+  .sponsor-slot-card { padding: 16px 16px 18px; gap: 12px; }
+  .sponsor-slot-copy { flex-basis: 100%; }
+  .sponsor-slot-copy h2 { font-size: 16px; }
+  .sponsor-cta { width: 100%; }
+}
+
 footer.site-footer {
   border-top: 1px solid var(--line);
   background: #fff;
