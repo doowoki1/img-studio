@@ -2524,6 +2524,33 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 .cf-faq { padding-top: 18px; }
 .cf-faq h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: -.02em; }
 .cf-faq summary { font-weight: 700; }
+/* 광고 · 제휴 문의 */
+.cf-ads {
+  margin: 0 0 6px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--brand-2);
+}
+.cf-ads-text h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: -.01em; }
+.cf-ads-text p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.cf-ads-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-all;
+}
+.cf-ads-mail:hover, .cf-ads-mail:focus-visible { border-color: var(--brand-2); background: #fff; }
+.cf-ads-ico { display: inline-flex; color: var(--brand); }
 .tool-group-head .tg-extra { background: linear-gradient(140deg, #0D9488, #F43F5E); }
 
 /* 아주 좁은 화면: 헤더 한 줄 유지(언어 전환은 짧은 표기) */

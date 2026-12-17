@@ -52,8 +52,10 @@
  "확인하는 대로 살펴보지만, 모든 요청에 답변드리거나 모든 제안을 반영한다고 약속드릴 수는 없습니다. 고칠 수 있는 문제는 사이트를 업데이트하면서 함께 안내합니다.": "Issues are looked at as soon as possible, but no reply to every request or adoption of every suggestion can be promised. Problems that can be fixed are announced as the site is updated.",
  "파일이 서버로 전송되나요?": "Are files sent to a server?",
  "아니요. 이미지·PDF 처리는 모두 브라우저 안에서 실행되고, 파일을 네트워크로 보내는 코드가 없습니다. 자세한 내용은 {{e0}}에 정리해 두었습니다.": "No. All image and PDF processing runs in your browser and no code sends files over the network. The details are in {{e0}}.",
+ "광고 · 제휴 문의": "Ads & Partnership",
+ "광고, 스폰서, 제휴 관련 문의는 아래 이메일로 보내주세요.": "For advertising, sponsorship, or partnership inquiries, please email us at:",
  "광고·제휴·협업 문의는 어디로 하나요?": "Where do I send advertising, partnership or collaboration enquiries?",
- "같은 양식에서 유형을 <b>개인정보·기타</b>로 고르고 제목에 ‘제휴’를 적어 주세요. 사이트 이름과 원하시는 내용을 함께 적으면 확인이 빠릅니다.": "Use the same form, choose <b>Privacy · other</b> as the type and put \"partnership\" in the subject. Adding the site name and what you have in mind helps.",
+ "위의 <b>광고 · 제휴 문의</b>에 적어 둔 이메일({{e0}})로 보내주세요. 사이트 이름과 원하시는 내용을 함께 적으면 확인이 빠릅니다.": "Write to the address in <b>Ads & Partnership</b> above ({{e0}}). Adding your site name and what you have in mind helps us get back to you faster.",
  "잘못된 안내를 발견했어요": "I found a wrong instruction",
  "어느 페이지의 어떤 문구인지, 실제로는 어떻게 동작하는지 적어 주세요. 유형을 <b>잘못된 안내</b>로 고르면 됩니다.": "Tell us which page and which sentence, and how it actually behaves. Choose <b>Wrong instructions</b> as the type."
 }
