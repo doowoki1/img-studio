@@ -16,6 +16,8 @@
   var h = parseInt(q.get('h') || (w < 500 ? '844' : '900'), 10);
   var fr = document.createElement('iframe');
   fr.width = w; fr.height = h;
+  fr.setAttribute('aria-hidden', 'true');
+  fr.tabIndex = -1;
   fr.src = '/img-studio/' + p + '?shot=' + Date.now();
   document.body.appendChild(fr);
   document.title = 'SHOT ' + p + ' ' + w;
