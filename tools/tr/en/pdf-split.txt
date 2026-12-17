@@ -1,0 +1,29 @@
+1	Split a PDF by page ranges (1-3, 5) or page by page and download the parts as a ZIP. Nothing uploaded; everything runs in your browser, with no sign-up and no limits.
+2	Split PDF — Separate by Page Ranges as a ZIP (Free) | FileFeather
+3	FileFeather — Split PDF
+4	How do I write page ranges?
+5	Separate them with commas, like 1-3, 5, 8-10. 1-3 becomes one file (pages 1–3), 5 becomes a one-page file with page 5 and 8-10 becomes a file with pages 8–10. Leave the range empty to get one file per page.
+6	What are the split files named?
+7	Splitting report.pdf into pages 1-3 and 4-5 gives report-1-3.pdf and report-4-5.pdf. With several results they download as a ZIP.
+8	No. Splitting runs only on your device with pdf-lib served from this site. Files never go over the network.
+9	What if I write a page outside the range?
+10	Numbers beyond the PDF's page count are ignored. If no usable range is left, an error tells you how many pages the file has.
+11	Can I split several PDFs at once?
+12	Yes. Every PDF you add is split separately, and all results download as one ZIP (filefeather-split.zip).
+13	Split PDF — separate by page range
+14	{{e0}} › PDF tools › Split PDF
+15	Split one PDF into separate PDFs by the page ranges you want. Leave the range empty and every page becomes its own file. With several results they download as one ZIP.
+16	Ranges to split
+17	Page ranges (e.g. 1-3, 5, 8-10)
+18	Each comma-separated range becomes one PDF file. Left empty, every page is split separately.
+19	Drop the PDF files to split here or click to choose
+20	No PDFs yet. Add the PDF to split.
+21	Add the PDFs to split. Several can be added at once, or bundled in a ZIP.
+22	Enter page ranges like <code>1-3, 5, 8-10</code>. Left empty, every page is split separately.
+23	Press <b>Run and download</b> and files named <code>originalname-start-end.pdf</code> are made for each range.
+24	With several results use <b>Download all as ZIP</b> to get them at once.
+25	FAQ — split PDF
+26	Separate them with commas, like <code>1-3, 5, 8-10</code>. <code>1-3</code> becomes one file (pages 1–3), <code>5</code> becomes a one-page file with page 5 and <code>8-10</code> becomes a file with pages 8–10. Leave the range empty to get one file per page.
+27	Splitting <code>report.pdf</code> into pages 1-3 and 4-5 gives <code>report-1-3.pdf</code> and <code>report-4-5.pdf</code>. With several results they download as a ZIP.
+28	No. Splitting runs only on your device with <b>pdf-lib</b> served from this site. Files never go over the network.
+29	Yes. Every PDF you add is split separately, and all results download as one ZIP (<code>filefeather-split.zip</code>).

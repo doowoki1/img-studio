@@ -1,0 +1,28 @@
+1	Merge several PDFs into one, in the order you set. Reordering, ZIP input and batch processing. Nothing uploaded; everything runs in your browser, with no sign-up and no limits.
+2	Merge PDF — Combine Several PDFs into One (Free) | FileFeather
+3	FileFeather — Merge PDF
+4	Is the merged PDF uploaded to a server?
+5	No. Merging runs only on your device with pdf-lib served from this site. Files are never sent to a server and originals are not stored.
+6	How do I change the page order?
+7	Move files up and down with the ↑ · ↓ buttons on the right of the list, or press A → Z · Z → A above the list to sort everything by file name at once. They are merged in exactly the order shown.
+8	Yes. Drop a ZIP and its PDFs are taken out into the list in folder order. The result downloads as one filefeather-merged.pdf.
+9	Can I merge password-protected PDFs?
+10	They will not open. Save a copy without the password and upload that. Corrupted PDFs get the same notice.
+11	What if the PDFs have different paper sizes?
+12	Each page keeps its original size and orientation and is joined as it is. Paper sizes are not unified.
+13	Merge PDF — several PDFs into one, in order
+14	{{e0}} › PDF tools › Merge PDF
+15	Add several PDFs and merge them into one in order. Set the order with the ↑·↓ buttons or by file name (A → Z · Z → A), and a ZIP is opened so its PDFs are taken out.
+16	Merge order and method
+17	Files merge in the order they were added. Change the order with the <b>↑ · ↓</b> buttons in the list or <b>sort by file name (A → Z · Z → A)</b>.
+18	The result is saved as one <code>filefeather-merged.pdf</code>.
+19	PDF · several · <b>ZIP</b> files are opened and their PDFs taken out · add two or more
+20	No PDFs yet. Add two or more PDFs to merge.
+21	Drop the PDFs to merge, or add them with choose files. A <b>ZIP</b> is opened and its PDFs taken out automatically.
+22	Press the <b>↑ · ↓</b> buttons in the list or use the <b>A → Z · Z → A</b> sort to set the merge order.
+23	Press <b>Run and download</b> and the pages are joined in order into one PDF.
+24	You can download it again with <b>Download</b> in the result panel.
+25	FAQ — merge PDF
+26	No. Merging runs only on your device with <b>pdf-lib</b> served from this site. Files are never sent to a server and originals are not stored.
+27	Move files up and down with the <b>↑ · ↓</b> buttons on the right of the list, or press <b>A → Z · Z → A</b> above the list to sort everything by file name at once. They are merged in exactly the order shown.
+28	Yes. Drop a ZIP and its PDFs are taken out into the list in folder order. The result downloads as one <code>filefeather-merged.pdf</code>.

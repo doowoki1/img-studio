@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileFeather — 29 Image & PDF Tools · Free, No Upload</title>
+<meta name="description" content="Compress, crop and convert images, strip HEIC and EXIF, merge, organize, crop, compress, flatten, sign, redact, OCR and extract text from PDFs, and turn TXT/CSV into PDF — 29 tools in one place. Photos and PDFs are never sent to a server; everything runs in your own browser.">
+<link rel="canonical" href="https://doowoki1.github.io/img-studio/en/">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/"><meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FileFeather">
+<meta property="og:title" content="FileFeather — 29 Image & PDF Tools · Free, No Upload">
+<meta property="og:description" content="Compress, crop and convert images, and merge, organize, crop, flatten, sign or OCR PDFs — 29 tools. Batch ZIP, right in your browser, nothing uploaded.">
+<meta property="og:url" content="https://doowoki1.github.io/img-studio/en/">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=20">
+<meta property="og:image:alt" content="FileFeather — 29 image and PDF tools plus the submission pipeline">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FileFeather — 29 Image & PDF Tools">
+<meta name="twitter:description" content="11 image tools, 17 PDF tools and the submission pipeline — 29 in one place. Batch ZIP, nothing uploaded.">
+<meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=20">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are all the image and PDF tools free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All 29 tools — 11 image tools, 17 PDF tools and the submission pipeline — are free with no sign-up or install. No daily limits or file size caps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are files sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Images are processed with the browser's Canvas API and PDFs with pdf-lib, pdf.js and Tesseract.js served from this site. No code sends your files over the network, and passing files from the home screen to a tool uses only storage inside your browser (IndexedDB)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upload ZIP files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Drop a .zip in the upload box and the browser unpacks it and adds every file inside to the list (subfolders included, __MACOSX and hidden files excluded). When you download results as a ZIP, the original folder structure is kept and the ZIP name starts with filefeather-."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reorder PDF pages or trim the margins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In PDF organize &amp; extract you can drag thumbnails or use the arrow buttons to reorder, duplicate, delete and extract selected pages. In PDF crop, drag the margins in the preview and the original vector and text quality is kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a submission asks for \"under 200 KB and longest side under 1200 px\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the submission pipeline under the extra tools on the home screen, press the \"Resume · government 200 KB (max 1200 px)\" preset. It shrinks the longest side to 1200 px and then adjusts quality so the result is 200 KB or less."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are photo location and camera details (EXIF) removed too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the EXIF remover or the submission pipeline. Results are re-encoded through Canvas, so GPS coordinates, camera model, capture time and XMP metadata do not survive. For PDFs, the PDF metadata remover clears the title, author and XMP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to result file names?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Original names are kept; only the extension changes when the format changes (photo.jpg → photo.png, report.pdf → report.txt, memo.txt → memo.pdf). When there are several results you get one ZIP whose name starts with filefeather-."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why don't HEIC photos from my iPhone work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HEIC is Apple's own format and browsers cannot open it directly. Convert it to JPG or PNG in the HEIC converter first. On the iPhone, Settings &gt; Camera &gt; Formats &gt; \"Most Compatible\" makes new photos save as JPG."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "FileFeather",
+  "alternateName": [
+    "FileFeather",
+    "FileFeather Image & PDF Tools"
+  ],
+  "url": "https://doowoki1.github.io/img-studio/en/",
+  "inLanguage": "ko",
+  "description": "A free tool collection that runs in your browser: image compression, resize, crop, format conversion, watermark, HEIC conversion, white background removal, EXIF removal, rotation and merging, plus PDF merge, page organizing, split, compress, rotate, delete, crop, watermark, page numbers, metadata removal, signing, redaction, flattening, OCR and text extraction, and photo↔PDF and TXT/CSV→PDF conversion."
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="본문으로 바로가기">Skip to content</a>
+<div class="topline"><div class="wrap"><span><b>0% uploaded</b> · files never leave your device</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Upload ZIPs as they are · keep the folder structure</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Original file names kept</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">No sign-in · free and unlimited</span></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
+      FileFeather <small data-i18n="이미지 · PDF 도구">Image · PDF tools</small>
+    </a>
+    <nav class="nav-links" aria-label="Tool menu">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">Image tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title" data-i18n="이미지 도구">Image tools</p><div class="dd-grid"><a href="compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span><span class="dd-label" data-i18n="이미지 압축">Compress images</span></a><a href="convert.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span><span class="dd-label" data-i18n="포맷 변환">Convert format</span></a><a href="heic.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="HEIC 변환">HEIC converter</span></a><a href="to-pdf.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="dd-label" data-i18n="사진 → PDF">Photos → PDF</span></a><a href="merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span><span class="dd-label" data-i18n="이미지 합치기">Merge images</span></a><a href="rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span><span class="dd-label" data-i18n="회전·뒤집기">Rotate · flip</span></a><a href="resize.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><span class="dd-label" data-i18n="크기 조절">Resize</span></a><a href="crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span><span class="dd-label" data-i18n="자르기">Crop</span></a><a href="watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span><span class="dd-label" data-i18n="워터마크">Watermark</span></a><a href="white-bg.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="흰 배경 제거">Remove white background</span></a><a href="exif.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dd-label" data-i18n="EXIF 제거">Remove EXIF</span></a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDF tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title" data-i18n="PDF 도구">PDF tools</p><div class="dd-grid"><a href="pdf-compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span><span class="dd-label" data-i18n="PDF 압축">Compress PDF</span></a><a href="text-to-pdf.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span><span class="dd-label">TXT·CSV→PDF</span></a><a href="pdf-to-img.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span><span class="dd-label" data-i18n="PDF → 이미지">PDF → image</span></a><a href="pdf-merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span><span class="dd-label" data-i18n="PDF 합치기">Merge PDF</span></a><a href="pdf-organize.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span><span class="dd-label" data-i18n="페이지 정리·추출">Organize · extract pages</span></a><a href="pdf-split.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span><span class="dd-label" data-i18n="PDF 나누기">Split PDF</span></a><a href="pdf-delete.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span><span class="dd-label" data-i18n="페이지 삭제">Delete pages</span></a><a href="pdf-rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span><span class="dd-label" data-i18n="PDF 회전">Rotate PDF</span></a><a href="pdf-crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 자르기">Crop PDF</span></a><a href="pdf-watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span><span class="dd-label" data-i18n="PDF 워터마크">PDF watermark</span></a><a href="pdf-page-number.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span><span class="dd-label" data-i18n="페이지 번호">Page numbers</span></a><a href="pdf-redact.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span><span class="dd-label" data-i18n="개인정보 가리기">Redact</span></a><a href="pdf-metadata.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 메타데이터 제거">Remove PDF metadata</span></a><a href="pdf-sign.html"><span class="dd-ico cat-bg cat-sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span><span class="dd-label" data-i18n="서명 넣기">Add signature</span></a><a href="pdf-flatten.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 평면화">Flatten PDF</span></a><a href="pdf-ocr.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span><span class="dd-label" data-i18n="OCR 문자 인식">OCR text recognition</span></a><a href="pdf-text.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="dd-label" data-i18n="텍스트 추출">Extract text</span></a></div></div></div>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../" hreflang="ko" lang="ko">KO</a>
+      <a class="lang-link is-on" href="../" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a class="lang-link" href="../ja/" hreflang="ja" lang="ja">日本語</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero-compact">
+      <h1>Image and PDF tools, <em>right</em> when you need them</h1>
+      <p class="lead">From compression, cropping and conversion to PDF organizing, cropping, flattening, signing and OCR. Photos and PDFs are never sent to a server — everything runs inside this browser.</p>
+    </section>
+    <section class="quick quick-sec" aria-labelledby="quick-title">
+      <div class="sec-head">
+        <h2 id="quick-title"><span class="n">01</span>Upload photos, then pick a tool</h2>
+        <p>Pass the photos you uploaded straight into the image tool you choose</p>
+      </div>
+      <div class="quick-card">
+        <div class="drop drop-lg" id="home-drop">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <strong>Drop photos or a ZIP here</strong>
+          <span class="hint">On a PC paste with <b>Ctrl+V</b> · JPG · PNG · WebP, many at once · <b>ZIP</b> is unpacked and its photos are passed on</span>
+          <span class="drop-pill" aria-hidden="true" data-i18n="파일 선택">Choose files</span>
+          <span class="drop-note"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"><path d="M8 10V7a4 4 0 0 1 8 0v3"></svg> Files are processed only on this device</span>
+          <input class="drop-input" type="file" id="home-input" accept="image/*,.zip,application/zip" multiple aria-label="Choose image or ZIP files">
+        </div>
+        <p class="drop-help">HEIC photos from an iPhone: convert them to JPG·PNG in <a href="heic.html">HEIC converter</a> first, then upload.</p>
+
+        <div class="quick-files" id="home-files" hidden aria-live="polite"></div>
+        <div class="quick-meta" id="home-meta" hidden>
+          <span><b id="home-count">0</b> photos · <b id="home-size">0</b></span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="home-clear" type="button">Clear</button>
+        </div>
+
+        <div class="tool-choose" id="home-choose" hidden>
+          <p>What would you like to do with these photos? Pick one and it opens with them already loaded.</p>
+          <div class="opts" id="home-opts">
+            <button class="opt cat-compress" type="button" data-tool="compress.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"></svg></span>Compress images</button>
+            <button class="opt cat-compress" type="button" data-tool="convert.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"></svg></span>Convert format</button>
+            <button class="opt cat-compress" type="button" data-tool="heic.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"><path d="M3 16l4.5-4.5L12 16l3-3 6 6"><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"></svg></span>HEIC converter</button>
+            <button class="opt cat-topdf" type="button" data-tool="to-pdf.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"><path d="M14 3v5h5"><path d="M9 13h6M9 17h4"></svg></span>Photos → PDF</button>
+            <button class="opt cat-organize" type="button" data-tool="merge.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"><rect x="14" y="4" width="7" height="7" rx="1.5"><rect x="14" y="15" width="7" height="5" rx="1.5"></svg></span>Merge images</button>
+            <button class="opt cat-organize" type="button" data-tool="rotate.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"><path d="M8 5l-4 3 4 3"><rect x="15" y="14" width="5" height="6" rx="1"></svg></span>Rotate · flip</button>
+            <button class="opt cat-edit" type="button" data-tool="resize.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></svg></span>Resize</button>
+            <button class="opt cat-edit" type="button" data-tool="crop.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"><circle cx="6.5" cy="17.5" r="2.5"><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"></svg></span>Crop image</button>
+            <button class="opt cat-edit" type="button" data-tool="watermark.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"></svg></span>Add watermark</button>
+            <button class="opt cat-edit" type="button" data-tool="white-bg.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"><path d="M8 8h4M8 12h8M8 16h5"><path d="M3 3l18 18" opacity=".45"></svg></span>Remove white background · stamp/signature</button>
+            <button class="opt cat-edit" type="button" data-tool="exif.html"><span class="opt-ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"><path d="M9 12l2 2 4-4"></svg></span>Remove EXIF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strengths" aria-labelledby="why-title">
+      <div class="sec-head">
+        <h2 id="why-title">Why FileFeather</h2>
+        <p>Unlike other converters, your files never travel to a server</p>
+      </div>
+      <ul class="strength-grid">
+        <li class="strength-card st-zip">
+          <span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></span>
+          <span class="st-tag">ZIP · folder structure kept</span>
+          <h3>Upload ZIPs as they are &amp; keep the folder structure</h3>
+          <p>Upload a whole ZIP and the browser unpacks and processes everything at once. Results come back as a ZIP with <b>the original folder structure</b> intact.</p>
+        </li>
+        <li class="strength-card st-local">
+          <span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="st-tag">0% uploaded</span>
+          <h3>0% uploaded · 100% local in your browser</h3>
+          <p>Files never leave your device. Personal photos, contracts and internal documents stay safe, <b>with nothing to leak</b>.</p>
+        </li>
+        <li class="strength-card st-name">
+          <span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+          <span class="st-tag">File names kept</span>
+          <h3>Original file names kept</h3>
+          <p><code>photo.jpg</code> stays <code>photo.jpg</code> and <code>report.pdf</code> stays <code>report.pdf</code> — no messy suffixes like <code>-compressed</code>.</p>
+        </li>
+        <li class="strength-card st-free">
+          <span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.2 8.2c-2.2 0-3.6 1.8-4.7 3.1l-1.6 2c-1.1 1.3-2.5 3.1-4.7 3.1a3.8 3.8 0 0 1 0-7.6c2.2 0 3.6 1.8 4.7 3.1l1.6 2c1.1 1.3 2.5 3.1 4.7 3.1a3.8 3.8 0 0 0 0-7.6z"/></svg></span>
+          <span class="st-tag">Free &amp; unlimited</span>
+          <h3>No limits &amp; no sign-in</h3>
+          <p>No sign-up, no login, no watermark. No daily limits or file size caps — use it <b>free and unlimited</b>.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="tools-main" aria-labelledby="tools-title">
+      <div class="sec-head">
+        <h2 id="tools-title"><span class="n">02</span>Tools</h2>
+        <p>Colored icons show each category at a glance. Press a tool to start right away.</p>
+      </div>
+      <ul class="cat-legend" aria-label="Category colors">
+        <li><span class="cat-dot cat-compress" aria-hidden="true"></span>Compress · convert</li><li><span class="cat-dot cat-topdf" aria-hidden="true"></span>Image ↔ PDF</li><li><span class="cat-dot cat-organize" aria-hidden="true"></span>Organize</li><li><span class="cat-dot cat-edit" aria-hidden="true"></span>Edit · adjust</li><li><span class="cat-dot cat-sign" aria-hidden="true"></span>Sign · fill</li><li><span class="cat-dot cat-protect" aria-hidden="true"></span>Protect · flatten</li><li><span class="cat-dot cat-text" aria-hidden="true"></span>Text · OCR · extract</li>
+      </ul>
+      <div class="tool-group-block" aria-labelledby="tg-image">
+        <div class="tool-group-head">
+          <span class="tg-badge tg-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+          <div>
+            <h2 id="tg-image">Image tools</h2>
+            <p>Compress · convert · HEIC · photos → PDF · merge · rotate · resize · crop · watermark · white background · EXIF</p>
+          </div>
+        </div>
+        <div class="tool-grid-home">
+            <a class="tool-card cat-compress" href="compress.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span>
+              <h3>Compress images</h3>
+              <p>Tune the quality or hit a <b>100KB·200KB·500KB target</b>. Download many at once as a ZIP.</p>
+              <span class="go">Reduce size →</span>
+            </a>
+            <a class="tool-card cat-compress" href="convert.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span>
+              <h3>Convert format</h3>
+              <p>Convert JPG · PNG · WebP to one another. Choose a background color when turning a transparent PNG into JPG.</p>
+              <span class="go">Convert format →</span>
+            </a>
+            <a class="tool-card cat-compress" href="heic.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+              <h3>HEIC converter</h3>
+              <p>iPhone HEIC·HEIF photos to JPG·PNG. Convert and download many at once, ZIP included.</p>
+              <span class="go">Convert HEIC →</span>
+            </a>
+            <a class="tool-card cat-topdf" href="to-pdf.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+              <h3>Photos → PDF</h3>
+              <p>Several photos or a ZIP into one PDF in order. A4 portrait, landscape or image size, with margins.</p>
+              <span class="go">Make PDF →</span>
+            </a>
+            <a class="tool-card cat-organize" href="merge.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span>
+              <h3>Merge images</h3>
+              <p>Join side by side or stacked, or use a 2–4 column grid. Set the gap and background, reorder, and save one image.</p>
+              <span class="go">Merge photos →</span>
+            </a>
+            <a class="tool-card cat-organize" href="rotate.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span>
+              <h3>Rotate · flip</h3>
+              <p>90° left or right, 180°, mirror or flip vertically. Check the preview and apply the same angle to many at once.</p>
+              <span class="go">Rotate &amp; flip →</span>
+            </a>
+            <a class="tool-card cat-edit" href="resize.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
+              <h3>Resize</h3>
+              <p>Set width and height in pixels or use the 25·50·75% presets. Keep the ratio to avoid distortion in bulk.</p>
+              <span class="go">Resize →</span>
+            </a>
+            <a class="tool-card cat-edit" href="crop.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span>
+              <h3>Crop image</h3>
+              <p>Drag to crop exactly what you want. 1:1·4:3·16:9 ratios, 90° rotation, and with several photos saving moves on to the next.</p>
+              <span class="go">Crop →</span>
+            </a>
+            <a class="tool-card cat-edit" href="watermark.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span>
+              <h3>Add a watermark</h3>
+              <p>Add a text or logo watermark. Size, color, opacity, 9 positions and tiling.</p>
+              <span class="go">Add watermark →</span>
+            </a>
+            <a class="tool-card cat-edit" href="white-bg.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span>
+              <h3>Remove white background · stamp/signature</h3>
+              <p>Turn the white background of a scanned stamp, signature or logo into a transparent PNG. Place it on forms and contracts.</p>
+              <span class="go">Make transparent →</span>
+            </a>
+            <a class="tool-card cat-edit" href="exif.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <h3>Remove EXIF</h3>
+              <p>Erase GPS location, camera model and capture time, then scan the result to confirm <b>zero metadata items</b>. ZIP batches.</p>
+              <span class="go">Remove metadata →</span>
+            </a>
+        </div>
+      </div>
+      <div class="tool-group-block" aria-labelledby="tg-pdf">
+        <div class="tool-group-head">
+          <span class="tg-badge tg-pdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg></span>
+          <div>
+            <h2 id="tg-pdf">PDF tools</h2>
+            <p>Compress · TXT/CSV→PDF · PDF→image · merge · organize &amp; extract · split · delete · rotate · crop · watermark · page numbers · redact · metadata removal · sign · flatten · OCR · text extraction</p>
+          </div>
+        </div>
+        <div class="tool-grid-home">
+            <a class="tool-card cat-compress" href="pdf-compress.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span>
+              <h3>Compress PDF</h3>
+              <p>Shrink a PDF to a target size (100KB·500KB·1MB and more). Batch several files.</p>
+              <span class="go">Shrink PDF →</span>
+            </a>
+            <a class="tool-card cat-compress" href="text-to-pdf.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span>
+              <h3>TXT · CSV → PDF</h3>
+              <p>txt·csv·md files or pasted text into a PDF <b>that keeps tables and line breaks</b>, with Korean fonts built in.</p>
+              <span class="go">Convert to PDF →</span>
+            </a>
+            <a class="tool-card cat-topdf" href="pdf-to-img.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span>
+              <h3>PDF → image</h3>
+              <p>Pull PDF pages out as JPG·PNG·WebP. Pick pages, 1x·2x scale, save all as a ZIP.</p>
+              <span class="go">Extract images →</span>
+            </a>
+            <a class="tool-card cat-organize" href="pdf-merge.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span>
+              <h3>Merge PDF</h3>
+              <p>Merge several PDFs into one, in the order you set. Reordering and ZIP input supported.</p>
+              <span class="go">Merge PDF →</span>
+            </a>
+            <a class="tool-card cat-organize" href="pdf-organize.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span>
+              <h3>PDF organize · extract</h3>
+              <p>Drag page thumbnails to reorder, and <b>duplicate, delete or extract selected pages</b> in one view.</p>
+              <span class="go">Organize pages →</span>
+            </a>
+            <a class="tool-card cat-organize" href="pdf-split.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span>
+              <h3>Split PDF</h3>
+              <p>Split by page ranges (<code>1-3, 5</code>) or page by page, and download the parts as a ZIP.</p>
+              <span class="go">Split PDF →</span>
+            </a>
+            <a class="tool-card cat-organize" href="pdf-delete.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span>
+              <h3>Delete pages</h3>
+              <p>Delete only the pages you do not need. Example: <code>2, 4-6</code>.</p>
+              <span class="go">Delete pages →</span>
+            </a>
+            <a class="tool-card cat-organize" href="pdf-rotate.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span>
+              <h3>Rotate PDF</h3>
+              <p>Rotate every page 90°·180°·270°. Several PDFs at once.</p>
+              <span class="go">Rotate PDF →</span>
+            </a>
+            <a class="tool-card cat-edit" href="pdf-crop.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span>
+              <h3>Crop PDF</h3>
+              <p>Drag to trim the margins while <b>keeping the original vector and text quality</b>. All pages or just the current one.</p>
+              <span class="go">Crop PDF →</span>
+            </a>
+            <a class="tool-card cat-edit" href="pdf-watermark.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span>
+              <h3>PDF watermark</h3>
+              <p>Add a diagonal text watermark — Korean text included. Choose opacity and size.</p>
+              <span class="go">Add watermark →</span>
+            </a>
+            <a class="tool-card cat-edit" href="pdf-page-number.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span>
+              <h3>Page numbers</h3>
+              <p>Add page numbers at the bottom or top, centered or right aligned. Three formats.</p>
+              <span class="go">Add numbers →</span>
+            </a>
+            <a class="tool-card cat-edit" href="pdf-redact.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span>
+              <h3>Redact</h3>
+              <p>Cover with black boxes and flatten to an image so the hidden content cannot be restored or searched.</p>
+              <span class="go">Redact →</span>
+            </a>
+            <a class="tool-card cat-edit" href="pdf-metadata.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span>
+              <h3>Remove PDF metadata</h3>
+              <p>Clear document details such as title, author and producing application, plus XMP metadata.</p>
+              <span class="go">Remove metadata →</span>
+            </a>
+            <a class="tool-card cat-sign" href="pdf-sign.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span>
+              <h3>Add signature</h3>
+              <p>Draw a signature by hand and drag it to the page and position you want.</p>
+              <span class="go">Add signature →</span>
+            </a>
+            <a class="tool-card cat-protect" href="pdf-flatten.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span>
+              <h3>Flatten PDF</h3>
+              <p>Flatten signatures, annotations and form fields into a <b>150–200 dpi image</b> so they cannot be edited or selected.</p>
+              <span class="go">Flatten →</span>
+            </a>
+            <a class="tool-card cat-text" href="pdf-ocr.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span>
+              <h3>OCR text recognition</h3>
+              <p>Pull Korean and English text out of scanned PDFs and photos into txt or a searchable PDF.</p>
+              <span class="go">Recognize text →</span>
+            </a>
+            <a class="tool-card cat-text" href="pdf-text.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span>
+              <h3>Extract text</h3>
+              <p>Extract a PDF's text into txt with page separators.</p>
+              <span class="go">Extract text →</span>
+            </a>
+        </div>
+      </div>
+
+      <div class="tool-group-block" aria-labelledby="tg-extra">
+        <div class="tool-group-head">
+          <span class="tg-badge tg-extra" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6l2 3h8"/><path d="M4 12h16"/><path d="M4 18h9"/></svg></span>
+          <div>
+            <h2 id="tg-extra">Extra tools</h2>
+            <p>Resize → compress to target → remove EXIF in one go — the submission pipeline</p>
+          </div>
+        </div>
+        <div class="tool-grid-home">
+            <a class="tool-card cat-protect" href="pipeline.html">
+              <span class="tool-icon cat-bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6l2 3h8"/><path d="M4 12h16"/><path d="M4 18h9"/></svg></span>
+              <h3>Submission pipeline</h3>
+              <p>Resize → compress to a target → remove EXIF in one pass to meet submission rules (<code>200 KB or less · longest side 1200 px or less</code>).</p>
+              <span class="go">Open pipeline →</span>
+            </a>
+        </div>
+      </div>
+      <p class="tools-note">Press a tool to start right away. Several files download as a ZIP and result names stay the same as the originals.</p>
+    </section>
+
+
+    <section aria-labelledby="how-title" style="padding-top:6px">
+      <div class="sec-head">
+        <h2 id="how-title"><span class="n">03</span>How to use</h2>
+        <p>Pick a tool, add your files, and three steps is all it takes</p>
+      </div>
+      <ol class="how">
+        <li><b>Pick a tool</b>Use the image or PDF tool cards above, or the menu at the top.</li>
+        <li><b>Add files</b>Drag files into the drop zone or click to choose. A ZIP is unpacked into the list.</li>
+        <li><b>Run and download</b>Choose your options, run, then press download. One file arrives straight away; several arrive as a ZIP.</li>
+      </ol>
+    </section>
+
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="sec-head">
+        <h2 id="faq-title"><span class="n">04</span>FAQ</h2>
+      </div>
+      <details open>
+        <summary>Are all the image and PDF tools free?</summary>
+        <p>Yes. All 29 tools — 11 image tools, 17 PDF tools and the submission pipeline — are free with no sign-up or install. No daily limits or file size caps.</p>
+      </details>
+      <details>
+        <summary>Are files sent to a server?</summary>
+        <p>No. Images are processed with the browser's Canvas API and PDFs with pdf-lib, pdf.js and Tesseract.js served from this site. No code sends your files over the network, and passing files from the home screen to a tool uses only storage inside your browser (IndexedDB).</p>
+      </details>
+      <details>
+        <summary>Can I upload ZIP files?</summary>
+        <p>Yes. Drop a .zip in the upload box and the browser unpacks it and adds every file inside to the list (subfolders included, __MACOSX and hidden files excluded). When you download results as a ZIP, the original folder structure is kept and the ZIP name starts with filefeather-.</p>
+      </details>
+      <details>
+        <summary>Can I reorder PDF pages or trim the margins?</summary>
+        <p>Yes. In PDF organize &amp; extract you can drag thumbnails or use the arrow buttons to reorder, duplicate, delete and extract selected pages. In PDF crop, drag the margins in the preview and the original vector and text quality is kept.</p>
+      </details>
+      <details>
+        <summary>What if a submission asks for "under 200 KB and longest side under 1200 px"?</summary>
+        <p>In the submission pipeline under the extra tools on the home screen, press the "Resume · government 200 KB (max 1200 px)" preset. It shrinks the longest side to 1200 px and then adjusts quality so the result is 200 KB or less.</p>
+      </details>
+      <details>
+        <summary>Are photo location and camera details (EXIF) removed too?</summary>
+        <p>Yes, with the EXIF remover or the submission pipeline. Results are re-encoded through Canvas, so GPS coordinates, camera model, capture time and XMP metadata do not survive. For PDFs, the PDF metadata remover clears the title, author and XMP.</p>
+      </details>
+      <details>
+        <summary>What happens to result file names?</summary>
+        <p>Original names are kept; only the extension changes when the format changes (photo.jpg → photo.png, report.pdf → report.txt, memo.txt → memo.pdf). When there are several results you get one ZIP whose name starts with filefeather-.</p>
+      </details>
+      <details>
+        <summary>Why don't HEIC photos from my iPhone work?</summary>
+        <p>HEIC is Apple's own format and browsers cannot open it directly. Convert it to JPG or PNG in the HEIC converter first. On the iPhone, Settings &gt; Camera &gt; Formats &gt; "Most Compatible" makes new photos save as JPG.</p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-row">
+      <p style="margin:0">© 2026 FileFeather · everything runs in your browser.</p>
+      <div class="foot-cols">
+        <div class="foot-col"><p class="foot-title" data-i18n="이미지 도구">Image tools</p>
+          <nav class="foot-links" aria-label="Image tools"><a href="compress.html">Compress images</a><a href="convert.html">Convert format</a><a href="heic.html">HEIC converter</a><a href="to-pdf.html">Photos → PDF</a><a href="merge.html">Merge images</a><a href="rotate.html">Rotate · flip</a><a href="resize.html">Resize</a><a href="crop.html">Crop</a><a href="watermark.html">Watermark</a><a href="white-bg.html">Remove white background</a><a href="exif.html">Remove EXIF</a></nav></div>
+        <div class="foot-col"><p class="foot-title" data-i18n="PDF 도구">PDF tools</p>
+          <nav class="foot-links" aria-label="PDF tools"><a href="pdf-compress.html">Compress PDF</a><a href="text-to-pdf.html">TXT·CSV→PDF</a><a href="pdf-to-img.html">PDF → image</a><a href="pdf-merge.html">Merge PDF</a><a href="pdf-organize.html">Organize · extract pages</a><a href="pdf-split.html">Split PDF</a><a href="pdf-delete.html">Delete pages</a><a href="pdf-rotate.html">Rotate PDF</a><a href="pdf-crop.html">Crop PDF</a><a href="pdf-watermark.html">PDF watermark</a><a href="pdf-page-number.html">Page numbers</a><a href="pdf-redact.html">Redact</a><a href="pdf-metadata.html">Remove PDF metadata</a><a href="pdf-sign.html">Add signature</a><a href="pdf-flatten.html">Flatten PDF</a><a href="pdf-ocr.html">OCR text recognition</a><a href="pdf-text.html">Extract text</a></nav></div>
+      </div>
+    </div>
+    <nav class="foot-links foot-legal" aria-label="Policy menu">
+      <a href="privacy.html">Privacy policy</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <nav class="foot-links foot-lang" aria-label="Language"><a href="../" hreflang="ko" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="../" hreflang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="../assets/vendor/fflate.min.js?v=20"></script>
+<script src="../assets/i18n-static.js?v=20"></script>
+<script src="../assets/i18n.js?v=20"></script>
+<script src="../assets/common.js?v=20"></script>
+<script src="../assets/home.js?v=20"></script>
+<script src="../assets/nav.js?v=20"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+1	Add a text or logo watermark to your photos. Size, color, opacity, 9 positions and tiling, batch application to many photos with ZIP download, and a live preview. Photos are never sent to a server.
+2	Add a Watermark — Text or Logo, Batch | FileFeather
+3	Add a text or logo watermark and adjust 9 positions, tiling and opacity. Several photos at once as a ZIP.
+4	FileFeather — Watermark
+5	Watermark type
+6	e.g. © your brand or nickname
+7	Watermark color
+8	White
+9	Red
+10	Orange
+11	Green
+12	Pick a color
+13	Watermark position
+14	Top left
+15	Top center
+16	Top right
+17	Middle left
+18	Center
+19	Middle right
+20	Bottom left
+21	Bottom center
+22	Bottom right
+23	Watermark preview
+24	What happens if I leave the text empty?
+25	No default text is filled in. With empty text nothing is drawn in the preview and the save button stays disabled — that way a default watermark can never end up on your photos by accident. Type the text you want on the photos.
+26	What kind of logo file should I use?
+27	A PNG with a transparent background is best. A JPG logo carries its white rectangle along. A logo around 500–1000 px wide stays crisp even on large photos.
+28	Can I add it to many photos at once?
+29	Yes. Add several photos and they are all processed with the same settings. When there are two or more results they come as one ZIP, and names stay as the originals (only the extension changes when the format changes).
+30	How do I set the watermark size?
+31	Size is a percentage of the photo's width. Around 6–10% suits text and 15–25% suits logos. Because it is relative, the watermark looks about the same on small and large photos.
+32	Are transparent PNG photos saved as transparent?
+33	With PNG as the output format the transparent areas are kept. JPG does not support transparency, so transparent parts are filled with white. The checkerboard in the preview marks transparent areas.
+34	Can I use iPhone HEIC photos?
+35	Browsers cannot open HEIC directly. On the iPhone, Settings > Camera > Formats > "Most Compatible" saves new photos as JPG. For HEIC photos you already took, share them as JPG from the Photos app or convert them first, then add them.
+36	No. The watermark is drawn with the browser's Canvas API only on your device. Files never go over the network and the originals are not stored anywhere.
+37	{{e0}} › Watermark
+38	Add text or a logo image and adjust the position, size and opacity. The preview updates immediately, and several photos can be processed at once and downloaded as a ZIP.
+39	Type
+40	Text
+41	Logo image
+42	Text
+43	Type the text to place on the photos. Nothing is saved while it is empty.
+44	Color
+45	Custom
+46	Not chosen yet
+47	A transparent PNG logo is recommended
+48	Choose
+49	A transparent-background PNG sits cleanly on the photo. A JPG logo brings its white rectangle along.
+50	A percentage of the photo's width, so it lands at the same relative size on large photos.
+51	Tile repeat
+52	PNG (original quality, keeps transparency)
+53	JPG (smaller)
+54	Watermark and download
+55	Add photos and type the text to enable saving.
+56	Paste with <b>Ctrl+V</b> · several at once · <b>ZIP</b> is unpacked too
+57	{{e0}} photos added
+58	Click a photo to change the preview. Saving puts the same watermark on every added photo.
+59	Choose text or logo image in <b>Type</b>. For text pick the wording and color; for a logo choose a PNG file.
+60	Adjust the size, opacity and position (9 spots or tiling) and check it in the preview.
+61	Press <b>Watermark and download</b>. Several photos come as one ZIP; a single photo is saved as is.
+62	FAQ
+63	A <b>PNG</b> with a transparent background is best. A JPG logo carries its white rectangle along. A logo around 500–1000 px wide stays crisp even on large photos.
+64	Yes. Add several photos and they are all processed with the same settings. When there are two or more results they come as one <b>ZIP</b>, and names stay as the originals (only the extension changes when the format changes).
+65	Browsers cannot open HEIC directly. On the iPhone, <b>Settings &gt; Camera &gt; Formats</b> > "Most Compatible" saves new photos as JPG. For HEIC photos you already took, share them as JPG from the Photos app or convert them in {{e0}} first, then add them.

@@ -1,0 +1,28 @@
+1	Render every page of a PDF as a high-resolution 150–300 dpi image and save it as a new PDF. Signatures, annotations and filled form fields become impossible to edit or select. Nothing uploaded; everything runs in your browser.
+2	Flatten PDF — Lock Signatures, Forms and Annotations (150–300 dpi) (Free) | FileFeather
+3	FileFeather — Flatten PDF
+4	What changes when I flatten it?
+5	Text, graphics, annotations and form fields on each page are baked into an image, so PDF viewers can no longer select, copy or search the text, fill forms or edit annotations. Use it to lock signatures, stamps and completed forms.
+6	Which resolution should I choose?
+7	150 dpi (default) is enough for screen checks and submissions and keeps the file smallest. 200 dpi is for just before printing, 300 dpi is sharpest for print but larger.
+8	Is the result really uneditable?
+9	Yes. The result is reopened and every page is checked for a remaining text layer, which is shown with the result. It normally comes out at 0, with everything left as an image only.
+10	No. Pages are drawn with pdf.js and the new PDF is built with pdf-lib, all inside the browser.
+11	Does the file get larger?
+12	Because it is stored as images it can be larger than the original. If you need it smaller, lower the resolution to 150 dpi or run the result through the PDF compression tool once more.
+13	Flatten PDF — lock signatures, annotations and forms
+14	{{e0}} › PDF tools › Flatten PDF
+15	Every page is baked into a high-resolution image so signatures, annotations and filled form fields can no longer be edited, and saved as a new PDF. The result is a locked document where text cannot be selected and forms cannot be filled.
+16	Flatten settings
+17	Resolution
+18	150 dpi — sharp and light
+19	200 dpi — high quality
+20	300 dpi — for print
+21	Each page is redrawn as an image and saved as a new PDF. The result is a locked document where text cannot be selected or copied, forms cannot be filled and annotations cannot be edited.
+22	Use it to lock signatures, stamps and form fields. The file can be larger than the original.
+23	No PDFs yet. Add the PDF to flatten.
+24	Add the PDFs to flatten. Several files or a ZIP work too.
+25	Choose the <b>resolution</b>. 150 dpi is for checking a document, 200 dpi for just before printing and 300 dpi is sharp for print.
+26	Press <b>Run and download</b> and every page is redrawn as an image into a new PDF. The result also shows whether any text layer is left (0 items).
+27	FAQ — flatten PDF
+28	No. Pages are drawn with <b>pdf.js</b> and the new PDF is built with <b>pdf-lib</b>, all inside the browser.

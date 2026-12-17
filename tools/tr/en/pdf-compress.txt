@@ -1,0 +1,27 @@
+1	Shrink a PDF to a target size such as 100KB·200KB·500KB·1MB. It first tries re-saving, and when that is not enough it redraws pages as images and fits the target automatically. Runs only in your browser.
+2	Compress PDF — Shrink a PDF to a Target Size (Free) | FileFeather
+3	FileFeather — Compress PDF
+4	Does the PDF really get under the target?
+5	It first re-saves the PDF structure and checks whether that lands under the target. If not, it redraws pages as images and binary-searches the scale in 7 steps, taking the largest result under the target. A PDF that is already very small may not shrink further.
+6	Will the text get blurry or unselectable?
+7	When pages are redrawn as images the text looks the same on screen, but inside the PDF it becomes a picture instead of text, so selecting and searching can stop working. PDFs that hit the target by re-saving keep their text.
+8	Is the PDF sent to a server?
+9	No. Compression runs only on your device with pdf-lib and pdf.js served from this site. Nothing goes over the network.
+10	Results keep the original file name. With several files they download as a ZIP (filefeather-pdf-compressed.zip).
+11	Can I shrink a password-protected PDF?
+12	It will not open. Save a copy without the password and upload that.
+13	Compress PDF — shrink to a target size
+14	{{e0}} › PDF tools › Compress PDF
+15	Shrinks a PDF below the target size you set. It first tries a near-lossless re-save, and if that is still too large it redraws pages as images and finds the scale automatically.
+16	Redrawing pages as images can stop text from being selectable. If the target is met by re-saving, the text stays intact.
+17	Run and download
+18	Drop PDF files here or click to choose
+19	PDF · several files at once · <b>ZIP</b> files are opened and their PDFs taken out
+20	No PDFs yet. Add the PDF you want to shrink.
+21	Add the PDFs to shrink. Several files or a ZIP can be added at once.
+22	Choose the target size (100KB·200KB·500KB·1MB and more).
+23	Press <b>Run and download</b> and the results appear; check the new size and the reduction in the list.
+24	With several files use <b>Download all as ZIP</b>. Result names match the originals.
+25	FAQ — compress PDF
+26	No. Compression runs only on your device with <b>pdf-lib</b> and <b>pdf.js</b> served from this site. Nothing goes over the network.
+27	Results keep the original file name. With several files they download as a ZIP (<code>filefeather-pdf-compressed.zip</code>).

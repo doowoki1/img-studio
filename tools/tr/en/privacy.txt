@@ -1,0 +1,32 @@
+1	FileFeather privacy policy. All image and PDF processing runs only inside the visitor's browser (Canvas/WASM) and files are never sent to a server. No sign-up or login, no advertising or analytics cookies at present, plus browser temporary storage and how to get in touch.
+2	Privacy Policy | FileFeather
+3	Photos are never sent to a server; they are processed only in your browser. What we do not collect, browser temporary storage, and cookies.
+4	FileFeather — Privacy policy
+5	{{e0}} › Privacy policy
+6	FileFeather processes photos and PDFs inside your browser and never sends them to a server. This page explains what information it handles and what it does not.
+7	Effective 16 December 2026
+8	1. Images and PDFs are never sent to a server
+9	All image and PDF processing on this site runs inside your browser using the <b>Canvas API</b> and libraries served from this site (pdf-lib, pdf.js, Tesseract.js, HEIC decoding, ZIP unpacking and WASM included). At no step of image compression, resizing, cropping, format conversion, watermarking, HEIC conversion, white background removal, EXIF removal, rotation, merging or photos → PDF, nor of PDF merging, page organizing and extraction, splitting, compression, rotation, page deletion, cropping, watermarking, page numbering, metadata removal, signing, redaction, flattening, OCR, text extraction or TXT/CSV → PDF is a file uploaded to this site's server or any outside server.
+10	Originals and results stay on your device; the site does not store or view your files.
+11	Neither photos nor PDFs are sent to a server. There is nowhere to send them, so the site never collects your files either.
+12	2. No sign-up and no login
+13	The site can be used without creating an account, and it does not ask for personal details such as your name, phone number or address. There are no comments, boards or save features.
+14	3. Temporary storage inside your browser
+15	When photos added on the home screen are passed to the tool you choose, they are kept briefly in browser storage (<b>IndexedDB</b>). That record stays in the same browser and is never sent to a server.
+16	The tool page deletes the record as soon as it receives the photos.
+17	Records older than one hour are cleaned up automatically.
+18	Clearing this site's data in your browser settings deletes them immediately.
+19	4. Cookies and access logs
+20	The site currently uses no advertising or analytics tools (Google Analytics, Google AdSense and the like) and sets no cookies of its own.
+21	The site is served through <b>GitHub Pages</b>, so the hosting provider may keep basic access logs such as IP address, browser information and request time for operations and security. Those logs are not used to inspect your photos or edits.
+22	If advertising or analytics are introduced later, the cookies used and how to refuse or opt out will be announced in this policy first, with any consent required by law obtained beforehand.
+23	5. Requests made outside the site
+24	The libraries needed for processing (HEIC decoding, ZIP unpacking, pdf-lib for creating and editing PDFs, pdf.js for viewing, Tesseract.js and its language data for OCR, Korean fonts such as fontkit and Noto Sans KR) are all downloaded directly from this site. Opening a page here requests the page and its files from the host (GitHub Pages) and nothing else — no fonts, images or scripts are requested from other services.
+25	6. What you write in an enquiry
+26	Enquiries are accepted through the GitHub issue described in {{e0}}. Anything written in a GitHub issue becomes public, so do not include personal details, sensitive content or personal photos and documents. The site does not separately ask for your name or contact details.
+27	7. Children's personal information
+28	The site collects no personal information, so it collects no children's personal information either.
+29	8. Changes to this policy
+30	When the content changes, the change and its effective date are posted on this page. Important changes are announced before they take effect.
+31	9. Contact
+32	If you have a question about this policy or about privacy, let us know through {{e0}}.

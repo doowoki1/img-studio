@@ -1,0 +1,25 @@
+1	Erase a PDF's title, author, subject, keywords, producing application, creation dates and XMP metadata. The result is reopened to confirm zero traces remain. Runs only in your browser.
+2	Remove PDF Metadata — Delete Title, Author and Document Info (Free) | FileFeather
+3	FileFeather — Remove PDF metadata
+4	What is in PDF metadata?
+5	A PDF may carry document info such as title, author, subject, keywords, producing application and creation and modification dates (the Info dictionary), plus XMP metadata. This tool clears both.
+6	Is it really removed completely?
+7	After clearing, the result is reopened with the same reader and the remaining title, author, subject, keywords, producing application, creation and modification dates and XMP are counted and shown with the result. It normally comes out at 0. EXIF inside images embedded in the PDF is outside this tool's scope.
+8	No. Metadata removal runs only on your device with pdf-lib served from this site.
+9	Does the quality or content change?
+10	Page content is untouched; only the document info is cleared. Text, graphics and page layout stay as they were.
+11	Can I clear several PDFs at once?
+12	Yes. Metadata is cleared from every PDF you add, and with several results they download as filefeather-pdf-clean.zip.
+13	Remove PDF metadata — erase document info traces
+14	{{e0}} › PDF tools › Remove PDF metadata
+15	Clears the title, author, subject, keywords, producing application, creation and modification dates and XMP metadata inside a PDF. The result file is reopened and checked for remaining traces too.
+16	What is removed
+17	The PDF info dictionary's <b>Title · Author · Subject · Keywords · Producer · Creator · CreationDate · ModDate · Trapped</b> and the catalog's <b>XMP Metadata</b> are cleared.
+18	The result file is reopened to confirm zero metadata traces remain.
+19	No PDFs yet. Add the PDF whose metadata you want to clear.
+20	Add the PDFs whose metadata you want to clear. Several files or a ZIP work too.
+21	Press <b>Run and download</b> and the document info and XMP metadata are cleared and saved as a new PDF.
+22	Check the number of removed items and whether <b>0 traces remain</b> in the result list.
+23	FAQ — remove PDF metadata
+24	No. Metadata removal runs only on your device with <b>pdf-lib</b> served from this site.
+25	Yes. Metadata is cleared from every PDF you add, and with several results they download as <code>filefeather-pdf-clean.zip</code>.

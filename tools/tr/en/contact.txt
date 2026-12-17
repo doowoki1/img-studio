@@ -1,0 +1,58 @@
+1	FileFeather contact form. Pick a type, add a subject and message, and a GitHub issue page opens with everything filled in. You can report a problem without sharing any personal information, and the most common questions are answered here too.
+2	Contact — Form and Common Questions | FileFeather
+3	Write the type, subject and message and it goes straight to a GitHub issue. No personal details needed.
+4	FileFeather — Contact
+5	e.g. The third file is missing from the merged PDF
+6	Describe what you were trying to do, what you expected and what actually happened, in that order — it is the fastest way to get it checked. Copy any error message exactly.
+7	e.g. Chrome 131 · Galaxy S23
+8	e.g. twelve 4MB JPGs, a 5-page scanned PDF
+9	Extra tools
+10	Contact
+11	{{e0}} › Contact
+12	Report a bug, suggest a feature or flag wrong instructions. Fill in the form below and a <b>GitHub issue page opens with the subject and message filled in</b>. Even without a GitHub account you can copy what you wrote.
+13	Contact form
+14	Type, subject and message are all it takes. Adding the environment helps find the cause faster.
+15	Type of enquiry
+16	Bug report
+17	Feature request
+18	Wrong instructions
+19	How to use
+20	Privacy · other
+21	Subject
+22	Message
+23	Environment (optional)
+24	Tool used
+25	Not applicable
+26	Crop image
+27	Remove white background · stamp
+28	PDF organize · extract
+29	Submission pipeline
+30	Browser · device
+31	File type · size
+32	{{e0}} I have not included names, contact details, ID numbers or personal photos — anything that should not be public.
+33	Add a subject or a message first. If the subject is empty, the first line is used as the title.
+34	Open a GitHub issue
+35	Copy what I wrote
+36	"Open a GitHub issue" opens a new issue page with the subject and message already filled in. Posting it needs a GitHub login, and the issue is public.
+37	With JavaScript off, please write directly in {{e0}}.
+38	No GitHub account?
+39	Fill in the form above and press <b>Copy what I wrote</b>.
+40	The text is copied as a tidy report — create an account, paste it into a new issue, and it is submitted.
+41	If creating an account is hard, keep the copied text in a messenger or note so it can serve as a reference when the site is fixed.
+42	Check these first
+43	{{e0}} — whether files reach a server and what is stored
+44	{{e0}} — what you may use the tools for and who is responsible
+45	{{e0}} — whether the feature you need already exists
+46	Common questions
+47	Can I attach a photo or file to an issue?
+48	Issues are public, so do not upload personal photos, ID cards or contracts. Describing <b>the symptoms and the file type and size</b> is usually enough for us to check the problem.
+49	Can I contact you without a GitHub account?
+50	To <b>post</b> an issue you need a GitHub account. The form text is copied as a tidy report with <b>Copy what I wrote</b>, so once you have an account you can paste it straight in. Either way, every tool on the site works without an account.
+51	How long does a reply take?
+52	Issues are looked at as soon as possible, but no reply to every request or adoption of every suggestion can be promised. Problems that can be fixed are announced as the site is updated.
+53	Are files sent to a server?
+54	No. All image and PDF processing runs in your browser and no code sends files over the network. The details are in {{e0}}.
+55	Where do I send advertising, partnership or collaboration enquiries?
+56	Use the same form, choose <b>Privacy · other</b> as the type and put "partnership" in the subject. Adding the site name and what you have in mind helps.
+57	I found a wrong instruction
+58	Tell us which page and which sentence, and how it actually behaves. Choose <b>Wrong instructions</b> as the type.

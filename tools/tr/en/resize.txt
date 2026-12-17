@@ -1,0 +1,41 @@
+1	Enter width and height in pixels, or shrink by 75%·50%·25%. Lock the ratio to process several photos without distortion, and download them as a ZIP.
+2	Resize Image — Photo Resizer | FileFeather
+3	Set pixels or use the 75%·50%·25% presets to change photo size. Ratio lock and batch processing.
+4	FileFeather — Resize image
+5	Width (px)
+6	Width
+7	Height (px)
+8	Height
+9	Can I enter width and height in pixels?
+10	In <b>Pixels</b> mode, type a width and — with <b>Lock aspect ratio</b> on — the height is calculated from each photo's ratio. Unlock the ratio to enter both yourself, though photos may look stretched.
+11	How much smaller do the percentage presets make it?
+12	There are presets for <b>Shrink to 75% · Shrink to 50% · Shrink to 25% · Original size</b>. The number on each button is how much the photo actually shrinks: 50% halves each side, so the pixel count becomes a quarter, and 75% leaves each side at a quarter of the original. Original size keeps the size and only re-saves the format or file size.
+13	Can I make several photos the same size at once?
+14	Yes. The same settings apply to every photo you add. When there are two or more results they come as one <b>ZIP</b>, and names stay as the originals (only the extension changes when the format changes).
+15	Does enlarging beyond the original improve quality?
+16	No. Enlarging only interpolates smoothly; it does not create detail that was not there. It is best used to shrink to the original size or below.
+17	No. Resizing uses the browser's Canvas API and runs only on your device. Files never go over the network and originals are not stored.
+18	Resize image
+19	{{e0}} › Resize
+20	Enter width and height in pixels or shrink by percentage. Locking the ratio keeps photos from stretching.
+21	Size settings
+22	How to resize
+23	Pixels
+24	Percent
+25	Size (px)
+26	{{e0}} Lock aspect ratio
+27	With the ratio locked, the height is calculated from each photo to match the width you enter.
+28	Shrink by
+29	Shrink to 50%
+30	Shrink to 75%
+31	Shrink to 25%
+32	Original size
+33	The number on each button is how much the photo actually shrinks. For example, "Shrink to 75%" turns a 1600×1200 photo into 400×300.
+34	Paste with <b>Ctrl+V</b> · several photos with the same settings · <b>ZIP</b> is unpacked too
+35	No images yet. Drop photos and the results appear here.
+36	Drop photos or add them with <b>Choose files</b> (or <b>Ctrl+V</b>). You can add several at once.
+37	In <b>How to resize</b>, choose <b>Pixels</b> or <b>Percent</b>. In Pixels mode a height is calculated from the width you enter, keeping the ratio.
+38	Choose the <b>output format</b> if needed, and check the new sizes and file sizes in the result list.
+39	FAQ — resize
+40	There are presets for <b>Shrink to 75% · Shrink to 50% · Shrink to 25% · Original size</b>. The number on each button is how much the photo actually shrinks — "Shrink to 75%" leaves each side at a quarter of the original, and "Shrink to 50%" halves each side (a quarter of the pixels). Original size keeps the size and only re-saves the format or file size.
+41	Yes. The same settings apply to every photo you add. When there are two or more results they come as one <b>ZIP</b>, and names stay as the originals (only the extension changes when the format changes). The <b>A → Z</b>·<b>Z → A</b> buttons above the list sort by file name.

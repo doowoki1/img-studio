@@ -1,0 +1,36 @@
+1	Turn sideways photos 90° at a time, rotate by 180°, or mirror and flip them. Check the result instantly in the preview, process several photos with the same settings, and download them as a ZIP.
+2	Rotate & Flip Image — Turn Photos 90°·180° | FileFeather
+3	90° left or right, 180°, mirror and flip. Live preview, batch processing and ZIP.
+4	FileFeather — Rotate & flip images
+5	Rotation preview
+6	Can I rotate several photos by the same angle at once?
+7	With <b>Apply to all photos</b> on, the rotate and flip buttons apply to every photo in the list. Turn it off to change only the photo selected in the list, which is what you need when photos were taken in different orientations.
+8	Do rotations add up?
+9	Yes. Pressing <b>90° right</b> twice gives 180°, and four times brings it back to the start. Each photo's current angle is shown in the list, and <b>Reset rotation and flip</b> puts it back.
+10	Can I combine flipping and rotating?
+11	Yes. Rotation is applied first and then the mirror or flip, in the same order in the preview and the result. A mirrored photo flips text and logos like a mirror, so check before saving.
+12	What about quality and file size?
+13	Rotating and flipping redraw the photo onto a new canvas. JPG is saved at 92% quality, where the difference is hardly visible, and the resolution is unchanged (a 90° rotation only swaps width and height).
+14	No. Rotating and flipping use the browser's Canvas API and run only on your device. Files never go over the network and originals are not stored.
+15	Rotate · flip images
+16	{{e0}} › Rotate · flip
+17	Turn sideways photos 90° at a time or flip them horizontally or vertically. Check the preview instantly and process several at once.
+18	Rotate · flip
+19	{{e0}} Apply to all photos
+20	Turned off, it applies only to the photo selected in the list.
+21	Transform
+22	↺ 90° left
+23	↻ 90° right
+24	Rotate 180°
+25	⇋ Mirror
+26	⇅ Flip
+27	Reset rotation and flip
+28	Paste with <b>Ctrl+V</b> · several at once · <b>ZIP</b> is unpacked too
+29	Add a photo and the preview appears here.
+30	{{e0}} photos
+31	0 transformed
+32	No images yet. Drop photos and the list and preview appear.
+33	Drop photos or add them with <b>Choose files</b> (or <b>Ctrl+V</b>). Click a photo in the list to preview it.
+34	Press <b>90° left · 90° right · 180° · Mirror · Flip</b>. Each press adds to the angle.
+35	With <b>Apply to all photos</b> on it changes everything, off it changes only the selected photo. Check it in the preview above.
+36	FAQ — rotate & flip

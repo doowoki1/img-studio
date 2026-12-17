@@ -12,6 +12,8 @@
     quality: 0.8,
     targetKb: 100,
     allowResize: true,
+    keepQuality: true,
+    minQuality: 0.30,
     type: 'keep',
     runToken: 0
   };
@@ -30,6 +32,7 @@
     targetVal: $('#target-val'),
     targetNote: $('#target-note'),
     allowResize: $('#allow-resize'),
+    keepQuality: $('#keep-quality'),
     format: $('#format'),
     reset: $('#reset'),
     rows: $('#rows'),
@@ -350,8 +353,8 @@
   }
 
   /* 품질을 이진 탐색해 목표 이하이면서 가장 높은 품질을 찾는다 */
-  async function searchQuality(canvas, type, targetBytes, hint) {
-    let lo = 0.12;
+  async function searchQuality(canvas, type, targetBytes, hint, floor) {
+    let lo = Math.max(0.12, floor || 0.12);
     let hi = 0.98;
     let best = null;
     const first = await encodeAt(canvas, type, hint);
@@ -387,6 +390,7 @@
       const type = targetTypeFor(item);
       const tunable = type !== 'image/png';
       const scales = state.allowResize ? [1, 0.8, 0.62, 0.48, 0.36, 0.27, 0.2, 0.14] : [1];
+      const floor = state.keepQuality ? state.minQuality : 0.12;
 
       for (let s = 0; s < scales.length; s++) {
         const scale = scales[s];
@@ -397,10 +401,27 @@
         });
         let hit = null;
         if (tunable) {
-          hit = await searchQuality(canvas, type, targetBytes, 0.82);
+          hit = await searchQuality(canvas, type, targetBytes, 0.82, floor);
         } else {
           const blob = await encodeAt(canvas, type);
           if (blob.size <= targetBytes) hit = { blob: blob, q: 1 };
+        }
+        /* 마지막 배율에서도 목표에 못 미치면, 하한 품질 결과라도 돌려주고 알린다 */
+        if (!hit && tunable && s === scales.length - 1) {
+          const blob = await encodeAt(canvas, type, floor);
+          return {
+            blob: blob,
+            name: I.fileNameFor(item.name, type),
+            type: type,
+            kept: false,
+            targetBytes: targetBytes,
+            floorHit: true,
+            detail: t('compress.target.floorDetail', {
+              pct: Math.round(floor * 100),
+              size: I.formatBytes(blob.size),
+              target: targetLabel(state.targetKb)
+            })
+          };
         }
         if (hit) {
           const resized = scale < 1;
@@ -567,6 +588,15 @@
   if (els.allowResize) {
     els.allowResize.addEventListener('change', function () {
       state.allowResize = !!els.allowResize.checked;
+      scheduleRun();
+    });
+  }
+
+  if (els.keepQuality) {
+    els.keepQuality.addEventListener('change', function () {
+      state.keepQuality = !!els.keepQuality.checked;
+      state.minQuality = state.keepQuality ? 0.30 : 0.12;
+      if (els.floorNote) els.floorNote.hidden = !state.keepQuality;
       scheduleRun();
     });
   }

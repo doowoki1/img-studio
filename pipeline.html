@@ -6,13 +6,18 @@
 <title>제출용 파이프라인 — 리사이즈·200KB 압축·EXIF 제거 한 번에 | FileFeather</title>
 <meta name="description" content="리사이즈 → 목표 용량 압축(100KB·200KB·500KB·1MB) → EXIF 메타데이터 자동 제거를 한 화면에서. 관공서·이력서·스마트스토어 프리셋, ZIP 통째 일괄 처리와 폴더 구조 유지 ZIP 출력, 처리 전후 파일 크기와 메타데이터 상태 표시. 사진은 서버로 전송되지 않습니다.">
 <link rel="canonical" href="https://doowoki1.github.io/img-studio/pipeline.html">
-<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pipeline.html">
+<link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pipeline.html">
+<link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pipeline.html">
+<link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pipeline.html"><meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FileFeather">
 <meta property="og:title" content="제출용 파이프라인 — 리사이즈·압축·EXIF 제거 | FileFeather">
 <meta property="og:description" content="리사이즈 → 목표 용량 압축 → EXIF 제거를 한 흐름으로. 200KB·1200px 같은 제출 규격에 맞춰 여러 장을 한 번에.">
 <meta property="og:url" content="https://doowoki1.github.io/img-studio/pipeline.html">
-<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=19">
+<meta property="og:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=20">
 <meta property="og:image:alt" content="FileFeather — 제출용 파이프라인">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="제출용 파이프라인 — 리사이즈·압축·EXIF 제거 | FileFeather">
 <meta name="twitter:description" content="200KB·1200px 규격에 맞춰 리사이즈·압축·EXIF 제거를 한 번에 처리합니다.">
-<meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=19">
+<meta name="twitter:image" content="https://doowoki1.github.io/img-studio/assets/og.png?v=20">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=20">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,27 +76,84 @@
   ]
 }
 </script>
+<!--ff-jsonld-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FileFeather",
+      "item": "https://doowoki1.github.io/img-studio/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "부가 도구",
+      "item": "https://doowoki1.github.io/img-studio/#tg-extra"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "제출용 파이프라인 — 리사이즈 · 목표 용량 압축 · EXIF 제거",
+      "item": "https://doowoki1.github.io/img-studio/pipeline.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "제출용 파이프라인 — 리사이즈 · 목표 용량 압축 · EXIF 제거",
+  "url": "https://doowoki1.github.io/img-studio/pipeline.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "리사이즈 → 목표 용량 압축(100KB·200KB·500KB·1MB) → EXIF 메타데이터 자동 제거를 한 화면에서. 관공서·이력서·스마트스토어 프리셋, ZIP 통째 일괄 처리와 폴더 구조 유지 ZIP 출력, 처리 전후 파일 크기와 메타데이터 상태 표시. 사진은 서버로 전송되지 않습니다.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FileFeather",
+    "url": "https://doowoki1.github.io/img-studio/"
+  }
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="본문으로 바로가기">본문으로 바로가기</a>
 <div class="topline"><div class="wrap"><span><b>서버 전송 0%</b> · 파일이 기기 밖으로 나가지 않습니다</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ZIP 그대로 업로드 · 폴더 구조 유지</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">원본 파일명 그대로 저장</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">로그인 없음 · 무료 무제한</span></div></div>
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="brand" href="./">
       <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
-      FileFeather <small>이미지 · PDF 도구</small>
+      FileFeather <small data-i18n="이미지 · PDF 도구">이미지 · PDF 도구</small>
     </a>
     <nav class="nav-links" aria-label="도구 메뉴">
-      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">이미지 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title">이미지 도구</p><div class="dd-grid"><a href="compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span><span class="dd-label">이미지 압축</span></a><a href="convert.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span><span class="dd-label">포맷 변환</span></a><a href="heic.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dd-label">HEIC 변환</span></a><a href="to-pdf.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="dd-label">사진 → PDF</span></a><a href="merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span><span class="dd-label">이미지 합치기</span></a><a href="rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span><span class="dd-label">회전·뒤집기</span></a><a href="resize.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><span class="dd-label">크기 조절</span></a><a href="crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span><span class="dd-label">자르기</span></a><a href="watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span><span class="dd-label">워터마크</span></a><a href="white-bg.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label">흰 배경 제거</span></a><a href="exif.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dd-label">EXIF 제거</span></a></div></div></div>
-      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDF 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title">PDF 도구</p><div class="dd-grid"><a href="pdf-compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span><span class="dd-label">PDF 압축</span></a><a href="text-to-pdf.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span><span class="dd-label">TXT·CSV→PDF</span></a><a href="pdf-to-img.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span><span class="dd-label">PDF → 이미지</span></a><a href="pdf-merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span><span class="dd-label">PDF 합치기</span></a><a href="pdf-organize.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span><span class="dd-label">페이지 정리·추출</span></a><a href="pdf-split.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span><span class="dd-label">PDF 나누기</span></a><a href="pdf-delete.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span><span class="dd-label">페이지 삭제</span></a><a href="pdf-rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span><span class="dd-label">PDF 회전</span></a><a href="pdf-crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span><span class="dd-label">PDF 자르기</span></a><a href="pdf-watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span><span class="dd-label">PDF 워터마크</span></a><a href="pdf-page-number.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span><span class="dd-label">페이지 번호</span></a><a href="pdf-redact.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span><span class="dd-label">개인정보 가리기</span></a><a href="pdf-metadata.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label">PDF 메타데이터 제거</span></a><a href="pdf-sign.html"><span class="dd-ico cat-bg cat-sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span><span class="dd-label">서명 넣기</span></a><a href="pdf-flatten.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span><span class="dd-label">PDF 평면화</span></a><a href="pdf-ocr.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span><span class="dd-label">OCR 문자 인식</span></a><a href="pdf-text.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="dd-label">텍스트 추출</span></a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">이미지 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title" data-i18n="이미지 도구">이미지 도구</p><div class="dd-grid"><a href="compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span><span class="dd-label" data-i18n="이미지 압축">이미지 압축</span></a><a href="convert.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span><span class="dd-label" data-i18n="포맷 변환">포맷 변환</span></a><a href="heic.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="HEIC 변환">HEIC 변환</span></a><a href="to-pdf.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="dd-label" data-i18n="사진 → PDF">사진 → PDF</span></a><a href="merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span><span class="dd-label" data-i18n="이미지 합치기">이미지 합치기</span></a><a href="rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span><span class="dd-label" data-i18n="회전·뒤집기">회전·뒤집기</span></a><a href="resize.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><span class="dd-label" data-i18n="크기 조절">크기 조절</span></a><a href="crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span><span class="dd-label" data-i18n="자르기">자르기</span></a><a href="watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span><span class="dd-label" data-i18n="워터마크">워터마크</span></a><a href="white-bg.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="흰 배경 제거">흰 배경 제거</span></a><a href="exif.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dd-label" data-i18n="EXIF 제거">EXIF 제거</span></a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDF 도구 <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title" data-i18n="PDF 도구">PDF 도구</p><div class="dd-grid"><a href="pdf-compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span><span class="dd-label" data-i18n="PDF 압축">PDF 압축</span></a><a href="text-to-pdf.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span><span class="dd-label">TXT·CSV→PDF</span></a><a href="pdf-to-img.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span><span class="dd-label" data-i18n="PDF → 이미지">PDF → 이미지</span></a><a href="pdf-merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span><span class="dd-label" data-i18n="PDF 합치기">PDF 합치기</span></a><a href="pdf-organize.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span><span class="dd-label" data-i18n="페이지 정리·추출">페이지 정리·추출</span></a><a href="pdf-split.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span><span class="dd-label" data-i18n="PDF 나누기">PDF 나누기</span></a><a href="pdf-delete.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span><span class="dd-label" data-i18n="페이지 삭제">페이지 삭제</span></a><a href="pdf-rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span><span class="dd-label" data-i18n="PDF 회전">PDF 회전</span></a><a href="pdf-crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 자르기">PDF 자르기</span></a><a href="pdf-watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span><span class="dd-label" data-i18n="PDF 워터마크">PDF 워터마크</span></a><a href="pdf-page-number.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span><span class="dd-label" data-i18n="페이지 번호">페이지 번호</span></a><a href="pdf-redact.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span><span class="dd-label" data-i18n="개인정보 가리기">개인정보 가리기</span></a><a href="pdf-metadata.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 메타데이터 제거">PDF 메타데이터 제거</span></a><a href="pdf-sign.html"><span class="dd-ico cat-bg cat-sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span><span class="dd-label" data-i18n="서명 넣기">서명 넣기</span></a><a href="pdf-flatten.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 평면화">PDF 평면화</span></a><a href="pdf-ocr.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span><span class="dd-label" data-i18n="OCR 문자 인식">OCR 문자 인식</span></a><a href="pdf-text.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="dd-label" data-i18n="텍스트 추출">텍스트 추출</span></a></div></div></div>
     </nav>
+    <div class="lang-switch" role="group" aria-label="언어">
+      <a class="lang-link is-on" href="./" hreflang="ko" lang="ko" aria-current="true">KO</a>
+      <a class="lang-link" href="en/pipeline.html" hreflang="en" lang="en">EN</a>
+      <a class="lang-link" href="ja/pipeline.html" hreflang="ja" lang="ja">日本語</a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <div class="page-head">
     <p class="crumbs"><a href="./">FileFeather</a> › 제출용 파이프라인</p>
     <h1>제출용 파이프라인 — 리사이즈 · 목표 용량 압축 · EXIF 제거</h1>
-    <p>제출처가 정한 규격(예: 200KB 이하, 긴 변 1200px)에 맞춰 세 단계를 한 번에 처리합니다. 사진 여러 장이나 ZIP을 통째로 올리고, 원본에 들어 있던 위치·촬영정보까지 정리한 파일을 받으세요.</p>
+    <p>제출처가 정한 규격(예: 200KB 이하, 긴 변 1200px)에 맞춰 세 단계를 한 번에 처리합니다. 사진 여러 장이나 ZIP을 통째로 올리고, 원본에 들어 있던 위치·촬영정보까지 정리한 파일을 다운로드하세요.</p>
   </div>
 
   <div class="wb">
@@ -203,12 +265,15 @@
 
     <section class="wb-main stack">
       <div class="panel">
-        <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 또는 ZIP 파일 선택">
+        <div class="drop" id="drop">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
           <strong>사진 또는 ZIP을 끌어다 놓으세요</strong>
-          <span class="hint">눌러서 파일 선택(또는 <b>Ctrl+V</b>) · JPG·PNG·WebP · <b>ZIP</b>은 안의 사진을 모두 풀어서 처리합니다 · 여러 장 가능 · 아이폰 HEIC는 <a href="heic.html">HEIC 변환</a> 후 올려 주세요</span>
-          <input type="file" id="file-input" accept="image/*,.zip,application/zip" multiple>
+          <span class="hint"><b>Ctrl+V</b> 붙여넣기 · JPG · PNG · WebP · <b>ZIP</b>은 안의 사진을 모두 풀어서 처리합니다 · 여러 장 가능</span>
+          <span class="drop-pill" aria-hidden="true" data-i18n="파일 선택">파일 선택</span>
+          <span class="drop-note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 파일은 이 기기 안에서만 처리됩니다</span>
+          <input class="drop-input" type="file" id="file-input" accept="image/*,.zip,application/zip" multiple aria-label="이미지 또는 ZIP 파일 선택">
         </div>
+        <p class="drop-help">아이폰 HEIC 사진은 <a href="heic.html">HEIC 변환</a>에서 JPG·PNG로 바꾼 뒤 올려 주세요.</p>
         <div class="progress" id="progress" hidden><i></i></div>
         <div class="notice" id="notice" hidden></div>
       </div>
@@ -225,7 +290,7 @@
         <span><b id="sum-before">0</b> → <b id="sum-after">0</b></span>
         <span id="sum-save">0% 감소</span>
         <span class="spacer"></span>
-        <button class="btn btn-primary btn-sm" id="zip" type="button">ZIP으로 모두 받기</button>
+        <button class="btn btn-primary btn-sm" id="zip" type="button">ZIP으로 모두 다운로드</button>
       </div>
 
       <div class="rows" id="rows">
@@ -243,7 +308,7 @@
       <li><b>프리셋 고르기</b>이력서·관공서(200KB·1200px), 스마트스토어(1000×1000·500KB), 초경량 웹(100KB·1600px) 중 하나를 누르거나 사용자 지정으로 직접 정합니다.</li>
       <li><b>사진 또는 ZIP 올리기</b>업로드 박스에 끌어다 놓거나 눌러서 고릅니다. ZIP은 하위 폴더까지 풀어 목록에 담고, PC에서는 Ctrl+V로 붙여넣을 수도 있습니다.</li>
       <li><b>1→2→3 자동 처리</b>리사이즈 → 목표 용량 압축 → EXIF 제거가 차례로 실행됩니다. 결과 줄에서 원본·결과 크기, 최종 해상도, 메타데이터 상태를 확인하세요.</li>
-      <li><b>내려받기</b>한 장은 다운로드 버튼으로, 여러 장은 폴더 구조를 유지한 ZIP 하나로 받습니다.</li>
+      <li><b>다운로드</b>한 장은 다운로드 버튼으로, 여러 장은 폴더 구조를 유지한 ZIP 하나로 다운로드합니다.</li>
     </ol>
   </section>
 
@@ -279,9 +344,9 @@
     <div class="foot-row">
       <p style="margin:0">© 2026 FileFeather · 모든 처리는 브라우저에서 실행됩니다.</p>
       <div class="foot-cols">
-        <div class="foot-col"><p class="foot-title">이미지 도구</p>
+        <div class="foot-col"><p class="foot-title" data-i18n="이미지 도구">이미지 도구</p>
           <nav class="foot-links" aria-label="이미지 도구"><a href="compress.html">이미지 압축</a><a href="convert.html">포맷 변환</a><a href="heic.html">HEIC 변환</a><a href="to-pdf.html">사진 → PDF</a><a href="merge.html">이미지 합치기</a><a href="rotate.html">회전·뒤집기</a><a href="resize.html">크기 조절</a><a href="crop.html">자르기</a><a href="watermark.html">워터마크</a><a href="white-bg.html">흰 배경 제거</a><a href="exif.html">EXIF 제거</a></nav></div>
-        <div class="foot-col"><p class="foot-title">PDF 도구</p>
+        <div class="foot-col"><p class="foot-title" data-i18n="PDF 도구">PDF 도구</p>
           <nav class="foot-links" aria-label="PDF 도구"><a href="pdf-compress.html">PDF 압축</a><a href="text-to-pdf.html">TXT·CSV→PDF</a><a href="pdf-to-img.html">PDF → 이미지</a><a href="pdf-merge.html">PDF 합치기</a><a href="pdf-organize.html">페이지 정리·추출</a><a href="pdf-split.html">PDF 나누기</a><a href="pdf-delete.html">페이지 삭제</a><a href="pdf-rotate.html">PDF 회전</a><a href="pdf-crop.html">PDF 자르기</a><a href="pdf-watermark.html">PDF 워터마크</a><a href="pdf-page-number.html">페이지 번호</a><a href="pdf-redact.html">개인정보 가리기</a><a href="pdf-metadata.html">PDF 메타데이터 제거</a><a href="pdf-sign.html">서명 넣기</a><a href="pdf-flatten.html">PDF 평면화</a><a href="pdf-ocr.html">OCR 문자 인식</a><a href="pdf-text.html">텍스트 추출</a></nav></div>
       </div>
     </div>
@@ -292,12 +357,14 @@
       <span aria-hidden="true">·</span>
       <a href="contact.html">문의</a>
     </nav>
+    <nav class="foot-links foot-lang" aria-label="언어 / Language"><a href="pipeline.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/pipeline.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/pipeline.html" hreflang="ja" lang="ja">日本語</a></nav>
   </div>
 </footer>
-<script src="assets/vendor/fflate.min.js?v=19"></script>
-<script src="assets/i18n.js?v=19"></script>
-<script src="assets/common.js?v=19"></script>
-<script src="assets/pipeline.js?v=19"></script>
-<script src="assets/nav.js?v=19"></script>
+<script src="assets/vendor/fflate.min.js?v=20"></script>
+<script src="assets/i18n-static.js?v=20"></script>
+<script src="assets/i18n.js?v=20"></script>
+<script src="assets/common.js?v=20"></script>
+<script src="assets/pipeline.js?v=20"></script>
+<script src="assets/nav.js?v=20"></script>
 </body>
 </html>

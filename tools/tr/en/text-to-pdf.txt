@@ -1,0 +1,39 @@
+1	Convert txt·csv·md files or pasted text into a PDF. CSV becomes a clean table, TXT keeps its line breaks and Korean font. Several files support A→Z·Z→A sorting and ZIP output. Nothing uploaded; everything runs in your browser.
+2	TXT·CSV → PDF — Keep Tables and Korean Fonts (Free) | FileFeather
+3	Text to convert
+4	Paste your text here. txt keeps its line breaks; for CSV the first row is drawn as a table header.
+5	File name to save
+6	File name
+7	Text format
+8	Will the Korean font break?
+9	No. The Noto Sans KR font served from this site is embedded in the PDF, so Korean, English and digits appear as they are. It works even if an internet font server is unavailable.
+10	How is CSV shown?
+11	The first row is treated as the header and the cells are split into a table. Long cells wrap to the column width, and the header repeats when a page breaks. Values containing commas and quotes are read by CSV rules.
+12	How is the order of several files set?
+13	With two or more files, A → Z · Z → A · upload order buttons appear above the list. PDFs are made in the order you choose and the results download as one ZIP.
+14	No. Reading the text and building the PDF all run on your device with pdf-lib and fontkit served from this site, plus a local Korean font.
+15	Do txt files in other encodings work?
+16	UTF-8 files are read first; if the file is not UTF-8, it is read as EUC-KR. Most Korean text saved from Notepad converts as it is.
+17	TXT·CSV → PDF — tables and Korean fonts intact
+18	{{e0}} › PDF tools › TXT·CSV → PDF
+19	Turn text files (.txt), CSV tables (.csv), markdown (.md) or text you paste in into an A4 PDF. CSV becomes a table with a header and cell borders; TXT keeps its line breaks and Korean font, laid out across pages.
+20	Font size
+21	11pt — normal
+22	CSV treats the first row as a header and draws a table. TXT keeps line breaks and wraps long lines to the A4 width automatically.
+23	Drop text, CSV or markdown files here, or click to choose
+24	.txt · .csv · .md · <b>ZIP</b> files are opened and their files taken out · several at once
+25	No files yet. Add the txt·csv·md files to convert, or paste text below.
+26	Paste directly
+27	Detect automatically
+28	Text (.txt)
+29	CSV table (.csv)
+30	Markdown (.md)
+31	Add pasted text to the list
+32	After adding to the list, press <b>Run and download</b> and it becomes a PDF. With several files you can reorder them with <b>A → Z · Z → A</b> above the list and download one ZIP.
+33	Add .txt · .csv · .md files, or put text in <b>Paste directly</b> below and press <b>Add to the list</b>.
+34	With several files, reorder them with <b>A → Z · Z → A</b> above the list.
+35	Choose the <b>font size</b> and press <b>Run and download</b> to get a PDF named after the original with <code>.pdf</code>. CSV keeps its header table, TXT keeps line breaks and Korean.
+36	With several files they download as a ZIP.
+37	FAQ — TXT·CSV → PDF
+38	With two or more files, <b>A → Z · Z → A · upload order</b> buttons appear above the list. PDFs are made in the order you choose and the results download as one ZIP.
+39	No. Reading the text and building the PDF all run on your device with <b>pdf-lib</b> and <b>fontkit</b> served from this site, plus a local Korean font.

@@ -1,0 +1,29 @@
+1	Extract the text inside a PDF into a txt file with page separators. Batch several PDFs and copy the result. Nothing uploaded; everything runs in your browser.
+2	Extract PDF Text — Save Page-by-Page Text as txt (Free) | FileFeather
+3	FileFeather — Extract text
+4	Extracted text appears here.
+5	What if no text is extracted?
+6	A scanned PDF is all picture, so there is no text inside to extract. In that case recognize the text with the OCR tool and download the result.
+7	What is the page separator?
+8	It writes the page number before each page's text, like --- Page 1 ---. With it off, the page text runs together.
+9	No. Text extraction runs only on your device with pdf.js served from this site.
+10	Does it extract Korean PDFs?
+11	If the PDF holds text in correct encoding, Korean is extracted as it is. For PDFs where the text is a picture, use the OCR tool.
+12	report.pdf is saved as report.txt. With several files they download as filefeather-text.zip.
+13	Extract PDF text — into txt with page separators
+14	{{e0}} › PDF tools › Extract text
+15	Reads the text inside a PDF in order and saves it as a text file (.txt). Download it with or without page separators, and copy the result straight away.
+16	Extraction settings
+17	{{e0}} Add page separators
+18	PDFs where the text is an image, such as scans, cannot be extracted. Use the OCR tool for those.
+19	No PDFs yet. Add the PDF whose text you want to extract.
+20	Extraction preview
+21	Copy result
+22	Add the PDFs whose text you want to extract. Several files or a ZIP work too.
+23	Choose whether to add page separators (<code>--- Page 1 ---</code>).
+24	Press <b>Run and download</b> and the text of each page is extracted into a txt and shown in the result preview.
+25	The result is saved as the original name with <code>.txt</code>. With several files they download as a ZIP.
+26	FAQ — extract text
+27	It writes the page number before each page's text, like <code>--- Page 1 ---</code>. With it off, the page text runs together.
+28	No. Text extraction runs only on your device with <b>pdf.js</b> served from this site.
+29	<code>report.pdf</code> is saved as <code>report.txt</code>. With several files they download as <code>filefeather-text.zip</code>.

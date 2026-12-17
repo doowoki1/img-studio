@@ -1,201 +1,993 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://doowoki1.github.io/img-studio/compress.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/compress.html"/>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/convert.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://doowoki1.github.io/img-studio/en/compress.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/compress.html"/>
   </url>
   <url>
-    <loc>https://doowoki1.github.io/img-studio/heic.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/to-pdf.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/merge.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/rotate.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/resize.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/crop.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/watermark.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/white-bg.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/exif.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-compress.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/text-to-pdf.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-to-img.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-merge.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-organize.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-split.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-delete.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-rotate.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-crop.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-watermark.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-page-number.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-redact.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-metadata.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-sign.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-flatten.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-ocr.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pdf-text.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/pipeline.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/privacy.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://doowoki1.github.io/img-studio/terms.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://doowoki1.github.io/img-studio/ja/compress.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/compress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/compress.html"/>
   </url>
   <url>
     <loc>https://doowoki1.github.io/img-studio/contact.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/contact.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/contact.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/contact.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/contact.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/contact.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/convert.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/convert.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/convert.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/convert.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/convert.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/convert.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/crop.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/crop.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/crop.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/crop.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/crop.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/crop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/crop.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/exif.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/exif.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/exif.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/exif.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/exif.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/exif.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/exif.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/heic.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/heic.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/heic.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/heic.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/heic.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/heic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/heic.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/merge.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/merge.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/merge.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/merge.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/merge.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/merge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/merge.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-compress.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-compress.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-compress.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-compress.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-compress.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-compress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-compress.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-crop.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-crop.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-crop.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-crop.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-crop.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-crop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-crop.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-delete.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-delete.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-delete.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-delete.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-delete.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-delete.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-delete.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-flatten.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-flatten.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-flatten.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-flatten.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-flatten.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-flatten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-flatten.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-merge.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-merge.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-merge.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-merge.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-merge.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-merge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-merge.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-metadata.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-metadata.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-metadata.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-metadata.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-metadata.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-metadata.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-metadata.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-ocr.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-ocr.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-ocr.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-ocr.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-ocr.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-ocr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-ocr.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-organize.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-organize.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-organize.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-organize.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-organize.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-organize.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-organize.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-page-number.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-page-number.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-page-number.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-page-number.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-page-number.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-page-number.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-page-number.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-redact.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-redact.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-redact.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-redact.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-redact.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-redact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-redact.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-rotate.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-rotate.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-rotate.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-rotate.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-rotate.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-rotate.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-sign.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-sign.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-sign.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-sign.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-sign.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-sign.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-sign.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-split.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-split.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-split.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-split.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-split.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-split.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-split.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-text.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-text.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-text.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-text.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-text.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-text.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-text.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-to-img.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-to-img.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-to-img.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-to-img.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-to-img.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-to-img.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-to-img.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pdf-watermark.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-watermark.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pdf-watermark.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-watermark.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pdf-watermark.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pdf-watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pdf-watermark.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/pipeline.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pipeline.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/pipeline.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pipeline.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/pipeline.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/pipeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/pipeline.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/privacy.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/privacy.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/privacy.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/resize.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/resize.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/resize.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/resize.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/resize.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/resize.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/resize.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/rotate.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/rotate.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/rotate.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/rotate.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/rotate.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/rotate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/rotate.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/terms.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/terms.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/terms.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/terms.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/terms.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/terms.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/text-to-pdf.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/text-to-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/text-to-pdf.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/text-to-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/text-to-pdf.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/text-to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/text-to-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/to-pdf.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/to-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/to-pdf.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/to-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/to-pdf.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/to-pdf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/to-pdf.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/watermark.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/watermark.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/watermark.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/watermark.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/watermark.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/watermark.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/watermark.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/white-bg.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/white-bg.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/en/white-bg.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/white-bg.html"/>
+  </url>
+  <url>
+    <loc>https://doowoki1.github.io/img-studio/ja/white-bg.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://doowoki1.github.io/img-studio/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doowoki1.github.io/img-studio/en/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://doowoki1.github.io/img-studio/ja/white-bg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doowoki1.github.io/img-studio/white-bg.html"/>
   </url>
 </urlset>

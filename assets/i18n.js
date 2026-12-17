@@ -39,11 +39,11 @@
       'common.row.failed': '처리할 수 없습니다: {error}',
       'common.row.failedConvert': '변환할 수 없습니다: {error}',
       'common.btn.download': '다운로드',
-      'common.btn.keepOriginal': '원본 받기',
+      'common.btn.keepOriginal': '원본 다운로드',
       'common.btn.removeAria': '{name} 목록에서 빼기',
       'common.working.short': '처리 중…',
-      'common.zipAll': 'ZIP으로 모두 받기 ({count})',
-      'common.zipOne': '결과 받기',
+      'common.zipAll': 'ZIP으로 모두 다운로드 ({count})',
+      'common.zipOne': '결과 다운로드',
       'common.zip.making': 'ZIP 만드는 중…',
       'common.zip.created': 'ZIP 파일을 만들었습니다.',
       'common.zip.failed': 'ZIP을 만들지 못했습니다.',
@@ -64,6 +64,21 @@
       'home.needFiles': '먼저 사진을 올려 주세요.',
       'home.transferring': '넘기는 중…',
       'home.transferFail': '사진을 넘기지 못했습니다. 도구 화면에서 직접 올려 주세요.',
+      'contact.kindFallback': '문의',
+      'contact.envExample': '예: ',
+      'contact.body.type': '### 문의 유형',
+      'contact.body.content': '### 내용',
+      'contact.body.env': '### 환경',
+      'contact.body.tool': '사용한 도구',
+      'contact.body.browser': '브라우저 · 기기',
+      'contact.body.file': '파일 형식 · 크기',
+      'contact.body.page': '문의한 화면',
+      'contact.body.none': '해당 없음',
+      'contact.body.unknown': '(모름)',
+      'contact.body.placeholder': '(내용을 적어 주세요)',
+      'contact.body.footer': '_FileFeather 문의 양식으로 작성했습니다._',
+      'contact.status.copied': '작성 내용을 복사했습니다. GitHub 새 이슈에 붙여넣으세요.',
+      'contact.status.copyFail': '복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.',
 
       /* ── 압축 ─────────────────────────────────── */
       'compress.q95': '인쇄·원본 보관에 좋습니다. 용량 감소는 작습니다.',
@@ -89,6 +104,7 @@
       'compress.target.lossless': '무손실',
       'compress.error.target': '{target}까지 줄이지 못했습니다. 해상도 줄이기를 켜거나 목표를 올려 주세요.',
       'compress.target.note': '품질을 자동으로 조절해 결과가 {target} 이하가 되도록 맞춥니다. 목표를 지키기 위해 해상도를 줄인 경우 결과 목록에 표시됩니다.',
+      'compress.target.floorDetail': '화질 하한 {pct}% · 목표 {target}까지 줄이지 못했습니다(결과 {size}). 목표를 올리거나 해상도 줄이기를 켜 보세요.',
 
       /* ── 리사이즈 ─────────────────────────────── */
       'resize.ratioLocked': '비율을 고정하면 가로 값에 맞춰 세로가 사진마다 자동으로 계산됩니다.',
@@ -414,17 +430,17 @@
       'common.error.zipRead': 'Could not read the ZIP file.',
       'common.error.zipUnzip': 'Could not unzip the file. It may be password-protected or damaged.',
       'common.zip.empty': 'The ZIP contains no usable images.',
-      'common.zip.extracted': 'Extracted {count} photos from the ZIP.',
+      'common.zip.extracted': 'Extracted {count} photo from the ZIP.||Extracted {count} photos from the ZIP.',
       'common.files.onlyImages': 'Only image files and ZIP archives can be used. (JPG · PNG · WebP · GIF · HEIC · ZIP)',
       'common.files.readFail': 'Could not read the file: {error}',
-      'common.paste.added': 'Added {count} pasted images.',
+      'common.paste.added': 'Added {count} pasted image.||Added {count} pasted images.',
       'common.idb.unsupported': 'This browser does not support IndexedDB.',
       'common.idb.openFail': 'Could not open the storage.',
       'common.idb.error': 'Storage error',
       'common.handoff.notFound': 'Could not find the photos passed from the home screen. Please upload them again.',
       'common.handoff.openFail': 'Could not open the photos passed from the home screen. Please upload them again.',
       'common.handoff.loadFail': 'Could not load the photos passed from the home screen. Please upload them again.',
-      'common.handoff.started': 'Starting right away with the {count} photos from the home screen.',
+      'common.handoff.started': 'Starting right away with the {count} photo from the home screen.||Starting right away with the {count} photos from the home screen.',
       'common.row.preparing': 'Preparing…',
       'common.row.failed': 'Could not process: {error}',
       'common.row.failedConvert': 'Could not convert: {error}',
@@ -449,11 +465,26 @@
       'home.photoName': 'Photo {n}',
       'home.photo': 'Photo',
       'home.more': '+{count} more',
-      'home.uploaded': 'Added {count} photos. Choose what to do below.',
+      'home.uploaded': 'Added {count} photo. Choose what to do below.||Added {count} photos. Choose what to do below.',
       'home.cleared': 'Cleared the uploaded photos.',
       'home.needFiles': 'Please add photos first.',
       'home.transferring': 'Passing on…',
       'home.transferFail': 'Could not pass the photos on. Please upload them directly on the tool page.',
+      'contact.kindFallback': 'Enquiry',
+      'contact.envExample': 'e.g. ',
+      'contact.body.type': '### Type of enquiry',
+      'contact.body.content': '### Message',
+      'contact.body.env': '### Environment',
+      'contact.body.tool': 'Tool used',
+      'contact.body.browser': 'Browser · device',
+      'contact.body.file': 'File type · size',
+      'contact.body.page': 'Page',
+      'contact.body.none': 'Not applicable',
+      'contact.body.unknown': '(unknown)',
+      'contact.body.placeholder': '(please describe the issue)',
+      'contact.body.footer': '_Written with the FileFeather contact form._',
+      'contact.status.copied': 'Copied. Paste it into a new GitHub issue.',
+      'contact.status.copyFail': 'Could not copy. Please select the text and copy it yourself.',
 
       /* ── Compress ─────────────────────────────── */
       'compress.q95': 'Good for print and archiving originals. The size saving is small.',
@@ -479,6 +510,7 @@
       'compress.target.lossless': 'Lossless',
       'compress.error.target': 'Could not get down to {target}. Turn on resizing or raise the target.',
       'compress.target.note': 'Quality is adjusted automatically so the result stays under {target}. When the resolution had to be reduced, the result list shows it.',
+      'compress.target.floorDetail': 'Quality floor {pct}% · could not reach {target} (result {size}). Raise the target or allow resizing.',
 
       /* ── Resize ───────────────────────────────── */
       'resize.ratioLocked': 'With the ratio locked, the height is calculated for each photo from the width you enter.',
@@ -554,7 +586,7 @@
       'watermark.aria.remove': 'Remove {name}',
       'watermark.listCount': '({n})',
       'watermark.photo': 'Photo',
-      'watermark.uploaded': 'Added {n} photos.',
+      'watermark.uploaded': 'Added {n} photo.||Added {n} photos.',
       'watermark.openFail': 'Could not open this photo. Please try another file.',
       'watermark.logoLoaded': 'Logo image loaded.',
       'watermark.logoFail': 'Could not open the logo image. Try a transparent PNG file.',
@@ -634,7 +666,7 @@
       'exif.meta.xmp': 'XMP',
       'exif.meta.iptc': 'IPTC',
       'exif.meta.comment': 'Comment',
-      'exif.meta.tags': '{count} tags',
+      'exif.meta.tags': '{count} tag||{count} tags',
       'exif.row.before': 'Original',
       'exif.row.clean': '0 metadata items',
       'exif.row.left': 'Left: {list}',
@@ -660,18 +692,18 @@
       'merge.preview.none': 'Upload two or more photos to see the merged preview.',
       'merge.needTwo': 'Upload at least two photos.',
       'merge.previewNote': 'The preview is scaled down to the result ratio.',
-      'merge.size': '{w}×{h}px · {count} photos',
+      'merge.size': '{w}×{h}px · {count} photo||{w}×{h}px · {count} photos',
       'merge.error.limit': 'The result is too large ({w}×{h}). Reduce the gap or the number of photos.',
       'merge.error.build': 'Could not build the merged image.',
       'merge.downloaded': 'Merged image downloaded.',
 
       /* ── PDF → image ──────────────────────────── */
       'pdf.loading': 'Reading the PDF…',
-      'pdf.pages': '{count} pages',
+      'pdf.pages': '{count} page||{count} pages',
       'pdf.page': 'Page {n}',
       'pdf.save': 'Save',
       'pdf.zip': 'Download all as ZIP ({count})',
-      'pdf.done': 'Saved {count} page(s).',
+      'pdf.done': 'Saved {count} page.||Saved {count} pages.',
       'pdf.one': 'PDFs are handled one at a time. Opened the first file.',
       'pdf.preview.none': 'Upload a PDF to see page previews here.',
       'pdf.error.lib': 'Could not load the PDF module. Reload the page and try again.',
@@ -681,20 +713,20 @@
       'pdf.error.noPdf': 'Upload a PDF first.',
       'pdf.range.invalid': 'Check the page range. Example: 1-3, 5',
       'pdf.range.none': 'No pages selected.',
-      'pdf.range.applied': 'Selected {count} page(s).',
+      'pdf.range.applied': 'Selected {count} page.||Selected {count} pages.',
       'pdf.renderFail': 'Could not render the page.',
 
       /* ── PDF 도구 (FileFeather) ─────────────────── */
       'pdftool.reading': 'Reading files…',
-      'pdftool.added': 'Added {count} file(s).',
+      'pdftool.added': 'Added {count} file.||Added {count} files.',
       'pdftool.unitPdf': 'PDF',
       'pdftool.busy': 'Working…',
       'pdftool.working': 'Working… everything stays in your browser.',
       'pdftool.fail': 'Could not process',
       'pdftool.doneOne': '{name} done — your download has started.',
-      'pdftool.done': 'Done: {count} result(s). You can download them all as a ZIP.',
+      'pdftool.done': 'Done: {count} result. You can download it as a ZIP.||Done: {count} results. You can download them all as a ZIP.',
       'pdftool.allFailed': 'Nothing could be processed. Please check the messages.',
-      'pdftool.resultCount': '{count} result(s)',
+      'pdftool.resultCount': '{count} result||{count} results',
       'pdftool.perZip': 'Download all ({count})',
       'pdftool.zipAll': 'Download all as ZIP ({count})',
       'pdftool.zip.emptyPdf': 'No usable files inside the ZIP.',
@@ -706,12 +738,12 @@
       'pdftool.error.noResult': 'No output was created. Please check your input.',
       'pdftool.error.onlyPdf': 'Only PDF files and ZIPs containing PDFs are supported.',
       'pdftool.error.onlyPdfImg': 'Only PDFs, images (JPG·PNG·WebP) and ZIPs are supported.',
-      'pdftool.pagesCount': '{count} page(s)',
+      'pdftool.pagesCount': '{count} page||{count} pages',
       'pdftool.pageMarker': 'Page {n}',
       'pdftool.merge.need': 'Add two or more PDFs.',
       'pdftool.merge.done': 'Merged {files} files · {pages} pages into one PDF.',
       'pdftool.split.badRange': 'Check the page ranges. This PDF has {total} page(s).',
-      'pdftool.split.note': 'Split into {count} file(s) · {pages} pages',
+      'pdftool.split.note': 'Split into {count} file · {pages} pages',
       'pdftool.compress.work': 'Compressing…',
       'pdftool.compress.note': '{from} → {to} ({pct}% smaller)',
       'pdftool.compress.noteGrow': '{from} → {to}',
@@ -777,7 +809,7 @@
       'pdftool.crop.scopeAll': 'same on all pages',
       'pdftool.crop.scopeCurrent': 'current page only',
       'pdftool.crop.note': 'Cropped the margins of {pages} page(s) ({scope})',
-      'pdftool.crop.skipped': '{count} page(s) skipped — area too small',
+      'pdftool.crop.skipped': '{count} page skipped — area too small||{count} pages skipped — area too small',
       'pdftool.flatten.pageWork': 'Rendering page {i}/{total} at {dpi}dpi…',
       'pdftool.flatten.note': 'Flattened {pages} page(s) to {dpi}dpi images · {chars} text-layer item(s) left',
       'pdftool.flatten.noteNoCheck': 'Flattened {pages} page(s) to {dpi}dpi images.',
@@ -844,6 +876,21 @@
       'home.needFiles': '先に写真を追加してください。',
       'home.transferring': '引き渡し中…',
       'home.transferFail': '写真を渡せませんでした。ツール画面で直接アップロードしてください。',
+      'contact.kindFallback': 'お問い合わせ',
+      'contact.envExample': '例: ',
+      'contact.body.type': '### お問い合わせの種類',
+      'contact.body.content': '### 内容',
+      'contact.body.env': '### 環境',
+      'contact.body.tool': '使用したツール',
+      'contact.body.browser': 'ブラウザ · 端末',
+      'contact.body.file': 'ファイル形式 · サイズ',
+      'contact.body.page': '問い合わせた画面',
+      'contact.body.none': '該当なし',
+      'contact.body.unknown': '(不明)',
+      'contact.body.placeholder': '(内容を書いてください)',
+      'contact.body.footer': '_FileFeatherのお問い合わせフォームで作成しました。_',
+      'contact.status.copied': 'コピーしました。GitHubの新しいイシューに貼り付けてください。',
+      'contact.status.copyFail': 'コピーできませんでした。内容を選択してコピーしてください。',
 
       /* ── 圧縮 ─────────────────────────────────── */
       'compress.q95': '印刷・原本の保管に適しています。容量の削減はわずかです。',
@@ -869,6 +916,7 @@
       'compress.target.lossless': '可逆圧縮',
       'compress.error.target': '{target}まで小さくできませんでした。解像度の縮小をオンにするか、目標を上げてください。',
       'compress.target.note': '画質を自動で調整し、結果が{target}以下になるように合わせます。目標のために解像度を下げた場合は結果リストに表示されます。',
+      'compress.target.floorDetail': '画質下限{pct}% · 目標{target}まで下げられませんでした(結果 {size})。目標を上げるか、解像度を下げる設定をオンにしてください。',
 
       /* ── リサイズ ─────────────────────────────── */
       'resize.ratioLocked': '比率を固定すると、入力した幅に合わせて写真ごとに高さが自動で計算されます。',
@@ -1198,13 +1246,25 @@
     });
   }
 
+  /* 값에 '||'가 있으면 단수||복수로 보고 count(또는 n)에 맞춰 고른다. */
+  function pick(text, vars) {
+    if (text.indexOf('||') < 0) return text;
+    var n = vars ? (vars.count != null ? vars.count : vars.n) : null;
+    var parts = text.split('||');
+    return Number(n) === 1 ? parts[0] : parts[1];
+  }
+
   /* 사전에서 문구를 읽는다. 없는 키는 ko 문구, 그것도 없으면 키 이름을 그대로 돌려준다. */
   function t(key, vars) {
     var table = dict[lang] || dict[DEFAULT_LANG];
     var text = table[key];
     if (text == null) text = dict[DEFAULT_LANG][key];
+    if (text == null && window.IMF_STATIC) {
+      var st = window.IMF_STATIC[lang] || window.IMF_STATIC[DEFAULT_LANG] || {};
+      text = st[key] == null ? null : st[key];
+    }
     if (text == null) return key;
-    return interpolate(text, vars);
+    return interpolate(pick(text, vars), vars);
   }
 
   function has(key) {

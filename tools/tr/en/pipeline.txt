@@ -1,0 +1,56 @@
+1	Resize → compress to a target (100KB·200KB·500KB·1MB) → strip EXIF metadata, all on one screen. Presets for government forms, résumés and Smart Store listings, whole-ZIP batch processing with the folder structure kept, and file sizes and metadata status before and after. Photos are never sent to a server.
+2	Submission Pipeline — Resize · Compress · Remove EXIF | FileFeather
+3	Resize → compress to target → remove EXIF in one flow. Meet rules like 200KB and 1200 px for many photos at once.
+4	FileFeather — Submission pipeline
+5	Resize, compress and remove EXIF in one pass to meet a 200KB · 1200 px rule.
+6	Presets by purpose
+7	Longest side presets
+8	How do I meet "under 200 KB and longest side under 1200 px"?
+9	Press "Résumé · government 200 KB or less" among the presets above: step 1 resizes the longest side to 1200 px and step 2 sets the target to 200KB. Add photos or a ZIP and the two steps plus EXIF removal run in order, with the final resolution and file size shown for each result.
+10	Is EXIF and GPS really removed?
+11	Results are not copied from the original: they are re-encoded through the browser's Canvas. GPS coordinates, camera model, capture time and XMP/IPTC metadata therefore do not survive. After processing, the result file is scanned again for metadata traces, and the list shows what the original contained alongside the result.
+12	How much does hitting a target size cost in quality?
+13	Binary search finds the highest quality that lands under the target. Only when quality alone cannot reach it is the resolution reduced step by step, and then the final resolution is shown in the result. Small targets like 100KB cost more on large originals, so JPG or WebP is recommended (PNG is lossless and cannot be tuned by quality).
+14	Can I upload many photos as a ZIP?
+15	Yes. Drop a ZIP and the browser unpacks it, including images in subfolders, and the result ZIP keeps the original folder structure. File names stay as they were (only the extension changes when the format changes).
+16	No. This is a static page and everything runs in your browser. No code sends an upload request, and even the ZIP unpacking module is downloaded directly from this site.
+17	Submission pipeline — resize · compress to target · remove EXIF
+18	{{e0}} › Submission pipeline
+19	Handles three steps at once to meet a submission rule (for example 200KB or less, longest side 1200 px). Add many photos or a whole ZIP, and download files with location and camera details tidied up.
+20	Résumé · government
+21	200 KB or less · longest side 1200 px
+22	Smart Store
+23	1000×1000 box · 500 KB
+24	Ultra-light web upload
+25	100 KB or less · longest side 1600 px
+26	Custom
+27	Set it yourself below
+28	Resize
+29	Longest side limit
+30	Keep original
+31	If the longest side is larger than this, it is scaled down proportionally. When it has to shrink further to keep the target size, the final resolution is shown in the result.
+32	Compress to target
+33	82% — good enough for submissions. Most people cannot tell the difference.
+34	{{e0}} Also reduce resolution further if the target cannot be met
+35	Adjusts quality automatically so the result is 200KB or less.
+36	JPG (recommended for submissions)
+37	PNG (lossless, larger)
+38	Auto
+39	<b>Always on</b> Results are re-encoded through Canvas, so GPS, camera model, capture time, XMP and IPTC are not kept. The EXIF orientation is applied to the pixels so photos stand upright.
+40	After processing, the result file is scanned again to confirm <b>zero</b> metadata traces, and the result row shows what the original contained.
+41	Drop photos or a ZIP here
+42	Paste with <b>Ctrl+V</b> · JPG · PNG · WebP · <b>ZIP</b> is unpacked and every photo is processed · several at once
+43	Original
+44	Result
+45	Saved
+46	No images yet. Drop photos or a ZIP above and steps 1→2→3 run automatically.
+47	Four steps is all it takes
+48	<b>Pick a preset</b>Press résumé · government (200KB·1200 px), Smart Store (1000×1000·500KB) or ultra-light web (100KB·1600 px), or set it yourself with Custom.
+49	<b>Add photos or a ZIP</b>Drag them into the upload box or click to choose. ZIPs are unpacked down to subfolders, and on a PC you can also paste with Ctrl+V.
+50	<b>1→2→3 runs automatically</b>Resize → compress to target → remove EXIF run in order. Check the original and result sizes, final resolution and metadata status in each row.
+51	<b>Download</b>A single file uses the download button; several come as one ZIP that keeps the folder structure.
+52	{{e0}}FAQ — submission pipeline
+53	Press <b>Résumé · government 200 KB or less</b> among the presets above: step 1 resizes the longest side to 1200 px and step 2 sets the target to 200KB. Add photos or a ZIP and the two steps plus EXIF removal run in order, with the final resolution and file size shown for each result.
+54	Results are not copied from the original: they are <b>re-encoded</b> through the browser's Canvas. GPS coordinates, camera model, capture time and XMP/IPTC metadata therefore do not survive. After processing, the result file is scanned again for metadata traces, and the list shows what the original contained.
+55	Binary search finds the highest quality that lands under the target. Only when quality alone cannot reach it is the resolution reduced step by step, and then the final resolution is shown in the result. Small targets like 100KB cost more on large originals, so <b>JPG or WebP</b> is recommended (PNG is lossless and cannot be tuned by quality).
+56	Yes. Drop a ZIP and the browser unpacks it, including images in subfolders, and the result ZIP <b>keeps the original folder structure</b>. File names stay as they were (only the extension changes when the format changes).
