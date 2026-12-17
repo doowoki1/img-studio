@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tm_units as U
 
 ROOT = U.ROOT
-SITE = 'https://doowoki1.github.io/img-studio'
+SITE = 'https://imgfeather.com'
 PAGES = U.KO_PAGES
 LANGS = ['en', 'ja']
 VER = '21'

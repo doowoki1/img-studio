@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://doowoki1.github.io/img-studio/sitemap.xml
+Sitemap: https://imgfeather.com/sitemap.xml

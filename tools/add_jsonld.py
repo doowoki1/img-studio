@@ -5,7 +5,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://doowoki1.github.io/img-studio'
+SITE = 'https://imgfeather.com'
 IMAGE = ['compress.html', 'convert.html', 'heic.html', 'to-pdf.html', 'merge.html', 'rotate.html',
          'resize.html', 'crop.html', 'watermark.html', 'white-bg.html', 'exif.html']
 PDF = ['pdf-compress.html', 'text-to-pdf.html', 'pdf-to-img.html', 'pdf-merge.html', 'pdf-organize.html',

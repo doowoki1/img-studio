@@ -13,7 +13,7 @@ import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://doowoki1.github.io/img-studio'
+SITE = 'https://imgfeather.com'
 PAGES = [f for f in sorted(os.listdir(ROOT)) if f.endswith('.html') and f != '404.html']
 # 404는 ko 전용으로 둔다(언어 미러 제외)
 

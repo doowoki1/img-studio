@@ -13,7 +13,7 @@
 ZIP 해제(fflate), HEIC 해독(heic2any), PDF 편집(pdf-lib), PDF 보기(pdf.js), OCR(Tesseract.js와 인식 언어 데이터),
 한국어 글꼴(fontkit, Noto Sans KR)도 사이트에 함께 둔 로컬 파일로 처리하므로 CDN이 끊겨도 동작합니다.
 
-- 라이브: https://doowoki1.github.io/img-studio/
+- 라이브: https://imgfeather.com/
 - 정적 사이트(GitHub Pages, `main` 브랜치 `/`) — 빌드 과정 없음
 - 결과 파일 이름은 **원본 파일 이름 그대로**(형식이 바뀔 때만 확장자 교체), 결과 ZIP은 `filefeather-*.zip`
 
