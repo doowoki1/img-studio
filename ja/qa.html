@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>FileFeather QA — 뷰포트별 가로 넘침 점검</title>
+<style>
+  body { margin: 0; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef2f7; color: #0f172a; }
+  .bar { padding: 8px 10px; background: #0f766e; color: #fff; }
+  .bar a { color: #fff; margin-right: 10px; }
+  .stage { display: flex; gap: 10px; align-items: flex-start; padding: 10px; overflow: auto; }
+  .col { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+  .cap { padding: 4px 8px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
+  iframe { display: block; border: 0; }
+  pre { margin: 10px; padding: 10px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; white-space: pre-wrap; }
+  .ok { color: #047857; font-weight: 700; }
+  .bad { color: #b91c1c; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="bar"><b>FileFeather QA</b> ·
+  <a href="?p=index.html">index</a><a href="?p=compress.html">compress</a><a href="?p=contact.html">contact</a>
+  <a href="?p=pdf-ocr.html">pdf-ocr</a><a href="?p=privacy.html">privacy</a><a href="?p=pipeline.html">pipeline</a>
+  <a href="?p=en/">en/</a><a href="?p=ja/">ja/</a><a href="?p=en/compress.html">en/compress</a>
+</div>
+<div class="stage">
+  <div class="col"><div class="cap" id="cap390">390 × 844</div><iframe id="f390" width="390" height="844"></iframe></div>
+  <div class="col"><div class="cap" id="cap1280">1280 × 800</div><iframe id="f1280" width="1280" height="800"></iframe></div>
+</div>
+<pre id="out">측정 중…</pre>
+<script>
+(function () {
+  var base = '/img-studio/';
+  var target = new URLSearchParams(location.search).get('p') || 'index.html';
+  var src = base + target;
+  var errors = {};
+  var frames = [
+    { id: 'f390', width: 390, label: '390' },
+    { id: 'f1280', width: 1280, label: '1280' }
+  ];
+  var done = 0;
+  var lines = ['대상: ' + src];
+
+  function measure(f) {
+    var w = document.getElementById(f.id);
+    var d;
+    try { d = w.contentDocument; } catch (e) { lines.push(f.label + 'px: 접근 실패(cross-origin)'); return; }
+    var de = d.documentElement;
+    de.style.zoom = '';
+    var scrollW = de.scrollWidth;
+    var over = [];
+    var all = d.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i].getBoundingClientRect();
+      if (r.width > 0 && r.right > f.width + 1) {
+        over.push(all[i].tagName.toLowerCase() + '.' + (all[i].className || '').toString().split(' ')[0] + '@' + Math.round(r.right));
+        if (over.length >= 8) break;
+      }
+    }
+    var title = d.title;
+    var hasH1 = !!d.querySelector('h1');
+    var ko = (d.body.innerText.match(/[\uac00-\ud7a3]/g) || []).length;
+    lines.push(
+      f.label + 'px | scrollWidth=' + scrollW + ' (넘침 ' + Math.max(0, scrollW - f.width) + 'px) ' +
+      (scrollW > f.width + 1 ? 'BAD' : 'OK') +
+      ' | 넘친 요소 ' + over.length + (over.length ? ' ' + over.join(' ') : '') +
+      ' | h1:' + (hasH1 ? 'y' : 'n') + ' | 한글자수=' + ko + ' | err=' + (errors[f.label] || 0) +
+      ' | ' + title
+    );
+  }
+
+  frames.forEach(function (f) {
+    var w = document.getElementById(f.id);
+    if (f.id === 'f1280') w.height = 800;
+    w.addEventListener('load', function () {
+      try {
+        w.contentWindow.onerror = function () { errors[f.label] = (errors[f.label] || 0) + 1; };
+      } catch (e) { }
+      setTimeout(function () {
+        measure(f);
+        done++;
+        if (done === frames.length) document.getElementById('out').textContent = lines.join('\n');
+      }, 1200);
+    });
+    w.src = src;
+  });
+})();
+</script>
+</body>
+</html>

@@ -134,6 +134,7 @@ def localize_page(raw, lang, page):
     # 언어 전환(헤더)
     def lang_block(m):
         items = []
+        labels = {'ko': 'KO', 'en': 'EN'}
         for code, label in (('ko', 'KO'), ('en', 'EN'), ('ja', '日本語')):
             if code == lang:
                 href = './' if page == 'index.html' else name
@@ -143,8 +144,10 @@ def localize_page(raw, lang, page):
                 href = '../' + code + '/' + name
             cur = ' aria-current="true"' if code == lang else ''
             cls = ' lang-link is-on' if code == lang else ' lang-link'
+            inner = ('<span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span>'
+                     if code == 'ja' else label)
             items.append('<a class="%s" href="%s" hreflang="%s" lang="%s"%s>%s</a>'
-                         % (cls.strip(), href, code, code, cur, label))
+                         % (cls.strip(), href, code, code, cur, inner))
         return ('<div class="lang-switch" role="group" aria-label="%s">%s</div>'
                 % ('Language', '\n      '.join(items)))
     raw = re.sub(r'<div class="lang-switch"[\s\S]*?</div>', lang_block, raw, count=1)
