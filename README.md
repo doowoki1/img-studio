@@ -1,8 +1,9 @@
 # ImgFeather
 
 > 2026-12-17: 다국어(ko·en·ja) 정적 페이지, 언어 전환, 연락 폼, 드롭존 접근성 개편 반영.
-> 빌드: `python3 tools/tm_extract.py && python3 tools/merge_tr.py && python3 tools/build_i18n.py`
-> 번역 원문: `tools/todo/<page>.ko.txt`, 번역문: `tools/tr/<lang>/<page>.txt`, 사전: `i18n/<lang>/<page>.json`
+> 빌드 도구는 배포 루트 밖(`work/img-studio-tools/`)에 둔다 — `/tools/*` 가 웹에 공개되지 않도록 2026-12-17에 옮겼다.
+> 빌드: `IMGSTUDIO_ROOT=<이 저장소 경로> python3 tm_extract.py && python3 merge_tr.py && python3 build_i18n.py` (도구 폴더에서 실행)
+> 번역 원문: `img-studio-tools/todo/<page>.ko.txt`, 번역문: `img-studio-tools/tr/<lang>/<page>.txt`, 사전: `i18n/<lang>/<page>.json`(저장소 안)
 > `/en/`, `/ja/` 는 생성물이므로 직접 고치지 말고 ko 원본과 번역 파일을 고친 뒤 다시 빌드한다.
 
 브라우저에서 바로 쓰는 **이미지 11종 + PDF 17종 + 제출용 파이프라인 1종 = 도구 29종**.

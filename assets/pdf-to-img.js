@@ -217,7 +217,8 @@
 
     try {
       const buf = new Uint8Array(await file.arrayBuffer());
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      /* isEvalSupported:false — CVE-2024-4367(악성 PDF → 임의 JS 실행) 완화 */
+      const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
       if (token !== state.docToken) { try { pdf.destroy(); } catch (e) { } return; }
       state.pdf = pdf;
       state.name = file.name || 'document.pdf';

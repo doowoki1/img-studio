@@ -326,6 +326,46 @@
 
   /* ── ZIP 입력 (fflate 로 풀기, Deflate/Store 지원) ── */
   const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
+  /* 해제 상한 — 압축 폭탄(ZIP bomb)·과도한 항목 수로 탭이 멈추는 것을 막는다 */
+  const ZIP_MAX_COUNT = 500;                        /* 항목 수 */
+  const ZIP_MAX_ENTRY = 100 * 1024 * 1024;          /* 항목 하나의 해제 후 크기 100MB */
+  const ZIP_MAX_TOTAL = 512 * 1024 * 1024;         /* 해제 총량 512MB */
+
+  /* Zip Slip 방지: `..` 세그먼트·절대경로·드라이브 문자·백슬래시를 걷어낸 상대 경로로 만든다 */
+  function safeZipPath(path) {
+    const raw = String(path == null ? '' : path).replace(/\\/g, '/');
+    const parts = raw.split('/');
+    const out = [];
+    for (let i = 0; i < parts.length; i++) {
+      let p = parts[i];
+      if (!p || p === '.' || p === '..') continue;
+      p = p.replace(/^[A-Za-z]:/, '');               /* C:foo / C: 같은 드라이브 문자 제거 */
+      if (!p) continue;
+      out.push(p);
+    }
+    return out.join('/');
+  }
+
+  /* unzipSync 를 상한과 함께 호출한다 (fflate 0.8.4+ 의 filter 이용) */
+  function unzipLimited(lib, buf) {
+    let count = 0;
+    let total = 0;
+    let skipped = 0;
+    const entries = lib.unzipSync(buf, {
+      filter: function (f) {
+        const orig = (f && typeof f.originalSize === 'number' && f.originalSize > 0) ? f.originalSize : 0;
+        count++;
+        if (count > ZIP_MAX_COUNT || orig > ZIP_MAX_ENTRY || total + orig > ZIP_MAX_TOTAL) {
+          skipped++;
+          return false;
+        }
+        total += orig;
+        return true;
+      }
+    });
+    if (skipped) toast(t('common.zip.limited', { count: skipped }), true, 8000);
+    return entries;
+  }
   const ZIP_MIME = { 'application/zip': 1, 'application/x-zip-compressed': 1, 'application/x-zip': 1, 'multipart/x-zip': 1 };
 
   function isZip(file) {
@@ -376,7 +416,7 @@
     }
     let entries;
     try {
-      entries = lib.unzipSync(buf);
+      entries = unzipLimited(lib, buf);
     } catch (e) {
       throw new Error(t('common.error.zipUnzip'));
     }
@@ -400,12 +440,14 @@
     return out;
   }
 
-  /* 결과 ZIP 안에서 쓸 이름: ZIP으로 들어온 사진은 원래 폴더 경로를 유지 */
+  /* 결과 ZIP 안에서 쓸 이름: ZIP으로 들어온 사진은 원래 폴더 경로를 유지하되 안전한 상대 경로로 정규화 */
   function zipPath(item, outName) {
+    const name = safeZipPath(outName) || 'image';
     const src = (item && (item.zipPath || (item.file && item.file.imfZipPath))) || '';
-    if (!src) return outName;
+    if (!src) return name;
     const slash = src.lastIndexOf('/');
-    return slash >= 0 ? src.slice(0, slash + 1) + outName : outName;
+    const dir = slash >= 0 ? safeZipPath(src.slice(0, slash)) : '';
+    return dir ? dir + '/' + name : name;
   }
 
   /* ── ZIP (Store 방식, 의존성 없음) ────────────── */
@@ -434,7 +476,8 @@
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i];
       const data = new Uint8Array(await entry.blob.arrayBuffer());
-      const nameBytes = enc.encode(entry.name);
+      /* 마지막 방어선: 결과 ZIP 항목 이름도 안전한 상대 경로로 정규화한다 */
+      const nameBytes = enc.encode(safeZipPath(entry.name) || 'file');
       const crc = crc32(data);
 
       const local = new Uint8Array(30 + nameBytes.length);
@@ -746,6 +789,22 @@
     }).catch(function () { });
   }
 
+  /* 페이지를 열 때마다 만료된 임시 기록을 스스로 정리한다.
+     privacy.html 고지("1시간이 지난 기록은 자동으로 정리됩니다")와 동작을 맞춘다.
+     handoffPut 시점에도 호출되지만, 홈에서 넘기고 탭을 닫는 등 소비되지 않은 기록은
+     다음 전달까지 남아 있었으므로 로드 시 정리가 필요하다. */
+  function handoffAutoPurge() {
+    try {
+      const run = handoffPurge();
+      if (run && typeof run.catch === 'function') run.catch(function () { });
+    } catch (e) { /* IndexedDB 미지원·사생활 보호 모드 등 */ }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', handoffAutoPurge, { once: true });
+  } else {
+    setTimeout(handoffAutoPurge, 0);
+  }
+
   function entryToFile(entry) {
     const blob = entry && entry.blob;
     if (!blob) return null;
@@ -971,6 +1030,8 @@
     get HEIC_ACTION() { return heicAction(); },
     isZip: isZip,
     guessImageMime: guessImageMime,
+    safeZipPath: safeZipPath,
+    unzipLimited: unzipLimited,
     unzipImages: unzipImages,
     collectFiles: collectFiles,
     partitionFiles: partitionFiles,

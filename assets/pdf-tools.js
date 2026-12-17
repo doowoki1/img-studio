@@ -57,7 +57,8 @@
     ensureWorker();
     const bytes = await readBytes(fileOrBytes);
     try {
-      return await pdfjsLib.getDocument({ data: bytes }).promise;
+      /* isEvalSupported:false — CVE-2024-4367(악성 PDF → 임의 JS 실행) 완화 */
+      return await pdfjsLib.getDocument({ data: bytes, isEvalSupported: false }).promise;
     } catch (e) {
       throw errLoad();
     }
@@ -191,7 +192,7 @@
         }
         let entries;
         try {
-          entries = lib.unzipSync(new Uint8Array(await f.arrayBuffer()));
+          entries = I.unzipLimited(lib, new Uint8Array(await f.arrayBuffer()));
         } catch (e) {
           I.toast(t('common.error.zipUnzip'), true);
           continue;
