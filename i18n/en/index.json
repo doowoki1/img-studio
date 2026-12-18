@@ -135,5 +135,19 @@
  "ImgFeather — 이미지·PDF 도구 29종": "ImgFeather — 29 Image & PDF Tools",
  "스폰서 · 광고 문의": "Sponsor & Advertising",
  "ImgFeather와 함께할 파트너 · 광고주를 기다립니다.": "Interested in sponsoring or advertising on ImgFeather?",
- "광고 문의하기": "Contact for Ads"
+ "광고 문의하기": "Contact for Ads",
+ "이미지와 PDF,<br></br>브라우저에서 <em>끝내세요</em>": "Images and PDFs,<br>done <em>in your browser</em>",
+ "이미지 압축·변환·HEIC부터 PDF 합치기·압축·서명·OCR까지 29종. 파일을 서버에 올리지 않고 이 기기 안에서 바로 처리합니다.": "From image compression, format conversion and HEIC to PDF merging, compression, signing and OCR — 29 tools. Nothing is uploaded; everything is processed right on this device.",
+ "사진 · ZIP 올리고 시작": "Upload photos · ZIP",
+ "29종 도구 보기": "Browse all 29 tools",
+ "로그인 없음": "No sign-in",
+ "ZIP 일괄 · 폴더 구조 유지": "Batch ZIP · folders kept",
+ "원본 파일명 그대로": "Original file names kept",
+ "로컬 처리 중": "Processing locally",
+ "원본 4.8 MB": "Before 4.8 MB",
+ "압축 후 412 KB": "After 412 KB",
+ "브라우저에서 처리 · 업로드 0 byte": "In-browser · 0 bytes uploaded",
+ "3개 → 1개 파일": "3 files → 1 PDF",
+ "이미지 11 · PDF 17 · 파이프라인 1": "11 image · 17 PDF · 1 pipeline",
+ "100% 브라우저 처리 · 서버 전송 0%": "100% in-browser · 0% uploaded"
 }

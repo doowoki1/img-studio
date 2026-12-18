@@ -39,7 +39,7 @@
 <meta name="twitter:image" content="https://imgfeather.com/assets/og.png?v=23">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script src="../assets/lang-redirect.js"></script>
-<link rel="stylesheet" href="../assets/style.css?v=24">
+<link rel="stylesheet" href="../assets/style.css?v=25">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,7 +128,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="본문으로 바로가기">Skip to content</a>
-<div class="topline"><div class="wrap"><span><b>0% uploaded</b> · files never leave your device</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Upload ZIPs as they are · keep the folder structure</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Original file names kept</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">No sign-in · free and unlimited</span></div></div>
+<div class="topline"><div class="wrap"><span><b>0% uploaded</b> · files never leave your device</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Upload ZIPs as they are · keep the folder structure</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Original file names kept</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">No sign-in · free and unlimited</span><a class="top-sister" href="https://doowoki1.github.io/audio-feather/" rel="noopener">Sister site MP3Feather ↗</a></div></div>
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="brand" href="../">
@@ -147,9 +147,51 @@
 
 <main id="main">
   <div class="wrap">
-    <section class="hero-compact">
-      <h1>Image and PDF tools, <em>right</em> when you need them</h1>
-      <p class="lead">From compression, cropping and conversion to PDF organizing, cropping, flattening, signing and OCR. Photos and PDFs are never sent to a server — everything runs inside this browser.</p>
+    <section class="hero2" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>100% in-browser · 0% uploaded</span></span>
+        <h1 id="hero-title">Images and PDFs,<br>done <em>in your browser</em></h1>
+        <p class="lead">From image compression, format conversion and HEIC to PDF merging, compression, signing and OCR — 29 tools. Nothing is uploaded; everything is processed right on this device.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#home-drop">Upload photos · ZIP</a>
+          <a class="btn btn-ghost btn-lg" href="#tools">Browse all 29 tools</a>
+        </div>
+        <ul class="hero-trust">
+          <li>No sign-in</li>
+          <li>Free &amp; unlimited</li>
+          <li>Batch ZIP · folders kept</li>
+          <li>Original file names kept</li>
+        </ul>
+      </div>
+      <div class="hero-demo">
+        <div class="hd-head">
+          <span class="hd-brand"><span class="hd-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>ImgFeather <span class="hd-env">LOCAL</span></span>
+          <span class="hd-status"><i aria-hidden="true"></i><span>Processing locally</span></span>
+        </div>
+        <div class="hd-card hd-photo">
+          <div class="hd-thumb" aria-hidden="true"><svg viewBox="0 0 128 100"><defs><linearGradient id="hdsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0ea5a0"/></linearGradient></defs><rect width="128" height="100" fill="url(#hdsky)"/><circle cx="96" cy="26" r="12" fill="#fef3c7" opacity=".95"/><path d="M0 74 30 44l22 22 22-30 54 46v18H0z" fill="#0f766e" opacity=".85"/><path d="M0 88 34 64l30 20 28-24 36 28v12H0z" fill="#0b3b3a"/></svg><span class="hd-scan"></span></div>
+          <div class="hd-info">
+            <div class="hd-line"><span class="hd-name">photo.jpg</span><span class="hd-save">−91%</span></div>
+            <div class="hd-sizes"><span class="hd-before">Before 4.8 MB</span><span class="hd-arrow" aria-hidden="true">→</span><span class="hd-after">After 412 KB</span></div>
+            <div class="hd-bar" aria-hidden="true"><span></span></div>
+            <div class="hd-note">In-browser · 0 bytes uploaded</div>
+          </div>
+        </div>
+        <div class="hd-grid">
+          <div class="hd-mini">
+            <span class="hd-pages" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="hd-mini-txt"><b>Merge PDF</b><span>3 files → 1 PDF</span></div>
+          </div>
+          <div class="hd-mini">
+            <span class="hd-num" aria-hidden="true">29</span>
+            <div class="hd-mini-txt"><b>Image · PDF tools</b><span>11 image · 17 PDF · 1 pipeline</span></div>
+          </div>
+        </div>
+        <div class="hd-chips">
+          <span>Compress images</span><span>Convert format</span><span>HEIC converter</span><span>Merge PDF</span><span>Add signature</span><span>OCR text recognition</span>
+        </div>
+        <div class="hd-foot"><span>ImgFeather</span><span>29 TOOLS · 100% LOCAL</span></div>
+      </div>
     </section>
     <section class="quick quick-sec" aria-labelledby="quick-title">
       <div class="sec-head">
@@ -226,7 +268,7 @@
       </ul>
     </section>
 
-    <section class="tools-main" aria-labelledby="tools-title">
+    <section class="tools-main" id="tools" aria-labelledby="tools-title">
       <div class="sec-head">
         <h2 id="tools-title"><span class="n">02</span>Tools</h2>
         <p>Colored icons show each category at a glance. Press a tool to start right away.</p>
