@@ -5,7 +5,7 @@
  "crop.html": "画像の切り抜き — 1:1·4:3·16:9 | ImgFeather",
  "exif.html": "EXIF削除 — GPS·撮影情報を消す | ImgFeather",
  "heic.html": "HEIC変換 — iPhone写真をJPG·PNGに | ImgFeather",
- "index.html": "ImgFeather — 無料画像・PDFツール 32種",
+ "index.html": "ImgFeather — 無料画像・PDFツール 33種",
  "merge.html": "画像結合 — 連結·グリッド | ImgFeather",
  "pdf-compress.html": "PDF圧縮 — 目標容量に縮める | ImgFeather",
  "pdf-crop.html": "PDF切り抜き — 余白をカット | ImgFeather",
@@ -48,5 +48,6 @@
  "compress-500kb.html": "画像を500KB以下に圧縮 — 高画質を保つ | ImgFeather",
  "id-photo.html": "証明写真メーカー — パスポート・ハーフ・運転免許 | ImgFeather",
  "blur-image.html": "顔・ナンバープレートぼかし — モザイクで隠す | ImgFeather",
- "pdf-protect.html": "PDF暗号化・解除 — AES-256パスワード | ImgFeather"
+ "pdf-protect.html": "PDF暗号化・解除 — AES-256パスワード | ImgFeather",
+ "photo-organizer.html": "写真の自動整理 — 日付・機種別フォルダー・ベストカット | ImgFeather"
 }

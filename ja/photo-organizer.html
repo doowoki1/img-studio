@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cQrviO3owIdI6+FobCXpj0YJ67atnPj6rwvHkQie0Jc=' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net; font-src 'self'; connect-src 'self' blob: https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M19FHYZKV8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M19FHYZKV8');
+</script>
+<title>写真の自動整理 — 日付・機種別フォルダー・ベストカット | ImgFeather</title>
+<meta name="description" content="撮影日・月・比率・カメラ別に写真を自動で分類し、似た写真の中から鮮明なベストカットだけを選んでフォルダーごとZIPで保存します。サーバー送信なし。">
+<link rel="canonical" href="https://imgfeather.com/ja/photo-organizer.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://imgfeather.com/photo-organizer.html">
+<link rel="alternate" hreflang="en" href="https://imgfeather.com/en/photo-organizer.html">
+<link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/photo-organizer.html">
+<link rel="alternate" hreflang="x-default" href="https://imgfeather.com/photo-organizer.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImgFeather">
+<meta property="og:title" content="写真の自動整理 — 日付・機種別フォルダー・ベストカット | ImgFeather">
+<meta property="og:description" content="撮影日・月・比率・カメラ別に写真を自動で分類し、似た写真の中から鮮明なベストカットだけを選んでフォルダーごとZIPで保存します。サーバー送信なし。">
+<meta property="og:url" content="https://imgfeather.com/ja/photo-organizer.html">
+<meta property="og:image" content="https://imgfeather.com/assets/og.png?v=23">
+<meta property="og:image:alt" content="ImgFeather — 写真の自動整理・ベストカット">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="写真の自動整理 — 日付・機種別フォルダー・ベストカット | ImgFeather">
+<meta name="twitter:description" content="撮影日・月・比率・カメラ別に写真を自動で分類し、似た写真の中から鮮明なベストカットだけを選んでフォルダーごとZIPで保存します。サーバー送信なし。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../assets/lang-redirect.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=26">
+
+<style>
+/* 사진 자동 정리 · 베스트 컷 도구 */
+.po-priv { margin: 4px 0 18px; padding: 16px 18px; border: 1.5px solid var(--brand-line); border-radius: var(--radius); background: linear-gradient(135deg, var(--brand-soft), #ffffff); box-shadow: var(--shadow); }
+.po-priv-main { display: flex; gap: 12px; align-items: flex-start; }
+.po-priv-ico { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.po-priv-ico svg { width: 24px; height: 24px; }
+.po-priv h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.02em; color: var(--brand-ink); }
+.po-priv p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+.po-priv-tip { margin-top: 10px !important; padding: 10px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412 !important; font-size: 13.5px !important; }
+.po-priv-tip b { font-weight: 700; }
+.po-drop-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.po-drop-actions .note-inline { font-size: 12.5px; color: var(--muted); }
+.po-panel { margin-top: 14px; }
+.po-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; justify-content: space-between; margin-bottom: 10px; }
+.po-sec-head h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+.po-sec-meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.po-explain { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.po-tree { display: flex; flex-direction: column; gap: 8px; }
+.po-folder { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+.po-folder-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #f8fafc; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 700; }
+.po-folder-head .po-fold-ico { color: var(--brand); display: inline-flex; }
+.po-folder-head .po-fold-ico svg { width: 16px; height: 16px; }
+.po-folder-head .po-fold-count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.po-files { list-style: none; margin: 0; padding: 6px 12px 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.po-files li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: #f8fafc; font-size: 12px; color: var(--ink-2); max-width: 100%; }
+.po-files li.is-best { border-color: #f5c451; background: #fffbeb; color: #92400e; font-weight: 700; }
+.po-files li.is-excluded { text-decoration: line-through; color: var(--muted); background: #f1f5f9; }
+.po-files li .po-fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.po-groups { display: flex; flex-direction: column; gap: 12px; }
+.po-group { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card); }
+.po-group.is-shaky { border-style: dashed; }
+.po-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.po-group-head b { font-size: 13.5px; }
+.po-group-head .po-group-meta { font-size: 12px; color: var(--muted); }
+.po-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.po-card { border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.po-card.is-best { border-color: #f0b429; box-shadow: 0 0 0 2px #fef3c7; }
+.po-card.is-excluded { opacity: .62; }
+.po-card-thumb { position: relative; aspect-ratio: 4 / 3; background: #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.po-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.po-card-badge { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(15, 23, 42, .78); color: #fff; }
+.po-card.is-best .po-card-badge { background: #f59e0b; color: #3b2503; }
+.po-card-body { padding: 8px 9px 9px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.po-card-name { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-card-meta { font-size: 11.5px; color: var(--muted); line-height: 1.45; font-variant-numeric: tabular-nums; }
+.po-scorebar { height: 4px; border-radius: 999px; background: #e8eef4; overflow: hidden; }
+.po-scorebar i { display: block; height: 100%; background: var(--brand-2); }
+.po-card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.po-card-actions .btn { padding: 4px 8px; font-size: 11.5px; }
+.po-empty-inline { font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) { .po-priv-main { flex-direction: column; } .po-cards { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "写真は本当にサーバーに送信されませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。写真の読み込み・分析・整理・ZIP作成まですべてブラウザ内で実行され、写真が端末の外に出ることはありません。気になる場合はこのページを開いたあとWi-Fiやモバイルデータを切って試してみてください。同じように動きます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ベストカットはどう選ばれますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "似た写真どうしをまとめたあと、各写真のピントの鮮明度（ラプラシアン）・明るさと露出のバランス・解像度を点数化し、いちばん高い1枚を選びます。あくまで目安なので、グループカードで別の写真をベストカットに指定したり、含める・除外するを変えたりできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの写真がブレたカットとして除外されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ピントがひどく合っていない写真や、似た写真の中でも鮮明度が大きく落ちる写真は「ブレの疑い」と表示され、ベストカットモードでは除外されます。一覧から再度含めることもできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "撮影日はどこから読み取りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "写真ファイルのEXIF撮影日（DateTimeOriginal）をブラウザ内で直接読み取り、ない場合はファイルの更新日を使います。日付やGPS情報は外部に送信しません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "フォルダー構成はどう保存されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "プレビューに表示されたフォルダー名のままZIP内にフォルダーが作られ、元のファイル名で保存されます。同じフォルダー内に同名ファイルがある場合は-2のように番号を付け、危険なパス（..など）は自動で取り除きます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "フォルダーへ直接保存できるのはどのブラウザですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "File System Access APIに対応するChrome・Edgeで「パソコンのフォルダーに直接保存」を押すと、選んだフォルダーにサブフォルダーを作ってファイルを書き込みます。対応していないブラウザではZIPダウンロードをご利用ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "数百枚を一度に整理しても止まりませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。写真を1枚ずつ非同期で分析し、進行状況を表示するので、数百〜数千枚でも画面が止まりません。フォルダーごと選んでサブフォルダー内の写真もまとめて整理できます。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ImgFeather",
+      "item": "https://imgfeather.com/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "画像ツール",
+      "item": "https://imgfeather.com/ja/#tg-image"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "写真の自動整理",
+      "item": "https://imgfeather.com/ja/photo-organizer.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "写真の自動整理 — 日付・機種別フォルダー・ベストカット",
+  "url": "https://imgfeather.com/ja/photo-organizer.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "撮影日・月・縦横比・カメラ機種別に写真をフォルダーへ整理し、似た写真の中からいちばん鮮明なベストカットを選んでZIPで保存するブラウザツール",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ImgFeather",
+    "url": "https://imgfeather.com/ja/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="본문으로 바로가기">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>アップロード0%</b> · ファイルが端末の外へ出ません</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ZIPをそのままアップロード · フォルダ構成を保持</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">元のファイル名のまま保存</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">ログイン不要 · 無料・無制限</span><a class="top-sister" href="https://doowoki1.github.io/audio-feather/" rel="noopener">姉妹サイト MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
+      ImgFeather <small data-i18n="이미지 · PDF 도구">画像 · PDFツール</small>
+    </a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">画像ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title" data-i18n="이미지 도구">画像ツール</p><div class="dd-grid"><a href="compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span><span class="dd-label" data-i18n="이미지 압축">画像圧縮</span></a><a href="convert.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span><span class="dd-label" data-i18n="포맷 변환">形式変換</span></a><a href="heic.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="HEIC 변환">HEIC変換</span></a><a href="to-pdf.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="dd-label" data-i18n="사진 → PDF">写真 → PDF</span></a><a href="merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span><span class="dd-label" data-i18n="이미지 합치기">画像結合</span></a><a href="rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span><span class="dd-label" data-i18n="회전·뒤집기">回転·反転</span></a><a href="photo-organizer.html" aria-current="page"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.8"/></svg></span><span class="dd-label" data-i18n="사진 자동 정리">写真の自動整理</span></a><a href="resize.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><span class="dd-label" data-i18n="크기 조절">サイズ変更</span></a><a href="crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span><span class="dd-label" data-i18n="자르기">切り抜き</span></a><a href="watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span><span class="dd-label" data-i18n="워터마크">ウォーターマーク</span></a><a href="white-bg.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="흰 배경 제거">白背景の削除</span></a><a href="exif.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dd-label" data-i18n="EXIF 제거">EXIF削除</span></a><a href="id-photo.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 19c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg></span><span class="dd-label" data-i18n="증명사진">証明写真</span></a><a href="blur-image.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M9 4v16M15 4v16"/><path d="M4 12h10" opacity=".35"/></svg></span><span class="dd-label" data-i18n="얼굴·번호판 블러">顔・ナンバープレートぼかし</span></a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDFツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title" data-i18n="PDF 도구">PDFツール</p><div class="dd-grid"><a href="pdf-compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span><span class="dd-label" data-i18n="PDF 압축">PDF圧縮</span></a><a href="text-to-pdf.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span><span class="dd-label">TXT·CSV→PDF</span></a><a href="pdf-to-img.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span><span class="dd-label" data-i18n="PDF → 이미지">PDF → 画像</span></a><a href="pdf-merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span><span class="dd-label" data-i18n="PDF 합치기">PDF結合</span></a><a href="pdf-organize.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span><span class="dd-label" data-i18n="페이지 정리·추출">ページ整理·抽出</span></a><a href="pdf-split.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span><span class="dd-label" data-i18n="PDF 나누기">PDF分割</span></a><a href="pdf-delete.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span><span class="dd-label" data-i18n="페이지 삭제">ページ削除</span></a><a href="pdf-rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span><span class="dd-label" data-i18n="PDF 회전">PDF回転</span></a><a href="pdf-crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 자르기">PDF切り抜き</span></a><a href="pdf-watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span><span class="dd-label" data-i18n="PDF 워터마크">PDFウォーターマーク</span></a><a href="pdf-page-number.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span><span class="dd-label" data-i18n="페이지 번호">ページ番号</span></a><a href="pdf-redact.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span><span class="dd-label" data-i18n="개인정보 가리기">個人情報の塗りつぶし</span></a><a href="pdf-metadata.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 메타데이터 제거">PDFメタデータ削除</span></a><a href="pdf-sign.html"><span class="dd-ico cat-bg cat-sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span><span class="dd-label" data-i18n="서명 넣기">署名を入れる</span></a><a href="pdf-flatten.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 평면화">PDF平坦化</span></a><a href="pdf-ocr.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span><span class="dd-label" data-i18n="OCR 문자 인식">OCR文字認識</span></a><a href="pdf-text.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="dd-label" data-i18n="텍스트 추출">テキスト抽出</span></a><a href="pdf-protect.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="PDF 암호 설정·해제">PDF暗号化・解除</span></a></div></div></div>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../photo-organizer.html" hreflang="ko" lang="ko">KO</a>
+      <a class="lang-link" href="../en/photo-organizer.html" hreflang="en" lang="en">EN</a>
+      <a class="lang-link is-on" href="photo-organizer.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="../">ImgFeather</a> › 画像ツール › 写真の自動整理</p>
+    <h1>写真の自動整理 — 日付・機種別のフォルダー分類とベストカット</h1>
+    <p>撮影日・月・縦横比・カメラ機種別に写真をフォルダーへ分け、似た写真の中からいちばん鮮明なベストカットだけを選んでZIPで保存します。写真はサーバーに送信されません。</p>
+  </div>
+
+  <section class="po-priv" aria-labelledby="po-priv-title">
+    <div class="po-priv-main">
+      <span class="po-priv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="M8.5 12l2.4 2.4L16 9.5"/></svg></span>
+      <div>
+        <h2 id="po-priv-title">写真はサーバーに送信されません（アップロード0件）</h2>
+        <p>写真ファイルとEXIF情報（撮影日・GPSなど）はこの端末のメモリ内だけで読み取り、外部サーバーへ送信したり保存したりしません。</p>
+      </div>
+    </div>
+    <p class="po-priv-tip"><b>心配な場合は、このページを開いてからWi-Fi（モバイルデータ）を切ってお試しください — まったく同じように動きます。</b></p>
+  </section>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>整理の設定</h2>
+
+        <div class="field">
+          <label for="po-rule">整理の基準</label>
+          <select id="po-rule">
+            <option value="date" selected>日付別（YYYY-MM-DD）</option>
+            <option value="month">月別（YYYY-MM）</option>
+            <option value="ratio">縦横比別</option>
+            <option value="camera">カメラ機種別</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">整理の範囲</span>
+          <div class="chips" role="group" aria-label="整理の範囲">
+            <button class="chip po-mode" type="button" data-mode="best" aria-pressed="true">ベストカットだけ集めて整理</button>
+            <button class="chip po-mode" type="button" data-mode="all" aria-pressed="false">すべて整理</button>
+          </div>
+          <p class="note">ベストカットだけ集めて整理は、似た写真の中からいちばん良い1枚だけを残し、ブレたカットを除きます。すべて整理はすべての写真をフォルダーに分けます。</p>
+        </div>
+
+        <div class="field">
+          <label for="po-window">似た写真とみなす時間の範囲</label>
+          <select id="po-window">
+            <option value="30">30秒以内（連写）</option>
+            <option value="120" selected>2分以内</option>
+            <option value="600">10分以内</option>
+            <option value="0">時間に関係なく（ハッシュのみ比較）</option>
+          </select>
+          <p class="note">撮影時刻が近ければ似た構図も類似カットとしてまとめ、離れていればほぼ同じ写真だけをまとめます。</p>
+        </div>
+
+        <div class="field">
+          <button class="btn btn-primary btn-block" id="po-download" type="button" disabled>ZIPでダウンロード</button>
+          <button class="btn btn-ghost btn-block" id="po-save-dir" type="button" hidden style="margin-top:8px">パソコンのフォルダーに直接保存</button>
+          <button class="btn btn-ghost btn-block" id="po-reset" type="button" style="margin-top:8px">一覧をクリア</button>
+        </div>
+        <p class="note">すべての分析と整理はこのブラウザ内で実行されます。分析が終わったら、下のプレビューで含める・除外するを変更できます。</p>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="写真またはZIPファイルを選択">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"/></svg></span>
+          <strong>整理する写真をドラッグ＆ドロップするか、フォルダーを選んでください</strong>
+          <span class="hint">複数枚まとめて · <b>フォルダーごと</b>選択 · JPG · PNG · WebP · ZIPは中の写真を取り出します</span>
+          <span class="drop-pill" aria-hidden="true" data-i18n="파일 선택">ファイルを選択</span>
+          <span class="drop-note"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"><path d="M8 10V7a4 4 0 0 1 8 0v3"></svg> ファイルはこの端末の中だけで処理されます</span>
+          <input class="drop-input" type="file" id="file-input" accept="image/*,.zip,application/zip" multiple aria-label="写真ファイルを選択">
+        </div>
+        <div class="po-drop-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="po-pick-folder">フォルダーを選択（サブフォルダーを含む）</button>
+          <input type="file" id="po-folder-input" webkitdirectory multiple hidden aria-label="写真フォルダーを選択">
+          <span class="note-inline">フォルダーを選ぶと、その中の写真をすべて読み込みます。</span>
+        </div>
+        <p class="drop-help">iPhoneのHEIC写真は<a href="heic.html">HEIC変換</a>でJPGに変換してからアップロードしてください。撮影日はEXIFから読み取り、ない場合はファイルの更新日を使います。</p>
+        <div class="progress" id="po-progress" hidden><i></i></div>
+        <p class="queue-status" id="po-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="summary po-summary" id="po-summary" hidden></div>
+
+      <div class="empty" id="po-empty">まだ写真がありません。写真をアップロードするかフォルダーを選ぶと、日付・機種別のフォルダー整理とベストカットの選定がすぐに始まります。</div>
+
+      <div class="panel po-panel" id="po-preview-panel" hidden>
+        <div class="po-sec-head">
+          <h2>フォルダー構成のプレビュー</h2>
+          <span class="po-sec-meta" id="po-tree-meta"></span>
+        </div>
+        <div class="po-tree" id="po-tree"></div>
+      </div>
+
+      <div class="panel po-panel" id="po-groups-panel" hidden>
+        <div class="po-sec-head">
+          <h2>類似写真グループ・ベストカット</h2>
+          <span class="po-sec-meta" id="po-groups-meta"></span>
+        </div>
+        <p class="po-explain">似た構図・時間の写真をまとめ、ピントの鮮明度・明るさ・解像度を点数化して、いちばん良い1枚を⭐ベストカットとして推薦します。残りは自動で除外され、下で自由に変更できます。</p>
+        <div class="po-groups" id="po-groups"></div>
+      </div>
+    </section>
+  </div>
+
+  <section style="padding:24px 0 4px">
+    <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-.02em">使い方</h2>
+    <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9">
+      <li>写真をアップロードするか、<b>フォルダーを選択</b>で写真フォルダーごと選びます。分析はブラウザ内ですぐに始まります。</li>
+      <li><b>整理の基準</b>で日付別・月別・縦横比別・カメラ機種別から選び、<b>整理の範囲</b>でベストカットだけ集めるか、すべて整理するかを選びます。</li>
+      <li><b>フォルダー構成のプレビュー</b>で保存されるフォルダーとファイルを確認し、<b>類似写真グループ</b>で含める・除外するやベストカットを直接変更します。</li>
+      <li><b>ZIPでダウンロード</b>を押すと、フォルダー構成のまま1つのZIPとして保存されます。Chrome・Edgeでは<b>パソコンのフォルダーに直接保存</b>も使えます。</li>
+    </ol>
+  </section>
+
+  <section class="trust-sec" aria-labelledby="trust-title">
+    <div class="trust-head">
+      <h2 id="trust-title">アップロードなし · 無制限 · フォルダ構成を保持</h2>
+      <p>ファイルはサーバーに送られず、このブラウザ内だけで処理されます。だからログインも回数制限も容量制限もありません。</p>
+    </div>
+    <ul class="trust-badges">
+      <li class="trust-badge"><b>アップロードなし</b><span>ファイルは端末の外に出ません</span></li>
+      <li class="trust-badge"><b>無制限</b><span>回数・容量制限なしで無料</span></li>
+      <li class="trust-badge"><b>フォルダ構成を保持</b><span>ZIPをそのままアップロードし、元のフォルダのまま保存</span></li>
+    </ul>
+    <div class="trust-compare">
+      <table>
+        <caption>ローカル処理（ImgFeather）とサーバーアップロード方式の比較</caption>
+        <thead>
+          <tr><th scope="col">項目</th><th scope="col">ImgFeather — ローカル処理</th><th scope="col">一般的なアップロードサービス</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ファイル送信</th><td>なし — 端末内だけで処理</td><td>インターネットでサーバーへアップロード</td></tr>
+          <tr><th scope="row">個人情報の露出</th><td>ファイルがサーバーに残らない</td><td>サーバーに保存され、保管期間はサービスごとに異なる</td></tr>
+          <tr><th scope="row">回数・容量制限</th><td>なし — 無料・無制限</td><td>無料プランでは回数・容量制限があることが多い</td></tr>
+          <tr><th scope="row">会員登録・ログイン</th><td>不要</td><td>登録やログインを求められることがある</td></tr>
+          <tr><th scope="row">フォルダ構成・ファイル名</th><td>ZIPのフォルダ構成と元のファイル名を保持</td><td>ファイル名が変わったりフォルダが失われたりすることがある</td></tr>
+          <tr><th scope="row">待ち時間</th><td>アップロード・ダウンロードの待ち時間なし</td><td>ファイルをアップロード・ダウンロードする間待つ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq" style="padding-top:6px" aria-labelledby="faq-title">
+    <h2 id="faq-title" style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">よくある質問 — 写真の自動整理</h2>
+    <details open>
+      <summary>写真は本当にサーバーに送信されませんか？</summary>
+      <p>いいえ。写真の読み込み・分析・整理・ZIP作成まですべてブラウザ内で実行され、写真が端末の外に出ることはありません。気になる場合はこのページを開いたあとWi-Fiやモバイルデータを切って試してみてください。同じように動きます。</p>
+    </details>
+    <details>
+      <summary>ベストカットはどう選ばれますか？</summary>
+      <p>似た写真どうしをまとめたあと、各写真のピントの鮮明度（ラプラシアン）・明るさと露出のバランス・解像度を点数化し、いちばん高い1枚を選びます。あくまで目安なので、グループカードで別の写真をベストカットに指定したり、含める・除外するを変えたりできます。</p>
+    </details>
+    <details>
+      <summary>どの写真がブレたカットとして除外されますか？</summary>
+      <p>ピントがひどく合っていない写真や、似た写真の中でも鮮明度が大きく落ちる写真は「ブレの疑い」と表示され、ベストカットモードでは除外されます。一覧から再度含めることもできます。</p>
+    </details>
+    <details>
+      <summary>撮影日はどこから読み取りますか？</summary>
+      <p>写真ファイルのEXIF撮影日（DateTimeOriginal）をブラウザ内で直接読み取り、ない場合はファイルの更新日を使います。日付やGPS情報は外部に送信しません。</p>
+    </details>
+    <details>
+      <summary>フォルダー構成はどう保存されますか？</summary>
+      <p>プレビューに表示されたフォルダー名のままZIP内にフォルダーが作られ、元のファイル名で保存されます。同じフォルダー内に同名ファイルがある場合は-2のように番号を付け、危険なパス（..など）は自動で取り除きます。</p>
+    </details>
+    <details>
+      <summary>フォルダーへ直接保存できるのはどのブラウザですか？</summary>
+      <p>File System Access APIに対応するChrome・Edgeで「パソコンのフォルダーに直接保存」を押すと、選んだフォルダーにサブフォルダーを作ってファイルを書き込みます。対応していないブラウザではZIPダウンロードをご利用ください。</p>
+    </details>
+    <details>
+      <summary>数百枚を一度に整理しても止まりませんか？</summary>
+      <p>はい。写真を1枚ずつ非同期で分析し、進行状況を表示するので、数百〜数千枚でも画面が止まりません。フォルダーごと選んでサブフォルダー内の写真もまとめて整理できます。</p>
+    </details>
+  </section>
+
+  <section class="related" style="padding:18px 0 4px" aria-labelledby="rel-title">
+    <h2 id="rel-title" style="margin:0 0 10px;font-size:18px;letter-spacing:-.02em">関連ツール</h2>
+    <ul class="landing-links"><li><a href="resize.html">画像のサイズ変更</a></li><li><a href="compress.html">画像圧縮</a></li><li><a href="exif.html">EXIF削除</a></li><li><a href="id-photo.html">証明写真を作る</a></li><li><a href="to-pdf.html">写真 → PDF</a></li></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-row">
+      <p style="margin:0">© 2026 ImgFeather · すべての処理はブラウザで実行されます。</p>
+      <div class="foot-cols">
+        <div class="foot-col"><p class="foot-title" data-i18n="이미지 도구">画像ツール</p>
+          <nav class="foot-links" aria-label="画像ツール"><a href="compress.html">画像圧縮</a><a href="convert.html">形式変換</a><a href="heic.html">HEIC変換</a><a href="to-pdf.html">写真 → PDF</a><a href="merge.html">画像結合</a><a href="rotate.html">回転·反転</a><a href="resize.html">サイズ変更</a><a href="crop.html">切り抜き</a><a href="watermark.html">ウォーターマーク</a><a href="white-bg.html">白背景の削除</a><a href="exif.html">EXIF削除</a><a href="id-photo.html">証明写真</a><a href="blur-image.html">顔・ナンバープレートぼかし</a><a href="photo-organizer.html">写真の自動整理</a></nav></div>
+        <div class="foot-col"><p class="foot-title" data-i18n="PDF 도구">PDFツール</p>
+          <nav class="foot-links" aria-label="PDFツール"><a href="pdf-compress.html">PDF圧縮</a><a href="text-to-pdf.html">TXT·CSV→PDF</a><a href="pdf-to-img.html">PDF → 画像</a><a href="pdf-merge.html">PDF結合</a><a href="pdf-organize.html">ページ整理·抽出</a><a href="pdf-split.html">PDF分割</a><a href="pdf-delete.html">ページ削除</a><a href="pdf-rotate.html">PDF回転</a><a href="pdf-crop.html">PDF切り抜き</a><a href="pdf-watermark.html">PDFウォーターマーク</a><a href="pdf-page-number.html">ページ番号</a><a href="pdf-redact.html">個人情報の塗りつぶし</a><a href="pdf-metadata.html">PDFメタデータ削除</a><a href="pdf-sign.html">署名を入れる</a><a href="pdf-flatten.html">PDF平坦化</a><a href="pdf-ocr.html">OCR文字認識</a><a href="pdf-text.html">テキスト抽出</a><a href="pdf-protect.html">PDF暗号化・解除</a></nav></div>
+      </div>
+    </div>
+    <nav class="foot-links foot-legal" aria-label="ポリシーメニュー">
+      <a href="privacy.html">プライバシーポリシー</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">利用規約</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">お問い合わせ</a>
+      <span aria-hidden="true">·</span>
+      <a href="about.html">サイトについて</a>
+      <span aria-hidden="true">·</span>
+      <a href="guides.html">ガイド</a>
+    </nav>
+    <nav class="foot-links foot-lang" aria-label="Language"><a href="../photo-organizer.html" hreflang="ko" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="../en/photo-organizer.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="photo-organizer.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  </div>
+</footer>
+<script src="../assets/vendor/fflate.min.js?v=23"></script>
+<script src="../assets/i18n-static.js?v=23"></script>
+<script src="../assets/i18n.js?v=23"></script>
+<script src="../assets/common.js?v=23"></script>
+<script src="../assets/photo-organizer.js?v=23"></script>
+<script src="../assets/nav.js?v=23"></script>
+</body>
+</html>

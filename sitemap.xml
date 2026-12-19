@@ -1171,6 +1171,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/pdf-watermark.html"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/photo-organizer.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/photo-organizer.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/photo-organizer.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/photo-organizer.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/photo-organizer.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/photo-organizer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/photo-organizer.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/pipeline.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>

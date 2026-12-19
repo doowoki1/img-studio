@@ -5,7 +5,7 @@
  "crop.html": "Crop Images — 1:1·4:3·16:9 | ImgFeather",
  "exif.html": "Remove EXIF — GPS & Camera Data | ImgFeather",
  "heic.html": "HEIC to JPG·PNG Converter | ImgFeather",
- "index.html": "ImgFeather — Free Image & PDF Tools (32)",
+ "index.html": "ImgFeather — Free Image & PDF Tools (33)",
  "merge.html": "Merge Images — Join or Grid | ImgFeather",
  "pdf-compress.html": "Compress PDF to a Target Size | ImgFeather",
  "pdf-crop.html": "Crop PDF Margins by Dragging | ImgFeather",
@@ -48,5 +48,6 @@
  "compress-500kb.html": "Compress Image to 500KB — Keep High Quality | ImgFeather",
  "id-photo.html": "ID Photo Maker — Passport, License & 3×4 Specs | ImgFeather",
  "blur-image.html": "Face & License Plate Blur — Mosaic Tool | ImgFeather",
- "pdf-protect.html": "PDF Password — Set & Remove AES-256 Password | ImgFeather"
+ "pdf-protect.html": "PDF Password — Set & Remove AES-256 Password | ImgFeather",
+ "photo-organizer.html": "Photo Organizer — Auto Folders & Best Cut | ImgFeather"
 }
