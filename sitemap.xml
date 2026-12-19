@@ -1,8 +1,218 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://imgfeather.com/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/avif-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/avif-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/avif-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/avif-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/avif-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/avif-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/avif-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/blur-image.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/blur-image.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/blur-image.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/blur-image.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/blur-image.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/blur-image.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/blur-image.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/compress-100kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-100kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/compress-100kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-100kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/compress-100kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-100kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-100kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/compress-200kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-200kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/compress-200kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-200kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/compress-200kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-200kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-200kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/compress-500kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-500kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/compress-500kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-500kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/compress-500kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-500kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-500kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/compress-50kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-50kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/compress-50kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-50kb.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/compress-50kb.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/compress-50kb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/compress-50kb.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/compress.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress.html"/>
@@ -12,7 +222,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/compress.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress.html"/>
@@ -22,7 +232,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/compress.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/compress.html"/>
@@ -32,7 +242,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/contact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/contact.html"/>
@@ -42,7 +252,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/contact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/contact.html"/>
@@ -52,7 +262,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/contact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/contact.html"/>
@@ -62,7 +272,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/convert.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/convert.html"/>
@@ -72,7 +282,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/convert.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/convert.html"/>
@@ -82,7 +292,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/convert.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/convert.html"/>
@@ -92,7 +302,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/crop.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/crop.html"/>
@@ -102,7 +312,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/crop.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/crop.html"/>
@@ -112,7 +322,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/crop.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/crop.html"/>
@@ -122,7 +332,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/exif.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/exif.html"/>
@@ -132,7 +342,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/exif.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/exif.html"/>
@@ -142,7 +352,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/exif.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/exif.html"/>
@@ -151,8 +361,128 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/exif.html"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/guide-id-photo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-id-photo.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/guide-id-photo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-id-photo.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/guide-id-photo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-id-photo.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/guide-image-formats.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-image-formats.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/guide-image-formats.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-image-formats.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/guide-image-formats.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-image-formats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-image-formats.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/guide-reduce-image-size.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-reduce-image-size.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/guide-reduce-image-size.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-reduce-image-size.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/guide-reduce-image-size.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guide-reduce-image-size.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guide-reduce-image-size.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/guides.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guides.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/guides.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guides.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/guides.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/guides.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/heic.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/heic.html"/>
@@ -162,7 +492,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/heic.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/heic.html"/>
@@ -172,7 +502,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/heic.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/heic.html"/>
@@ -181,8 +511,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/heic.html"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/id-photo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/id-photo.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/id-photo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/id-photo.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/id-photo.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/id-photo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/id-photo.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/"/>
@@ -192,7 +552,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/"/>
@@ -202,7 +562,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/"/>
@@ -211,8 +571,68 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/jpg-to-png.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/jpg-to-png.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/jpg-to-png.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/jpg-to-png.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/jpg-to-png.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/jpg-to-png.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/jpg-to-png.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/jpg-to-webp.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/jpg-to-webp.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/jpg-to-webp.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/jpg-to-webp.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/jpg-to-webp.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/jpg-to-webp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/jpg-to-webp.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/merge.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/merge.html"/>
@@ -222,7 +642,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/merge.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/merge.html"/>
@@ -232,7 +652,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/merge.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/merge.html"/>
@@ -242,7 +662,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-compress.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-compress.html"/>
@@ -252,7 +672,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-compress.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-compress.html"/>
@@ -262,7 +682,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-compress.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-compress.html"/>
@@ -272,7 +692,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-crop.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-crop.html"/>
@@ -282,7 +702,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-crop.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-crop.html"/>
@@ -292,7 +712,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-crop.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-crop.html"/>
@@ -302,7 +722,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-delete.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-delete.html"/>
@@ -312,7 +732,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-delete.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-delete.html"/>
@@ -322,7 +742,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-delete.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-delete.html"/>
@@ -332,7 +752,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-flatten.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-flatten.html"/>
@@ -342,7 +762,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-flatten.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-flatten.html"/>
@@ -352,7 +772,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-flatten.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-flatten.html"/>
@@ -362,7 +782,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-merge.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-merge.html"/>
@@ -372,7 +792,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-merge.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-merge.html"/>
@@ -382,7 +802,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-merge.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-merge.html"/>
@@ -392,7 +812,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-metadata.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-metadata.html"/>
@@ -402,7 +822,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-metadata.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-metadata.html"/>
@@ -412,7 +832,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-metadata.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-metadata.html"/>
@@ -422,7 +842,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-ocr.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-ocr.html"/>
@@ -432,7 +852,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-ocr.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-ocr.html"/>
@@ -442,7 +862,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-ocr.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-ocr.html"/>
@@ -452,7 +872,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-organize.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-organize.html"/>
@@ -462,7 +882,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-organize.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-organize.html"/>
@@ -472,7 +892,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-organize.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-organize.html"/>
@@ -482,7 +902,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-page-number.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-page-number.html"/>
@@ -492,7 +912,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-page-number.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-page-number.html"/>
@@ -502,7 +922,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-page-number.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-page-number.html"/>
@@ -511,8 +931,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/pdf-page-number.html"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/pdf-protect.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/pdf-protect.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/pdf-protect.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/pdf-protect.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/pdf-protect.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/pdf-protect.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/pdf-protect.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/pdf-redact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-redact.html"/>
@@ -522,7 +972,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-redact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-redact.html"/>
@@ -532,7 +982,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-redact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-redact.html"/>
@@ -542,7 +992,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-rotate.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-rotate.html"/>
@@ -552,7 +1002,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-rotate.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-rotate.html"/>
@@ -562,7 +1012,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-rotate.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-rotate.html"/>
@@ -572,7 +1022,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-sign.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-sign.html"/>
@@ -582,7 +1032,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-sign.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-sign.html"/>
@@ -592,7 +1042,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-sign.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-sign.html"/>
@@ -602,7 +1052,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-split.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-split.html"/>
@@ -612,7 +1062,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-split.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-split.html"/>
@@ -622,7 +1072,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-split.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-split.html"/>
@@ -632,7 +1082,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-text.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-text.html"/>
@@ -642,7 +1092,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-text.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-text.html"/>
@@ -652,7 +1102,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-text.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-text.html"/>
@@ -662,7 +1112,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-to-img.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-to-img.html"/>
@@ -672,7 +1122,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-to-img.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-to-img.html"/>
@@ -682,7 +1132,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-to-img.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-to-img.html"/>
@@ -692,7 +1142,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pdf-watermark.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-watermark.html"/>
@@ -702,7 +1152,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pdf-watermark.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-watermark.html"/>
@@ -712,7 +1162,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pdf-watermark.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pdf-watermark.html"/>
@@ -722,7 +1172,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/pipeline.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pipeline.html"/>
@@ -732,7 +1182,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/pipeline.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pipeline.html"/>
@@ -742,7 +1192,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/pipeline.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/pipeline.html"/>
@@ -751,8 +1201,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/pipeline.html"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/png-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/png-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/png-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/png-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/png-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/png-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/png-to-jpg.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/privacy.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/privacy.html"/>
@@ -762,7 +1242,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/privacy.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/privacy.html"/>
@@ -772,7 +1252,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/privacy.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/privacy.html"/>
@@ -782,7 +1262,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/resize.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/resize.html"/>
@@ -792,7 +1272,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/resize.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/resize.html"/>
@@ -802,7 +1282,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/resize.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/resize.html"/>
@@ -812,7 +1292,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/rotate.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/rotate.html"/>
@@ -822,7 +1302,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/rotate.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/rotate.html"/>
@@ -832,7 +1312,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/rotate.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/rotate.html"/>
@@ -842,7 +1322,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/terms.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/terms.html"/>
@@ -852,7 +1332,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/terms.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/terms.html"/>
@@ -862,7 +1342,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/terms.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/terms.html"/>
@@ -872,7 +1352,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/text-to-pdf.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/text-to-pdf.html"/>
@@ -882,7 +1362,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/text-to-pdf.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/text-to-pdf.html"/>
@@ -892,7 +1372,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/text-to-pdf.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/text-to-pdf.html"/>
@@ -902,7 +1382,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/to-pdf.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/to-pdf.html"/>
@@ -912,7 +1392,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/to-pdf.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/to-pdf.html"/>
@@ -922,7 +1402,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/to-pdf.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/to-pdf.html"/>
@@ -932,7 +1412,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/watermark.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/watermark.html"/>
@@ -942,7 +1422,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/watermark.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/watermark.html"/>
@@ -952,7 +1432,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/watermark.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/watermark.html"/>
@@ -961,8 +1441,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/watermark.html"/>
   </url>
   <url>
+    <loc>https://imgfeather.com/webp-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/webp-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/en/webp-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/webp-to-jpg.html"/>
+  </url>
+  <url>
+    <loc>https://imgfeather.com/ja/webp-to-jpg.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imgfeather.com/en/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/webp-to-jpg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imgfeather.com/webp-to-jpg.html"/>
+  </url>
+  <url>
     <loc>https://imgfeather.com/white-bg.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/white-bg.html"/>
@@ -972,7 +1482,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/en/white-bg.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/white-bg.html"/>
@@ -982,7 +1492,7 @@
   </url>
   <url>
     <loc>https://imgfeather.com/ja/white-bg.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://imgfeather.com/white-bg.html"/>

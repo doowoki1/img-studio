@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cQrviO3owIdI6+FobCXpj0YJ67atnPj6rwvHkQie0Jc=' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net; font-src 'self'; connect-src 'self' blob: https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M19FHYZKV8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M19FHYZKV8');
+</script>
+<title>Face & License Plate Blur — Mosaic Tool | ImgFeather</title>
+<meta name="description" content="Mosaic or blur faces and license plates in a photo with a drag rectangle or brush, then save as PNG or JPG. No upload.">
+<link rel="canonical" href="https://imgfeather.com/en/blur-image.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://imgfeather.com/blur-image.html">
+<link rel="alternate" hreflang="en" href="https://imgfeather.com/en/blur-image.html">
+<link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/blur-image.html">
+<link rel="alternate" hreflang="x-default" href="https://imgfeather.com/blur-image.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImgFeather">
+<meta property="og:title" content="Face & License Plate Blur — Mosaic Tool | ImgFeather">
+<meta property="og:description" content="Mosaic or blur faces and license plates in a photo with a drag rectangle or brush, then save as PNG or JPG. No upload.">
+<meta property="og:url" content="https://imgfeather.com/en/blur-image.html">
+<meta property="og:image" content="https://imgfeather.com/assets/og.png?v=23">
+<meta property="og:image:alt" content="ImgFeather — Face & plate blur">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Face & License Plate Blur — Mosaic Tool | ImgFeather">
+<meta name="twitter:description" content="Mosaic or blur faces and license plates in a photo with a drag rectangle or brush, then save as PNG or JPG. No upload.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../assets/lang-redirect.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=26">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I hide faces and license plates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Rectangle or Brush and Mosaic or Blur, then drag over or rub across the area to hide on the photo. You can add several areas and remove them one by one with Undo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are mosaic and blur different?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mosaic crushes pixels into small blocks, while blur softens the area. Mosaic is more certain for things like text or license plates that must not be readable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a hidden area be restored from the original?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When saving, hidden areas are overwritten with real pixels into a new PNG or JPG file. The original file stays untouched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are photos sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Loading, processing and saving all run inside your browser, and photos never leave your device."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ImgFeather",
+      "item": "https://imgfeather.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Image tools",
+      "item": "https://imgfeather.com/en/#tg-image"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Face & plate blur",
+      "item": "https://imgfeather.com/en/blur-image.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Face & license plate blur — mosaic",
+  "url": "https://imgfeather.com/en/blur-image.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "A browser tool that mosaics or blurs faces, license plates and private details with a drag rectangle or brush and saves as PNG or JPG.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ImgFeather",
+    "url": "https://imgfeather.com/en/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="본문으로 바로가기">Skip to content</a>
+<div class="topline"><div class="wrap"><span><b>0% uploaded</b> · files never leave your device</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Upload ZIPs as they are · keep the folder structure</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">Original file names kept</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">No sign-in · free and unlimited</span><a class="top-sister" href="https://doowoki1.github.io/audio-feather/" rel="noopener">Sister site MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
+      ImgFeather <small data-i18n="이미지 · PDF 도구">Image · PDF tools</small>
+    </a>
+    <nav class="nav-links" aria-label="Tool menu">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">Image tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title" data-i18n="이미지 도구">Image tools</p><div class="dd-grid"><a href="compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span><span class="dd-label" data-i18n="이미지 압축">Compress images</span></a><a href="convert.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span><span class="dd-label" data-i18n="포맷 변환">Convert format</span></a><a href="heic.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="HEIC 변환">HEIC converter</span></a><a href="to-pdf.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="dd-label" data-i18n="사진 → PDF">Photos → PDF</span></a><a href="merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span><span class="dd-label" data-i18n="이미지 합치기">Merge images</span></a><a href="rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span><span class="dd-label" data-i18n="회전·뒤집기">Rotate · flip</span></a><a href="resize.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><span class="dd-label" data-i18n="크기 조절">Resize</span></a><a href="crop.html" aria-current="page"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span><span class="dd-label" data-i18n="자르기">Crop</span></a><a href="watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span><span class="dd-label" data-i18n="워터마크">Watermark</span></a><a href="white-bg.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="흰 배경 제거">Remove white background</span></a><a href="exif.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dd-label" data-i18n="EXIF 제거">Remove EXIF</span></a><a href="id-photo.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 19c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg></span><span class="dd-label" data-i18n="증명사진">ID photo</span></a><a href="blur-image.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M9 4v16M15 4v16"/><path d="M4 12h10" opacity=".35"/></svg></span><span class="dd-label" data-i18n="얼굴·번호판 블러">Face & plate blur</span></a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDF tools <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title" data-i18n="PDF 도구">PDF tools</p><div class="dd-grid"><a href="pdf-compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span><span class="dd-label" data-i18n="PDF 압축">Compress PDF</span></a><a href="text-to-pdf.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span><span class="dd-label">TXT·CSV→PDF</span></a><a href="pdf-to-img.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span><span class="dd-label" data-i18n="PDF → 이미지">PDF → image</span></a><a href="pdf-merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span><span class="dd-label" data-i18n="PDF 합치기">Merge PDF</span></a><a href="pdf-organize.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span><span class="dd-label" data-i18n="페이지 정리·추출">Organize · extract pages</span></a><a href="pdf-split.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span><span class="dd-label" data-i18n="PDF 나누기">Split PDF</span></a><a href="pdf-delete.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span><span class="dd-label" data-i18n="페이지 삭제">Delete pages</span></a><a href="pdf-rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span><span class="dd-label" data-i18n="PDF 회전">Rotate PDF</span></a><a href="pdf-crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 자르기">Crop PDF</span></a><a href="pdf-watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span><span class="dd-label" data-i18n="PDF 워터마크">PDF watermark</span></a><a href="pdf-page-number.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span><span class="dd-label" data-i18n="페이지 번호">Page numbers</span></a><a href="pdf-redact.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span><span class="dd-label" data-i18n="개인정보 가리기">Redact</span></a><a href="pdf-metadata.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 메타데이터 제거">Remove PDF metadata</span></a><a href="pdf-sign.html"><span class="dd-ico cat-bg cat-sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span><span class="dd-label" data-i18n="서명 넣기">Add signature</span></a><a href="pdf-flatten.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 평면화">Flatten PDF</span></a><a href="pdf-ocr.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span><span class="dd-label" data-i18n="OCR 문자 인식">OCR text recognition</span></a><a href="pdf-text.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="dd-label" data-i18n="텍스트 추출">Extract text</span></a><a href="pdf-protect.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="PDF 암호 설정·해제">PDF password</span></a></div></div></div>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../blur-image.html" hreflang="ko" lang="ko">KO</a>
+      <a class="lang-link is-on" href="blur-image.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a class="lang-link" href="../ja/blur-image.html" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="../">ImgFeather</a> › Image tools › Face & plate blur</p>
+    <h1>Face · Plate Blur — Hide Private Details with Mosaic</h1>
+    <p>Mosaic or blur faces, license plates and private details like names or addresses with a drag rectangle or brush, then save as PNG or JPG.</p>
+  </div>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>Redaction settings</h2>
+
+        <div class="field">
+          <span class="field-label">Tool</span>
+          <div class="chips" role="group" aria-label="Blur tool">
+            <button class="chip bl-tool" type="button" data-tool="rect" aria-pressed="true">Rectangle</button>
+            <button class="chip bl-tool" type="button" data-tool="brush" aria-pressed="false">Brush</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Effect</span>
+          <div class="chips" role="group" aria-label="Blur effect">
+            <button class="chip bl-effect" type="button" data-effect="mosaic" aria-pressed="true">Mosaic</button>
+            <button class="chip bl-effect" type="button" data-effect="blur" aria-pressed="false">Blur</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><label for="bl-strength">Strength (block · blur size)</label><span class="val" id="bl-strength-val">16px</span></div>
+          <input type="range" id="bl-strength" min="4" max="48" step="1" value="16">
+        </div>
+
+        <div class="field">
+          <div class="field-label"><label for="bl-brush">Brush size</label><span class="val" id="bl-brush-val">44px</span></div>
+          <input type="range" id="bl-brush" min="12" max="140" step="2" value="44">
+        </div>
+
+        <div class="field">
+          <button class="btn btn-ghost btn-block" id="bl-undo" type="button">Undo</button>
+          <button class="btn btn-ghost btn-block" id="bl-clear-marks" type="button" style="margin-top:8px">Clear all hidden areas</button>
+          <button class="btn btn-ghost btn-block" id="bl-reset" type="button" style="margin-top:8px">Remove photo</button>
+        </div>
+
+        <p class="note">Drag with Rectangle over the area to hide, or hold and rub with Brush. Hidden areas are overwritten with real pixels when saved and cannot be restored.</p>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <div class="drop" id="drop">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M9 4v16M15 4v16"/></svg></span>
+          <strong>Drop a photo to hide parts of</strong>
+          <span class="hint"><b>Ctrl+V</b> paste · JPG · PNG · WebP · large photos are scaled down automatically</span>
+          <span class="drop-pill" aria-hidden="true" data-i18n="파일 선택">Choose files</span>
+          <span class="drop-note"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"><path d="M8 10V7a4 4 0 0 1 8 0v3"></svg> Files are processed only on this device</span>
+          <input class="drop-input" type="file" id="file-input" accept="image/*" aria-label="Choose a photo file">
+        </div>
+        <p class="drop-help">For iPhone HEIC photos, convert to JPG in <a href="heic.html">HEIC converter</a> first and then upload.</p>
+      </div>
+
+      <div class="panel">
+        <div class="bl-toolbar">
+          <strong>Hidden areas</strong><span class="ps-row-state" id="bl-count"></span>
+          <span class="spacer" style="flex:1"></span>
+          <button class="btn btn-primary btn-sm" id="bl-dl-png" type="button" disabled>Save as PNG</button>
+          <button class="btn btn-ghost btn-sm" id="bl-dl-jpg" type="button" disabled>Save as JPG</button>
+        </div>
+        <div class="bl-stage" id="bl-stage">
+          <p class="bl-hint" id="bl-empty">Your photo appears here once loaded. Drag over or brush across anything to hide.</p>
+          <canvas id="bl-canvas" hidden aria-label="Blur / mosaic canvas"></canvas>
+        </div>
+        <p class="bl-hint" id="bl-info"></p>
+        <p class="bl-hint">Hidden areas are overwritten with real pixels in the saved image, so the original content cannot be recovered. The original file stays untouched.</p>
+      </div>
+    </section>
+  </div>
+
+  <section style="padding:24px 0 4px">
+    <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-.02em">How to use</h2>
+    <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9">
+      <li>Load the photo to hide parts of. It opens only on your device.</li>
+      <li>Choose <b>Rectangle</b> or <b>Brush</b> under <b>Tool</b>, and <b>Mosaic</b> or <b>Blur</b> under <b>Effect</b>.</li>
+      <li>Drag over or rub across the area to hide. Apply to as many places as you need.</li>
+      <li>Press <b>Save as PNG</b> or <b>Save as JPG</b> to save the hidden result as a new file.</li>
+    </ol>
+  </section>
+
+  <section class="trust-sec" aria-labelledby="trust-title">
+    <div class="trust-head">
+      <h2 id="trust-title">No upload · unlimited · folder structure kept</h2>
+      <p>Files are never sent to a server and are processed only inside this browser. That is why there is no sign-in, no usage limit and no size limit.</p>
+    </div>
+    <ul class="trust-badges">
+      <li class="trust-badge"><b>No upload</b><span>Files never leave your device</span></li>
+      <li class="trust-badge"><b>Unlimited</b><span>Free with no usage or size limits</span></li>
+      <li class="trust-badge"><b>Folder structure kept</b><span>Upload the ZIP as is and save back to the original folders</span></li>
+    </ul>
+    <div class="trust-compare">
+      <table>
+        <caption>Local processing (ImgFeather) vs. server upload services</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">ImgFeather — local processing</th><th scope="col">Typical upload service</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">File transfer</th><td>None — processed only on your device</td><td>Uploaded to a server over the internet</td></tr>
+          <tr><th scope="row">Privacy exposure</th><td>Files are never stored on a server</td><td>Stored on a server; retention differs by service</td></tr>
+          <tr><th scope="row">Usage & size limits</th><td>None — free and unlimited</td><td>Free plans often cap file count and size</td></tr>
+          <tr><th scope="row">Sign-up & sign-in</th><td>Not required</td><td>Often requires an account or sign-in</td></tr>
+          <tr><th scope="row">Folders & file names</th><td>Keeps ZIP folders and original file names</td><td>File names may change or folders may be lost</td></tr>
+          <tr><th scope="row">Waiting time</th><td>No upload or download wait</td><td>You wait while the file uploads and downloads</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq" style="padding-top:6px" aria-labelledby="faq-title">
+    <h2 id="faq-title" style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">FAQ — Face & plate blur</h2>
+    <details open>
+      <summary>How do I hide faces and license plates?</summary>
+      <p>Choose Rectangle or Brush and Mosaic or Blur, then drag over or rub across the area to hide on the photo. You can add several areas and remove them one by one with Undo.</p>
+    </details>
+    <details>
+      <summary>How are mosaic and blur different?</summary>
+      <p>Mosaic crushes pixels into small blocks, while blur softens the area. Mosaic is more certain for things like text or license plates that must not be readable.</p>
+    </details>
+    <details>
+      <summary>Can a hidden area be restored from the original?</summary>
+      <p>No. When saving, hidden areas are overwritten with real pixels into a new PNG or JPG file. The original file stays untouched.</p>
+    </details>
+    <details>
+      <summary>Are photos sent to a server?</summary>
+      <p>No. Loading, processing and saving all run inside your browser, and photos never leave your device.</p>
+    </details>
+  </section>
+
+  <section class="related" style="padding:18px 0 4px" aria-labelledby="rel-title">
+    <h2 id="rel-title" style="margin:0 0 10px;font-size:18px;letter-spacing:-.02em">Related tools</h2>
+    <ul class="landing-links"><li><a href="crop.html">Crop image</a></li><li><a href="watermark.html">Add a watermark</a></li><li><a href="exif.html">Remove EXIF</a></li><li><a href="pdf-redact.html">Redact PDF</a></li><li><a href="compress.html">Compress images</a></li></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-row">
+      <p style="margin:0">© 2026 ImgFeather · everything runs in your browser.</p>
+      <div class="foot-cols">
+        <div class="foot-col"><p class="foot-title" data-i18n="이미지 도구">Image tools</p>
+          <nav class="foot-links" aria-label="Image tools"><a href="compress.html">Compress images</a><a href="convert.html">Convert format</a><a href="heic.html">HEIC converter</a><a href="to-pdf.html">Photos → PDF</a><a href="merge.html">Merge images</a><a href="rotate.html">Rotate · flip</a><a href="resize.html">Resize</a><a href="crop.html">Crop</a><a href="watermark.html">Watermark</a><a href="white-bg.html">Remove white background</a><a href="exif.html">Remove EXIF</a><a href="id-photo.html">ID photo</a><a href="blur-image.html">Face & plate blur</a></nav></div>
+        <div class="foot-col"><p class="foot-title" data-i18n="PDF 도구">PDF tools</p>
+          <nav class="foot-links" aria-label="PDF tools"><a href="pdf-compress.html">Compress PDF</a><a href="text-to-pdf.html">TXT·CSV→PDF</a><a href="pdf-to-img.html">PDF → image</a><a href="pdf-merge.html">Merge PDF</a><a href="pdf-organize.html">Organize · extract pages</a><a href="pdf-split.html">Split PDF</a><a href="pdf-delete.html">Delete pages</a><a href="pdf-rotate.html">Rotate PDF</a><a href="pdf-crop.html">Crop PDF</a><a href="pdf-watermark.html">PDF watermark</a><a href="pdf-page-number.html">Page numbers</a><a href="pdf-redact.html">Redact</a><a href="pdf-metadata.html">Remove PDF metadata</a><a href="pdf-sign.html">Add signature</a><a href="pdf-flatten.html">Flatten PDF</a><a href="pdf-ocr.html">OCR text recognition</a><a href="pdf-text.html">Extract text</a><a href="pdf-protect.html">PDF password</a></nav></div>
+      </div>
+    </div>
+    <nav class="foot-links foot-legal" aria-label="Policy menu">
+      <a href="privacy.html">Privacy policy</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="about.html">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="guides.html">Guides</a>
+    </nav>
+    <nav class="foot-links foot-lang" aria-label="Language"><a href="../blur-image.html" hreflang="ko" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="blur-image.html" hreflang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a href="../ja/blur-image.html" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="../assets/vendor/fflate.min.js?v=23"></script>
+<script src="../assets/i18n-static.js?v=23"></script>
+<script src="../assets/i18n.js?v=23"></script>
+<script src="../assets/common.js?v=23"></script>
+<script src="../assets/blur-image.js?v=23"></script>
+<script src="../assets/nav.js?v=23"></script>
+</body>
+</html>
