@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cQrviO3owIdI6+FobCXpj0YJ67atnPj6rwvHkQie0Jc=' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net; font-src 'self'; connect-src 'self' blob: https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M19FHYZKV8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M19FHYZKV8');
+</script>
+<title>身分証コピー作成 — 表裏をA4に1枚 | ImgFeather</title>
+<meta name="description" content="身分証の表・裏をA4 1枚に実物サイズでまとめ、個人情報の塗りつぶしと提出用の透かしを入れてPDF・JPGで保存します。サーバー送信なし。">
+<link rel="canonical" href="https://imgfeather.com/ja/id-card-copy.html">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" hreflang="ko" href="https://imgfeather.com/id-card-copy.html">
+<link rel="alternate" hreflang="en" href="https://imgfeather.com/en/id-card-copy.html">
+<link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/id-card-copy.html">
+<link rel="alternate" hreflang="x-default" href="https://imgfeather.com/id-card-copy.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImgFeather">
+<meta property="og:title" content="身分証コピー作成 — 表裏をA4に1枚 | ImgFeather">
+<meta property="og:description" content="身分証の表・裏をA4 1枚に実物サイズでまとめ、個人情報の塗りつぶしと提出用の透かしを入れてPDF・JPGで保存します。サーバー送信なし。">
+<meta property="og:url" content="https://imgfeather.com/ja/id-card-copy.html">
+<meta property="og:image" content="https://imgfeather.com/assets/og.png?v=23">
+<meta property="og:image:alt" content="ImgFeather — 身分証コピー作成">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="身分証コピー作成 — 表裏をA4に1枚 | ImgFeather">
+<meta name="twitter:description" content="身分証の表・裏をA4 1枚に実物サイズでまとめ、個人情報の塗りつぶしと提出用の透かしを入れてPDF・JPGで保存します。サーバー送信なし。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../assets/lang-redirect.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=26">
+
+<style>
+/* 신분증 사본 만들기 도구 */
+.icc-priv { margin: 4px 0 18px; padding: 16px 18px; border: 1.5px solid var(--brand-line); border-radius: var(--radius); background: linear-gradient(135deg, var(--brand-soft), #ffffff); box-shadow: var(--shadow); }
+.icc-priv-main { display: flex; gap: 12px; align-items: flex-start; }
+.icc-priv-ico { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.icc-priv-ico svg { width: 24px; height: 24px; }
+.icc-priv h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.02em; color: var(--brand-ink); }
+.icc-priv p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+.icc-priv-tip { margin-top: 10px !important; padding: 10px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412 !important; font-size: 13.5px !important; }
+.icc-priv-tip b { font-weight: 700; }
+.icc-drop-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.icc-drop { padding: 16px 12px; gap: 4px; cursor: pointer; min-height: 150px; justify-content: center; }
+.icc-drop .ico svg { width: 26px; height: 26px; }
+.icc-drop strong { font-size: 14.5px; }
+.icc-drop .hint { font-size: 12px; }
+.icc-drop .drop-pill { min-height: 34px; padding: 6px 14px; font-size: 12.5px; }
+.icc-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 2px 0; min-height: 34px; }
+.icc-slot-name { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.icc-stage { background: #0f172a; border-radius: var(--radius); padding: 12px; display: flex; justify-content: center; overflow: hidden; }
+.icc-stage canvas { max-width: 100%; height: auto; display: block; cursor: grab; touch-action: none; box-shadow: 0 10px 34px rgba(0, 0, 0, .38); border-radius: 2px; }
+.icc-stage canvas.is-dragging { cursor: grabbing; }
+.icc-stage canvas.is-redact { cursor: crosshair; }
+.icc-btns { display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 560px) { .icc-priv-main { flex-direction: column; } .icc-drop-row { grid-template-columns: 1fr; } }
+/* 증명사진 제출 규격 체크리스트 */
+.idp-check { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.idp-chk { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; font-size: 12.5px; }
+.idp-chk-l { color: var(--muted); font-weight: 600; }
+.idp-chk-v { font-variant-numeric: tabular-nums; font-size: 13px; }
+.idp-chk-b { font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; }
+.idp-chk.is-ok .idp-chk-b { color: var(--ok); }
+.idp-chk.is-warn { border-color: #fca5a5; background: #fef2f2; }
+.idp-chk.is-warn .idp-chk-b { color: #b91c1c; white-space: normal; }
+.idp-chk-s { grid-column: 1 / -1; color: var(--muted); font-size: 11.5px; }
+.idp-chk-wait { display: block; padding: 4px 2px; border: 0; background: none; color: var(--muted); font-size: 12px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "身分証コピーを作るとき、写真はサーバーに送信されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。写真の読み込み・配置・塗りつぶし・透かし・PDF作成まですべてブラウザ内で実行され、身分証の写真は端末の外に出ません。気になる場合はこのページを開いたままWi-Fiやデータ通信を切ってお試しください。同じように動作します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "隠すボックスで隠した部分は完全に消えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。隠すボックスは保存する画像にピクセル単位で上書きされる（フラット化）ため、隠した部分の元のピクセルは結果ファイルに残りません。最も確実なのは黒のボックスで、ぼかしは復元の余地が少しあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "実物サイズ1:1の配置とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "身分証の実寸である85.6×53.98mm（ISO ID-1）のままA4に配置することです。300dpiで保存すると2480×3508pxのA4に実物サイズで印刷されます。大きく見せたい場合は「A4に大きく」を選んでください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PDFとJPGの違いは何ですか？容量はどう合わせますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDFとJPGは同じA4の内容です。300dpiは印刷向き、200dpiは容量を抑えたいときに使います。JPG・PDFは目標容量（300KB・500KB・1MB・5MB）を選ぶと、画質を自動で下げてその容量以下に合わせます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "提出用の透かしはなぜ入れるのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「〇〇提出用・日付」のように用途を書いておくと、他の場所に悪用されるのを減らすのに役立ちます。文言・日付・色・不透明度・大きさを変えられ、斜めの繰り返しまたは中央のスタンプ模様を選べます。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ImgFeather",
+      "item": "https://imgfeather.com/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "画像ツール",
+      "item": "https://imgfeather.com/ja/#tg-image"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "身分証コピー作成",
+      "item": "https://imgfeather.com/ja/id-card-copy.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "身分証コピー作成",
+  "url": "https://imgfeather.com/ja/id-card-copy.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "身分証の表・裏の写真をA4 1枚に実物サイズでまとめ、個人情報の塗りつぶしと提出用の透かしを入れてPDF・JPGで保存するブラウザツール",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ImgFeather",
+    "url": "https://imgfeather.com/ja/"
+  }
+}
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="본문으로 바로가기">本文へスキップ</a>
+<div class="topline"><div class="wrap"><span><b>アップロード0%</b> · ファイルが端末の外へ出ません</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">ZIPをそのままアップロード · フォルダ構成を保持</span><span class="dot opt-hide" aria-hidden="true">·</span><span class="opt-hide">元のファイル名のまま保存</span><span class="spacer" aria-hidden="true"></span><span class="opt-hide">ログイン不要 · 無料・無制限</span><a class="top-sister" href="https://doowoki1.github.io/audio-feather/" rel="noopener">姉妹サイト MP3Feather ↗</a></div></div>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6c-6.6-1-11.4 1.9-13.4 6.3-1.5 3.2.1 6.9 3.4 8 3.3 1.1 7.2-.7 8.7-4.2 1.6-3.5 1.6-7.2 1.3-10.1z"/><path d="M15.6 8.4 4.5 19.5"/><path d="M4.5 19.5 4.1 21.3l1.8-.4"/></svg></span>
+      ImgFeather <small data-i18n="이미지 · PDF 도구">画像 · PDFツール</small>
+    </a>
+    <nav class="nav-links" aria-label="ツールメニュー">
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-image">画像ツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-image" hidden><p class="dd-title" data-i18n="이미지 도구">画像ツール</p><div class="dd-grid"><a href="compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6M10 12l-3-3M10 12l-3 3M20 12h-6M14 12l3-3M14 12l3 3"/></svg></span><span class="dd-label" data-i18n="이미지 압축">画像圧縮</span></a><a href="convert.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12.5M13.5 5.5l3 3-3 3M20 15.5H7.5M10.5 12.5l-3 3 3 3"/></svg></span><span class="dd-label" data-i18n="포맷 변환">形式変換</span></a><a href="heic.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 16l4.5-4.5L12 16l3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="HEIC 변환">HEIC変換</span></a><a href="to-pdf.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="dd-label" data-i18n="사진 → PDF">写真 → PDF</span></a><a href="merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></span><span class="dd-label" data-i18n="이미지 합치기">画像結合</span></a><a href="rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H8"/><path d="M8 5l-4 3 4 3"/><rect x="15" y="14" width="5" height="6" rx="1"/></svg></span><span class="dd-label" data-i18n="회전·뒤집기">回転·反転</span></a><a href="photo-organizer.html" aria-current="page"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.8"/></svg></span><span class="dd-label" data-i18n="사진 자동 정리">写真の自動整理</span></a><a href="resize.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span><span class="dd-label" data-i18n="크기 조절">サイズ変更</span></a><a href="crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.2L20 18.5M20 5.5L8.6 15.8"/></svg></span><span class="dd-label" data-i18n="자르기">切り抜き</span></a><a href="watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/></svg></span><span class="dd-label" data-i18n="워터마크">ウォーターマーク</span></a><a href="white-bg.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h4M8 12h8M8 16h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="흰 배경 제거">白背景の削除</span></a><a href="exif.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dd-label" data-i18n="EXIF 제거">EXIF削除</span></a><a href="id-photo.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 19c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg></span><span class="dd-label" data-i18n="증명사진">証明写真</span></a><a href="blur-image.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M9 4v16M15 4v16"/><path d="M4 12h10" opacity=".35"/></svg></span><span class="dd-label" data-i18n="얼굴·번호판 블러">顔・ナンバープレートぼかし</span></a><a href="id-card-copy.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c1-1.6 2-2 3-2s2 .4 3 2"/><path d="M14 10h5M14 13.5h4"/></svg></span><span class="dd-label" data-i18n="신분증 사본">身分証コピー</span></a></div></div></div>
+      <div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-pdf">PDFツール <span class="caret" aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-pdf" hidden><p class="dd-title" data-i18n="PDF 도구">PDFツール</p><div class="dd-grid"><a href="pdf-compress.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M12 8v8M8 12l4 4 4-4"/></svg></span><span class="dd-label" data-i18n="PDF 압축">PDF圧縮</span></a><a href="text-to-pdf.html"><span class="dd-ico cat-bg cat-compress" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg></span><span class="dd-label">TXT·CSV→PDF</span></a><a href="pdf-to-img.html"><span class="dd-ico cat-bg cat-topdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="6" rx="1"/><path d="M8 16l2-2 1.6 1.6L13 14l3 2.8"/></svg></span><span class="dd-label" data-i18n="PDF → 이미지">PDF → 画像</span></a><a href="pdf-merge.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><path d="M11 12h8"/><path d="M16 9l3 3-3 3"/><path d="M6 9h2M6 12h2M6 15h2"/></svg></span><span class="dd-label" data-i18n="PDF 합치기">PDF結合</span></a><a href="pdf-organize.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13.5v7M14.5 18l2.5 2.5 2.5-2.5"/></svg></span><span class="dd-label" data-i18n="페이지 정리·추출">ページ整理·抽出</span></a><a href="pdf-split.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M8 7.5L20 17M20 7L8 16.5"/></svg></span><span class="dd-label" data-i18n="PDF 나누기">PDF分割</span></a><a href="pdf-delete.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V4h6v3"/><path d="M8 7l1 13h6l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg></span><span class="dd-label" data-i18n="페이지 삭제">ページ削除</span></a><a href="pdf-rotate.html"><span class="dd-ico cat-bg cat-organize" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><rect x="9" y="9.5" width="6" height="7" rx="1"/></svg></span><span class="dd-label" data-i18n="PDF 회전">PDF回転</span></a><a href="pdf-crop.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v16h16"/><path d="M2 6h16v16"/><path d="M9 9h6v6H9z" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 자르기">PDF切り抜き</span></a><a href="pdf-watermark.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.4 6 6.7 6 9.6a6 6 0 0 1-12 0c0-2.9 2.8-6.2 6-9.6z"/><path d="M9.5 14.5c1.6 1.2 3.4 1.2 5 0"/></svg></span><span class="dd-label" data-i18n="PDF 워터마크">PDFウォーターマーク</span></a><a href="pdf-page-number.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9.5l2-1.5v7"/><path d="M14.5 9.5c1-1.2 2.6-.4 2.6 1 0 1.2-1.3 1.7-2.6 2.7h2.8"/></svg></span><span class="dd-label" data-i18n="페이지 번호">ページ番号</span></a><a href="pdf-redact.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7" y="10" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M7 7h6M7 17h4"/></svg></span><span class="dd-label" data-i18n="개인정보 가리기">個人情報の塗りつぶし</span></a><a href="pdf-metadata.html"><span class="dd-ico cat-bg cat-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/><path d="M3 3l18 18" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 메타데이터 제거">PDFメタデータ削除</span></a><a href="pdf-sign.html"><span class="dd-ico cat-bg cat-sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-1 4-9 7-9 2 0 1 6 3 6 1.5 0 2-3 3.5-3 1 0 1 2 2.5 2"/><path d="M4 20h16"/></svg></span><span class="dd-label" data-i18n="서명 넣기">署名を入れる</span></a><a href="pdf-flatten.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".45"/></svg></span><span class="dd-label" data-i18n="PDF 평면화">PDF平坦化</span></a><a href="pdf-ocr.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/><path d="M8.5 10h5M8.5 12.5h5M8.5 15h3"/></svg></span><span class="dd-label" data-i18n="OCR 문자 인식">OCR文字認識</span></a><a href="pdf-text.html"><span class="dd-ico cat-bg cat-text" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="dd-label" data-i18n="텍스트 추출">テキスト抽出</span></a><a href="pdf-protect.html"><span class="dd-ico cat-bg cat-protect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="dd-label" data-i18n="PDF 암호 설정·해제">PDF暗号化・解除</span></a></div></div></div>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a class="lang-link" href="../id-card-copy.html" hreflang="ko" lang="ko">KO</a>
+      <a class="lang-link" href="../en/id-card-copy.html" hreflang="en" lang="en">EN</a>
+      <a class="lang-link is-on" href="id-card-copy.html" hreflang="ja" lang="ja" aria-current="true"><span class="lg-full">日本語</span><span class="lg-short" aria-hidden="true">日</span></a></div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="../">ImgFeather</a> › 画像ツール › 身分証コピー作成</p>
+    <h1>身分証コピー作成 — 表裏をA4 1枚に・塗りつぶし・提出用透かし</h1>
+    <p>身分証の表面・裏面の写真をA4 1枚に実物サイズ（85.6×53.98mm）でまとめ、住民番号や住所などの個人情報をボックスで隠し、「提出用」の文言を入れてPDF・JPGで保存します。写真はサーバーに送信されません。</p>
+  </div>
+
+  <section class="icc-priv" aria-labelledby="icc-priv-title">
+    <div class="icc-priv-main">
+      <span class="icc-priv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="M8.5 12l2.4 2.4L16 9.5"/></svg></span>
+      <div>
+        <h2 id="icc-priv-title">サーバー送信0・ブラウザ内だけで処理</h2>
+        <p>身分証の写真はこの端末のメモリ内だけで読み込み、外部サーバーへの送信や保存は行いません。隠すボックスと透かしも保存画像にピクセル単位で上書きしてフラット化します。</p>
+      </div>
+    </div>
+    <p class="icc-priv-tip"><b>心配な場合はこのページを開いたままWi-Fi（データ通信）を切ってお試しください。同じように動作します。</b></p>
+  </section>
+
+  <div class="tool-layout">
+    <aside class="side">
+      <div class="panel">
+        <h2>A4配置の設定</h2>
+
+        <div class="field">
+          <span class="field-label">解像度</span>
+          <div class="chips" role="group" aria-label="A4解像度">
+            <button class="chip icc-dpi" type="button" data-dpi="300" aria-pressed="true">300dpi 印刷用・2480×3508</button>
+            <button class="chip icc-dpi" type="button" data-dpi="200" aria-pressed="false">200dpi · 1654×2339</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">配置</span>
+          <div class="chips" role="group" aria-label="カード配置">
+            <button class="chip icc-layout" type="button" data-layout="stack" aria-pressed="true">上下（縦）</button>
+            <button class="chip icc-layout" type="button" data-layout="side" aria-pressed="false">左右（横）</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">カードサイズ</span>
+          <div class="chips" role="group" aria-label="カードサイズ">
+            <button class="chip icc-size" type="button" data-real="1" aria-pressed="true">実物サイズ 1:1（85.6×54mm）</button>
+            <button class="chip icc-size" type="button" data-real="0" aria-pressed="false">A4に大きく</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><label for="icc-zoom">カード内の写真を拡大</label><span class="val" id="icc-zoom-val">100%</span></div>
+          <input type="range" id="icc-zoom" min="100" max="250" step="5" value="100">
+        </div>
+
+        <div class="field">
+          <span class="field-label">カードの回転</span>
+          <div class="two-col">
+            <button class="btn btn-ghost" id="icc-rot-front" type="button">表面を90°回転</button>
+            <button class="btn btn-ghost" id="icc-rot-back" type="button">裏面を90°回転</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check"><input type="checkbox" id="icc-labels" checked=""> 表・裏のラベルを表示</label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>個人情報を隠す</h2>
+
+        <div class="field">
+          <span class="field-label">ツール</span>
+          <div class="chips" role="group" aria-label="隠すツール">
+            <button class="chip icc-tool" type="button" data-tool="move" aria-pressed="true">カード内の写真を動かす</button>
+            <button class="chip icc-tool" type="button" data-tool="redact" aria-pressed="false">隠すボックスを描く</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">ボックスの色・方式</span>
+          <div class="chips" role="group" aria-label="隠すボックスの方式">
+            <button class="chip icc-rstyle" type="button" data-rstyle="black" aria-pressed="true">黒</button>
+            <button class="chip icc-rstyle" type="button" data-rstyle="gray" aria-pressed="false">グレー</button>
+            <button class="chip icc-rstyle" type="button" data-rstyle="white" aria-pressed="false">白</button>
+            <button class="chip icc-rstyle" type="button" data-rstyle="blur" aria-pressed="false">ブラー</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <button class="btn btn-ghost" id="icc-undo" type="button" disabled>元に戻す</button>
+          <button class="btn btn-ghost" id="icc-clear-redact" type="button" disabled>すべて消す</button>
+        </div>
+        <p class="idp-meta" id="icc-redact-count" style="margin-top:8px"></p>
+        <p class="note">隠すボックスは保存画像に塗りつぶしてピクセルごと消す（フラット化）処理です。最も確実なのは<b>黒</b>のボックスで、ぼかしは復元される余地があります。</p>
+      </div>
+
+      <div class="panel">
+        <h2>提出用の透かし</h2>
+
+        <div class="field">
+          <label for="icc-wm-text">文字</label>
+          <input type="text" id="icc-wm-text" maxlength="40" placeholder="提出用コピー" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="check"><input type="checkbox" id="icc-wm-date" checked=""> 今日の日付を付ける</label>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="icc-wm-style">形</label>
+            <select id="icc-wm-style">
+              <option value="diag" selected>斜めに繰り返し</option>
+              <option value="center">中央のスタンプ</option>
+              <option value="none">なし</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="icc-wm-color">色</label>
+            <select id="icc-wm-color">
+              <option value="#dc2626" selected>赤</option>
+              <option value="#2563eb">青</option>
+              <option value="#111827">黒</option>
+              <option value="#6b7280">グレー</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><label for="icc-wm-opacity">透明度</label><span class="val" id="icc-wm-opacity-val">16%</span></div>
+          <input type="range" id="icc-wm-opacity" min="5" max="60" step="1" value="16">
+        </div>
+
+        <div class="field">
+          <div class="field-label"><label for="icc-wm-size">大きさ</label><span class="val" id="icc-wm-size-val">2</span></div>
+          <input type="range" id="icc-wm-size" min="1" max="5" step="1" value="2">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>保存</h2>
+
+        <div class="field">
+          <label for="icc-kb">JPG・PDFの目標容量</label>
+          <select id="icc-kb">
+            <option value="0" selected>制限なし — 最高画質</option>
+            <option value="300">300KB以下</option>
+            <option value="500">500KB以下</option>
+            <option value="1024">1MB以下</option>
+            <option value="5120">5MB以下</option>
+          </select>
+        </div>
+
+        <div class="icc-btns">
+          <button class="btn btn-primary btn-block" id="icc-dl-pdf" type="button">A4 PDFで保存</button>
+          <button class="btn btn-ghost btn-block" id="icc-dl-jpg" type="button">A4 JPGで保存</button>
+          <button class="btn btn-ghost btn-block" id="icc-dl-png" type="button">A4 PNGで保存</button>
+        </div>
+        <p class="idp-meta" id="icc-out-info" aria-live="polite" style="margin-top:8px"></p>
+        <p class="note">PDF・JPGは目標容量を選ぶと画質を自動で下げて以下に収めます。PNGは可逆圧縮のため、容量を超える場合は解像度を下げて合わせます。</p>
+      </div>
+    </aside>
+
+    <section class="stack">
+      <div class="panel">
+        <h2 style="margin-bottom:10px">身分証の写真を追加</h2>
+        <div class="icc-drop-row">
+          <div>
+            <div class="drop icc-drop" id="icc-drop-front" role="button" tabindex="0" aria-label="身分証の表面の写真を選択">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.4 1.8-2 3-2s2.2.6 3 2"/><path d="M14 10h5M14 13.5h4"/></svg></span>
+              <strong>表面（必須）</strong>
+              <span class="hint">JPG・PNG・WebP・ドラッグ＆ドロップ</span>
+              <span class="drop-pill" aria-hidden="true" data-i18n="파일 선택">ファイルを選択</span>
+              <input class="drop-input" type="file" id="icc-file-front" accept="image/*" aria-label="身分証の表面の写真を選択">
+            </div>
+            <div class="icc-slot-head"><span class="icc-slot-name" id="icc-front-name">まだなし</span>
+              <button class="btn btn-ghost btn-sm" id="icc-remove-front" type="button" hidden>削除</button></div>
+          </div>
+          <div>
+            <div class="drop icc-drop" id="icc-drop-back" role="button" tabindex="0" aria-label="身分証の裏面の写真を選択">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 9h12M6 12h12M6 15h8" opacity=".55"/></svg></span>
+              <strong>裏面（任意）</strong>
+              <span class="hint">JPG・PNG・WebP・ドラッグ＆ドロップ</span>
+              <span class="drop-pill" aria-hidden="true" data-i18n="파일 선택">ファイルを選択</span>
+              <input class="drop-input" type="file" id="icc-file-back" accept="image/*" aria-label="身分証の裏面の写真を選択">
+            </div>
+            <div class="icc-slot-head"><span class="icc-slot-name" id="icc-back-name">まだなし</span>
+              <button class="btn btn-ghost btn-sm" id="icc-remove-back" type="button" hidden>削除</button></div>
+          </div>
+        </div>
+        <p class="drop-help">iPhoneのHEIC写真は<a href="heic.html">HEIC変換</a>でJPGに変換してから追加してください。<b>Ctrl+V</b>での貼り付けもできます。</p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-bottom:10px">A4プレビュー</h2>
+        <div class="icc-stage" id="icc-stage">
+          <canvas id="icc-canvas" width="910" height="1287" aria-label="A4身分証コピーのプレビュー"></canvas>
+        </div>
+        <p class="idp-meta" id="icc-hint" style="margin-top:8px">カードをドラッグして写真の位置を動かし、「隠すボックスを描く」を選んで隠す部分をドラッグしてください。赤い点線は描いている途中のボックスです。</p>
+      </div>
+    </section>
+  </div>
+
+  <section style="padding:24px 0 4px">
+    <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-.02em">使い方</h2>
+    <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9">
+      <li>身分証の<b>表面（必須）</b>と<b>裏面（任意）</b>の写真を追加します。表面だけでもA4コピーを作れます。</li>
+      <li><b>配置</b>で上下または左右を選び、<b>実物サイズ 1:1</b>か<b>A4に大きく</b>を選択します。プレビューでカードをドラッグして写真の位置を合わせ、<b>拡大</b>スライダーでカード内の写真を大きくできます。</li>
+      <li>住民番号や住所などの個人情報は<b>隠すボックスを描く</b>を選んで上からドラッグして隠します。間違えたら<b>元に戻す</b>を押します。</li>
+      <li><b>提出用の透かし</b>の文言・日付・形を決め、<b>A4 PDF</b>・<b>JPG</b>・<b>PNG</b>のいずれかで保存します。</li>
+    </ol>
+  </section>
+
+  <section class="trust-sec" aria-labelledby="trust-title">
+    <div class="trust-head">
+      <h2 id="trust-title">アップロードなし · 無制限 · フォルダ構成を保持</h2>
+      <p>ファイルはサーバーに送られず、このブラウザ内だけで処理されます。だからログインも回数制限も容量制限もありません。</p>
+    </div>
+    <ul class="trust-badges">
+      <li class="trust-badge"><b>アップロードなし</b><span>ファイルは端末の外に出ません</span></li>
+      <li class="trust-badge"><b>無制限</b><span>回数・容量制限なしで無料</span></li>
+      <li class="trust-badge"><b>フォルダ構成を保持</b><span>ZIPをそのままアップロードし、元のフォルダのまま保存</span></li>
+    </ul>
+    <div class="trust-compare">
+      <table>
+        <caption>ローカル処理（ImgFeather）とサーバーアップロード方式の比較</caption>
+        <thead>
+          <tr><th scope="col">項目</th><th scope="col">ImgFeather — ローカル処理</th><th scope="col">一般的なアップロードサービス</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ファイル送信</th><td>なし — 端末内だけで処理</td><td>インターネットでサーバーへアップロード</td></tr>
+          <tr><th scope="row">個人情報の露出</th><td>ファイルがサーバーに残らない</td><td>サーバーに保存され、保管期間はサービスごとに異なる</td></tr>
+          <tr><th scope="row">回数・容量制限</th><td>なし — 無料・無制限</td><td>無料プランでは回数・容量制限があることが多い</td></tr>
+          <tr><th scope="row">会員登録・ログイン</th><td>不要</td><td>登録やログインを求められることがある</td></tr>
+          <tr><th scope="row">フォルダ構成・ファイル名</th><td>ZIPのフォルダ構成と元のファイル名を保持</td><td>ファイル名が変わったりフォルダが失われたりすることがある</td></tr>
+          <tr><th scope="row">待ち時間</th><td>アップロード・ダウンロードの待ち時間なし</td><td>ファイルをアップロード・ダウンロードする間待つ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq" style="padding-top:6px" aria-labelledby="faq-title">
+    <h2 id="faq-title" style="margin:0 0 14px;font-size:20px;letter-spacing:-.02em">よくある質問 — 身分証コピー作成</h2>
+    <details open>
+      <summary>身分証コピーを作るとき、写真はサーバーに送信されますか？</summary>
+      <p>いいえ。写真の読み込み・配置・塗りつぶし・透かし・PDF作成まですべてブラウザ内で実行され、身分証の写真は端末の外に出ません。気になる場合はこのページを開いたままWi-Fiやデータ通信を切ってお試しください。同じように動作します。</p>
+    </details>
+    <details>
+      <summary>隠すボックスで隠した部分は完全に消えますか？</summary>
+      <p>はい。隠すボックスは保存する画像にピクセル単位で上書きされる（フラット化）ため、隠した部分の元のピクセルは結果ファイルに残りません。最も確実なのは黒のボックスで、ぼかしは復元の余地が少しあります。</p>
+    </details>
+    <details>
+      <summary>実物サイズ1:1の配置とは何ですか？</summary>
+      <p>身分証の実寸である85.6×53.98mm（ISO ID-1）のままA4に配置することです。300dpiで保存すると2480×3508pxのA4に実物サイズで印刷されます。大きく見せたい場合は「A4に大きく」を選んでください。</p>
+    </details>
+    <details>
+      <summary>PDFとJPGの違いは何ですか？容量はどう合わせますか？</summary>
+      <p>PDFとJPGは同じA4の内容です。300dpiは印刷向き、200dpiは容量を抑えたいときに使います。JPG・PDFは目標容量（300KB・500KB・1MB・5MB）を選ぶと、画質を自動で下げてその容量以下に合わせます。</p>
+    </details>
+    <details>
+      <summary>提出用の透かしはなぜ入れるのですか？</summary>
+      <p>「〇〇提出用・日付」のように用途を書いておくと、他の場所に悪用されるのを減らすのに役立ちます。文言・日付・色・不透明度・大きさを変えられ、斜めの繰り返しまたは中央のスタンプ模様を選べます。</p>
+    </details>
+  </section>
+
+  <section class="related" style="padding:18px 0 4px" aria-labelledby="rel-title">
+    <h2 id="rel-title" style="margin:0 0 10px;font-size:18px;letter-spacing:-.02em">関連ツール</h2>
+    <ul class="landing-links"><li><a href="blur-image.html">顔・ナンバープレートぼかし</a></li><li><a href="id-photo.html">証明写真を作る</a></li><li><a href="pdf-watermark.html">PDFウォーターマーク</a></li><li><a href="merge.html">画像結合</a></li><li><a href="to-pdf.html">写真 → PDF</a></li></ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <div class="foot-row">
+      <p style="margin:0">© 2026 ImgFeather · すべての処理はブラウザで実行されます。</p>
+      <div class="foot-cols">
+        <div class="foot-col"><p class="foot-title" data-i18n="이미지 도구">画像ツール</p>
+          <nav class="foot-links" aria-label="画像ツール"><a href="compress.html">画像圧縮</a><a href="convert.html">形式変換</a><a href="heic.html">HEIC変換</a><a href="to-pdf.html">写真 → PDF</a><a href="merge.html">画像結合</a><a href="rotate.html">回転·反転</a><a href="resize.html">サイズ変更</a><a href="crop.html">切り抜き</a><a href="watermark.html">ウォーターマーク</a><a href="white-bg.html">白背景の削除</a><a href="exif.html">EXIF削除</a><a href="id-photo.html">証明写真</a><a href="blur-image.html">顔・ナンバープレートぼかし</a><a href="photo-organizer.html">写真の自動整理</a><a href="id-card-copy.html">身分証コピー</a></nav></div>
+        <div class="foot-col"><p class="foot-title" data-i18n="PDF 도구">PDFツール</p>
+          <nav class="foot-links" aria-label="PDFツール"><a href="pdf-compress.html">PDF圧縮</a><a href="text-to-pdf.html">TXT·CSV→PDF</a><a href="pdf-to-img.html">PDF → 画像</a><a href="pdf-merge.html">PDF結合</a><a href="pdf-organize.html">ページ整理·抽出</a><a href="pdf-split.html">PDF分割</a><a href="pdf-delete.html">ページ削除</a><a href="pdf-rotate.html">PDF回転</a><a href="pdf-crop.html">PDF切り抜き</a><a href="pdf-watermark.html">PDFウォーターマーク</a><a href="pdf-page-number.html">ページ番号</a><a href="pdf-redact.html">個人情報の塗りつぶし</a><a href="pdf-metadata.html">PDFメタデータ削除</a><a href="pdf-sign.html">署名を入れる</a><a href="pdf-flatten.html">PDF平坦化</a><a href="pdf-ocr.html">OCR文字認識</a><a href="pdf-text.html">テキスト抽出</a><a href="pdf-protect.html">PDF暗号化・解除</a></nav></div>
+      </div>
+    </div>
+    <nav class="foot-links foot-legal" aria-label="ポリシーメニュー">
+      <a href="privacy.html">プライバシーポリシー</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">利用規約</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">お問い合わせ</a>
+      <span aria-hidden="true">·</span>
+      <a href="about.html">サイトについて</a>
+      <span aria-hidden="true">·</span>
+      <a href="guides.html">ガイド</a>
+    </nav>
+    <nav class="foot-links foot-lang" aria-label="Language"><a href="../id-card-copy.html" hreflang="ko" lang="ko">한국어</a><span aria-hidden="true">·</span><a href="../en/id-card-copy.html" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="id-card-copy.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+  </div>
+</footer>
+<script src="../assets/vendor/pdf-lib.min.js?v=23"></script>
+<script src="../assets/i18n-static.js?v=23"></script>
+<script src="../assets/i18n.js?v=23"></script>
+<script src="../assets/common.js?v=23"></script>
+<script src="../assets/id-card-copy.js?v=23"></script>
+<script src="../assets/nav.js?v=23"></script>
+</body>
+</html>
