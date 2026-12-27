@@ -3,9 +3,9 @@
 'use strict';
 var lang=(document.documentElement.lang||'ko').slice(0,2);
 var T={
- ko:{share:'공유',copy:'링크 복사',copied:'링크가 복사됐어요',search:'도구 검색 (예: 증명사진, 워터마크, 암호, HEIC)',recent:'최근 사용한 도구',fav:'즐겨찾기',addFav:'즐겨찾기 추가',delFav:'즐겨찾기 해제',consent:'방문 통계(Google Analytics) 쿠키를 사용해도 될까요? 파일 처리는 쿠키와 무관하게 브라우저에서만 이뤄집니다.',accept:'동의',decline:'거부',ocr:'첫 실행 때는 인식 엔진과 언어 데이터를 내려받아 시간이 걸릴 수 있어요. 다시 방문하면 캐시돼 더 빠릅니다.',sister:'자매 사이트',mp3:'MP3Feather — 오디오 변환·자르기',clip:'ClipFeather — 동영상 자르기·쇼츠',langAsk:'이 페이지를 다른 언어로 볼까요?'},
- en:{share:'Share',copy:'Copy link',copied:'Link copied',search:'Search tools (e.g. ID photo, watermark, password, HEIC)',recent:'Recently used',fav:'Favorites',addFav:'Add to favorites',delFav:'Remove from favorites',consent:'May we use Google Analytics cookies for visit statistics? File processing always stays in your browser.',accept:'Accept',decline:'Decline',ocr:'The first run downloads the OCR engine and language data, so it may take a while. Later visits use the cache and are faster.',sister:'Sister sites',mp3:'MP3Feather — audio convert & trim',clip:'ClipFeather — video trim & shorts',langAsk:'View this page in another language?'},
- ja:{share:'共有',copy:'リンクをコピー',copied:'リンクをコピーしました',search:'ツールを検索（例：証明写真、透かし、パスワード、HEIC）',recent:'最近使ったツール',fav:'お気に入り',addFav:'お気に入りに追加',delFav:'お気に入りを解除',consent:'訪問統計（Google Analytics）クッキーを使用してもよいですか？ファイル処理はブラウザ内のみで行われます。',accept:'同意',decline:'拒否',ocr:'初回実行時は認識エンジンと言語データをダウンロードするため時間がかかる場合があります。次回からはキャッシュで速くなります。',sister:'姉妹サイト',mp3:'MP3Feather — 音声変換・カット',clip:'ClipFeather — 動画カット・ショーツ',langAsk:'このページを別の言語で表示しますか？'}
+ ko:{share:'공유',copy:'링크 복사',copied:'링크가 복사됐어요',search:'도구 검색 (예: 증명사진, 워터마크, 암호, HEIC)',recent:'최근 사용한 도구',fav:'즐겨찾기',addFav:'즐겨찾기 추가',delFav:'즐겨찾기 해제',consent:'방문 통계(Google Analytics) 쿠키를 사용해도 될까요? 파일 처리는 쿠키와 무관하게 브라우저에서만 이뤄집니다.',accept:'동의',decline:'거부',ocr:'첫 실행 때는 인식 엔진과 언어 데이터를 내려받아 시간이 걸릴 수 있어요. 다시 방문하면 캐시돼 더 빠릅니다.',sister:'자매 사이트',mp3:'MP3Feather — 오디오 변환·자르기',clip:'ClipFeather — 동영상 자르기·쇼츠',langAsk:'이 페이지를 다른 언어로 볼까요?',noMatch:'일치하는 도구가 없어요. 다른 검색어로 찾아보세요.'},
+ en:{share:'Share',copy:'Copy link',copied:'Link copied',search:'Search tools (e.g. ID photo, watermark, password, HEIC)',recent:'Recently used',fav:'Favorites',addFav:'Add to favorites',delFav:'Remove from favorites',consent:'May we use Google Analytics cookies for visit statistics? File processing always stays in your browser.',accept:'Accept',decline:'Decline',ocr:'The first run downloads the OCR engine and language data, so it may take a while. Later visits use the cache and are faster.',sister:'Sister sites',mp3:'MP3Feather — audio convert & trim',clip:'ClipFeather — video trim & shorts',langAsk:'View this page in another language?',noMatch:'No matching tools. Try another keyword.'},
+ ja:{share:'共有',copy:'リンクをコピー',copied:'リンクをコピーしました',search:'ツールを検索（例：証明写真、透かし、パスワード、HEIC）',recent:'最近使ったツール',fav:'お気に入り',addFav:'お気に入りに追加',delFav:'お気に入りを解除',consent:'訪問統計（Google Analytics）クッキーを使用してもよいですか？ファイル処理はブラウザ内のみで行われます。',accept:'同意',decline:'拒否',ocr:'初回実行時は認識エンジンと言語データをダウンロードするため時間がかかる場合があります。次回からはキャッシュで速くなります。',sister:'姉妹サイト',mp3:'MP3Feather — 音声変換・カット',clip:'ClipFeather — 動画カット・ショーツ',langAsk:'このページを別の言語で表示しますか？',noMatch:'一致するツールがありません。別のキーワードでお試しください。'}
 }[lang]||{};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 /* 1. Worker / fetch path fix for /en/ and /ja/ pages */
@@ -90,23 +90,66 @@ document.addEventListener('DOMContentLoaded',function(){
   /* home: search, recent/favorites, sister cards */
   var tools=document.getElementById('tools');
   if(tools){
-    var synonyms={'증명사진':'id-photo 여권','워터마크':'watermark','암호':'protect password','비밀번호':'protect','블러':'blur 얼굴 번호판','신분증':'id-card','압축':'compress 용량','변환':'convert heic webp jpg png','자르기':'crop','합치기':'merge','서명':'sign','ocr':'문자 인식','용량':'compress kb'};
+    var synonyms={'증명사진':'id-photo 여권','워터마크':'watermark','암호':'protect password','비밀번호':'protect','블러':'blur 얼굴 번호판','신분증':'id-card','압축':'compress 용량','변환':'convert heic webp jpg png','자르기':'crop','합치기':'merge','서명':'sign','ocr':'문자 인식','용량':'compress kb','id photo':'id-photo','id':'id-photo id-card','id card':'id-card','password':'protect','white background':'white-bg','background':'white-bg','signature':'sign','証明写真':'id-photo','身分証':'id-card','透かし':'watermark','ウォーターマーク':'watermark','パスワード':'protect','ぼかし':'blur','圧縮':'compress','変換':'convert','切り抜き':'crop','結合':'merge','署名':'sign','文字認識':'ocr','背景':'white-bg','回転':'rotate'};
     var box=document.createElement('div');box.setAttribute('style','max-width:640px;margin:18px auto 6px;padding:0 16px');
     var input=document.createElement('input');input.type='search';input.placeholder='🔍 '+T.search;input.setAttribute('aria-label',T.search);
     input.setAttribute('style','width:100%;padding:13px 18px;font-size:16px;border:2px solid #99f6e4;border-radius:999px;box-sizing:border-box');
     box.appendChild(input);tools.parentNode.insertBefore(box,tools);
-    var cards=tools.querySelectorAll('a[href$=".html"]');
-    input.addEventListener('input',function(){
-      var q=input.value.trim().toLowerCase();
-      var extra=synonyms[q]||'';
-      cards.forEach(function(a){
-        var hay=(a.textContent+' '+(a.getAttribute('href')||'')).toLowerCase();
-        var show=!q||hay.indexOf(q)>-1||extra.split(' ').some(function(w){return w&&hay.indexOf(w)>-1;});
-        var card=a.closest('li,article,div')||a;
-        if(card===tools)card=a;
-        card.style.display=show?'':'none';
-      });
+    var cards=Array.prototype.slice.call(tools.querySelectorAll('a.tool-card[href$=".html"]'));
+    if(!cards.length)cards=Array.prototype.slice.call(tools.querySelectorAll('a[href$=".html"]'));
+    var cardData=cards.map(function(a){
+      var hay=(a.textContent+' '+(a.getAttribute('href')||'')).toLowerCase();
+      return {el:a,hay:hay,hayN:hay.replace(/[-_\/]+/g,' '),group:a.closest('.tool-group-block')};
     });
+    var groups=[];
+    cardData.forEach(function(d){if(d.group&&groups.indexOf(d.group)<0)groups.push(d.group);});
+    var empty=document.createElement('p');
+    empty.setAttribute('role','status');
+    empty.setAttribute('style','display:none;max-width:640px;margin:22px auto;padding:22px 18px;text-align:center;font-size:15px;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px');
+    empty.textContent=T.noMatch||'No matching tools';
+    var note=tools.querySelector('.tools-note');
+    if(note)tools.insertBefore(empty,note);else tools.appendChild(empty);
+    function direct(d,t){
+      if(!t)return false;
+      if(/^[a-z0-9]{1,3}$/.test(t)){
+        var re=new RegExp('(^|[^a-z0-9])'+t+'($|[^a-z0-9])');
+        return re.test(d.hayN)||re.test(d.hay);
+      }
+      return d.hay.indexOf(t)>-1||d.hayN.indexOf(t)>-1;
+    }
+    function tokMatch(d,t){
+      if(direct(d,t))return true;
+      for(var k in synonyms){
+        if(k===t||(t.length>=2&&k.indexOf(t)>-1)){
+          var ws=synonyms[k].split(' ');
+          for(var i=0;i<ws.length;i++){if(ws[i]&&direct(d,ws[i]))return true;}
+        }
+      }
+      return false;
+    }
+    function matchCard(d,q){
+      if(direct(d,q))return true;
+      var toks=q.split(' ');
+      for(var i=0;i<toks.length;i++){if(toks[i]&&!tokMatch(d,toks[i]))return false;}
+      return true;
+    }
+    function applyFilter(){
+      var q=input.value.trim().toLowerCase().replace(/[-_\/]+/g,' ').replace(/\s+/g,' ');
+      var shown=0;
+      cardData.forEach(function(d){
+        var show=!q||matchCard(d,q);
+        d.el.style.display=show?'':'none';
+        if(show)shown++;
+      });
+      groups.forEach(function(g){
+        var any=!q;
+        if(!any){for(var i=0;i<cardData.length;i++){var d=cardData[i];if(d.group===g&&d.el.style.display!=='none'){any=true;break;}}}
+        g.style.display=any?'':'none';
+      });
+      empty.style.display=(q&&shown===0)?'':'none';
+    }
+    input.addEventListener('input',applyFilter);
+    applyFilter();
     function linkRow(title,items){
       if(!items.length)return;
       var sec=document.createElement('div');sec.setAttribute('style','max-width:860px;margin:16px auto;padding:0 16px');
