@@ -5,7 +5,7 @@
  "ImgFeather 소개": "About ImgFeather",
  "사이트 소개": "About",
  "ImgFeather는 누가 운영하나요?": "Who runs ImgFeather?",
- "개인 운영자가 운영하는 무료 서비스입니다. 버그 신고, 기능 제안, 광고·제휴 문의는 k.doowon@gmail.com으로 받습니다.": "It is a free service run by an individual operator. Bug reports, feature ideas and ad or partnership inquiries go to k.doowon@gmail.com.",
+ "개인 운영자가 운영하는 무료 서비스입니다. 버그 신고, 기능 제안, 광고·제휴 문의는 the contact form으로 받습니다.": "It is a free service run by an individual operator. Bug reports, feature ideas and ad or partnership inquiries go to the contact form.",
  "정말 파일이 서버로 전송되지 않나요?": "Are files really never sent to a server?",
  "네. 이미지는 Canvas API로, PDF는 사이트에 함께 둔 pdf-lib·pdf.js·Tesseract.js로 브라우저 안에서 처리합니다. 파일을 네트워크로 보내는 코드가 없습니다.": "Correct. Images are processed with the Canvas API, and PDFs with pdf-lib, pdf.js and Tesseract.js bundled with this site — all inside your browser. There is no code that sends files over the network.",
  "도구는 모두 몇 종인가요?": "How many tools are there?",
