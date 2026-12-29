@@ -3,9 +3,9 @@
 'use strict';
 var lang=(document.documentElement.lang||'ko').slice(0,2);
 var T={
- ko:{share:'공유',copy:'링크 복사',copied:'링크가 복사됐어요',search:'도구 검색 (예: 증명사진, 워터마크, 암호, HEIC)',recent:'최근 사용한 도구',fav:'즐겨찾기',addFav:'즐겨찾기 추가',delFav:'즐겨찾기 해제',consent:'방문 통계(Google Analytics) 쿠키를 사용해도 될까요? 파일 처리는 쿠키와 무관하게 브라우저에서만 이뤄집니다.',accept:'동의',decline:'거부',ocr:'첫 실행 때는 인식 엔진과 언어 데이터를 내려받아 시간이 걸릴 수 있어요. 다시 방문하면 캐시돼 더 빠릅니다.',sister:'자매 사이트',mp3:'MP3Feather — 오디오 변환·자르기',clip:'ClipFeather — 동영상 자르기·쇼츠',sheet:'SheetFeather — 엑셀·CSV 정리',langAsk:'이 페이지를 다른 언어로 볼까요?',noMatch:'일치하는 도구가 없어요. 다른 검색어로 찾아보세요.'},
- en:{share:'Share',copy:'Copy link',copied:'Link copied',search:'Search tools (e.g. ID photo, watermark, password, HEIC)',recent:'Recently used',fav:'Favorites',addFav:'Add to favorites',delFav:'Remove from favorites',consent:'May we use Google Analytics cookies for visit statistics? File processing always stays in your browser.',accept:'Accept',decline:'Decline',ocr:'The first run downloads the OCR engine and language data, so it may take a while. Later visits use the cache and are faster.',sister:'Sister sites',mp3:'MP3Feather — audio convert & trim',clip:'ClipFeather — video trim & shorts',sheet:'SheetFeather — Excel & CSV cleanup',langAsk:'View this page in another language?',noMatch:'No matching tools. Try another keyword.'},
- ja:{share:'共有',copy:'リンクをコピー',copied:'リンクをコピーしました',search:'ツールを検索（例：証明写真、透かし、パスワード、HEIC）',recent:'最近使ったツール',fav:'お気に入り',addFav:'お気に入りに追加',delFav:'お気に入りを解除',consent:'訪問統計（Google Analytics）クッキーを使用してもよいですか？ファイル処理はブラウザ内のみで行われます。',accept:'同意',decline:'拒否',ocr:'初回実行時は認識エンジンと言語データをダウンロードするため時間がかかる場合があります。次回からはキャッシュで速くなります。',sister:'姉妹サイト',mp3:'MP3Feather — 音声変換・カット',clip:'ClipFeather — 動画カット・ショーツ',sheet:'SheetFeather — Excel・CSV整理',langAsk:'このページを別の言語で表示しますか？',noMatch:'一致するツールがありません。別のキーワードでお試しください。'}
+ ko:{share:'공유',copy:'링크 복사',copied:'링크가 복사됐어요',search:'도구 검색 (예: 증명사진, 워터마크, 암호, HEIC)',recent:'최근 사용한 도구',fav:'즐겨찾기',addFav:'즐겨찾기 추가',delFav:'즐겨찾기 해제',consent:'방문 통계(Google Analytics) 쿠키를 사용해도 될까요? 파일 처리는 쿠키와 무관하게 브라우저에서만 이뤄집니다.',accept:'동의',decline:'거부',ocr:'첫 실행 때는 인식 엔진과 언어 데이터를 내려받아 시간이 걸릴 수 있어요. 다시 방문하면 캐시돼 더 빠릅니다.',langAsk:'이 페이지를 다른 언어로 볼까요?',noMatch:'일치하는 도구가 없어요. 다른 검색어로 찾아보세요.'},
+ en:{share:'Share',copy:'Copy link',copied:'Link copied',search:'Search tools (e.g. ID photo, watermark, password, HEIC)',recent:'Recently used',fav:'Favorites',addFav:'Add to favorites',delFav:'Remove from favorites',consent:'May we use Google Analytics cookies for visit statistics? File processing always stays in your browser.',accept:'Accept',decline:'Decline',ocr:'The first run downloads the OCR engine and language data, so it may take a while. Later visits use the cache and are faster.',langAsk:'View this page in another language?',noMatch:'No matching tools. Try another keyword.'},
+ ja:{share:'共有',copy:'リンクをコピー',copied:'リンクをコピーしました',search:'ツールを検索（例：証明写真、透かし、パスワード、HEIC）',recent:'最近使ったツール',fav:'お気に入り',addFav:'お気に入りに追加',delFav:'お気に入りを解除',consent:'訪問統計（Google Analytics）クッキーを使用してもよいですか？ファイル処理はブラウザ内のみで行われます。',accept:'同意',decline:'拒否',ocr:'初回実行時は認識エンジンと言語データをダウンロードするため時間がかかる場合があります。次回からはキャッシュで速くなります。',langAsk:'このページを別の言語で表示しますか？',noMatch:'一致するツールがありません。別のキーワードでお試しください。'}
 }[lang]||{};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 /* 1. Worker / fetch path fix for /en/ and /ja/ pages */
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded',function(){
     note.setAttribute('style','background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px 16px;font-size:14px;color:#134e4a;margin:14px auto;max-width:860px');
     main.insertBefore(note,main.children[1]||null);
   }
-  /* home: search, recent/favorites, sister cards */
+  /* home: search, recent/favorites */
   var tools=document.getElementById('tools');
   if(tools){
     var synonyms={'증명사진':'id-photo 여권','워터마크':'watermark','암호':'protect password','비밀번호':'protect','블러':'blur 얼굴 번호판','신분증':'id-card','압축':'compress 용량','변환':'convert heic webp jpg png','자르기':'crop','합치기':'merge','서명':'sign','ocr':'문자 인식','용량':'compress kb','id photo':'id-photo','id':'id-photo id-card','id card':'id-card','password':'protect','white background':'white-bg','background':'white-bg','signature':'sign','証明写真':'id-photo','身分証':'id-card','透かし':'watermark','ウォーターマーク':'watermark','パスワード':'protect','ぼかし':'blur','圧縮':'compress','変換':'convert','切り抜き':'crop','結合':'merge','署名':'sign','文字認識':'ocr','背景':'white-bg','回転':'rotate'};
@@ -163,14 +163,6 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     linkRow('⭐ '+T.fav,favs);
     linkRow('🕘 '+T.recent,recent);
-    var sister=document.createElement('div');
-    sister.setAttribute('style','max-width:860px;margin:22px auto;padding:0 16px');
-    sister.innerHTML='<h2 style="font-size:18px;margin:0 0 10px">'+T.sister+'</h2>'+
-      '<div style="display:flex;gap:12px;flex-wrap:wrap">'+
-      '<a href="https://mp3feather.com/" style="flex:1 1 240px;padding:16px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;color:#4c1d95;text-decoration:none;font-size:15px">🎵 '+T.mp3+'</a>'+
-      '<a href="https://clipfeather.com/" style="flex:1 1 240px;padding:16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;color:#9a3412;text-decoration:none;font-size:15px">🎬 '+T.clip+'</a>'+
-      '<a href="https://doowoki1.github.io/sheet-feather/" style="flex:1 1 240px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;color:#065f46;text-decoration:none;font-size:15px">📊 '+T.sheet+'</a></div>';
-    tools.parentNode.insertBefore(sister,tools.nextSibling);
   }
   /* first-visit language suggestion */
   if(!store('imgfeather-lang-seen')){
