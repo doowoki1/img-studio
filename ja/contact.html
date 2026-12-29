@@ -14,8 +14,8 @@
   gtag('js', new Date());
   gtag('config', 'G-M19FHYZKV8');
 </script>
-<title>お問い合わせ — バグ報告·機能提案 | ImgFeather</title>
-<meta name="description" content="種類と内容を書くとGitHubのIssueとして受け付けます。個人情報なしでバグ報告·提案ができます。">
+<title>広告・提携のお問い合わせ | ImgFeather</title>
+<meta name="description" content="広告・スポンサー・提携のお問い合わせをフォームから送れます。バグ報告と機能提案も同じフォームで受け付けます。">
 <link rel="canonical" href="https://imgfeather.com/ja/contact.html">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="x-default" href="https://imgfeather.com/contact.html"><meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImgFeather">
-<meta property="og:title" content="お問い合わせ — バグ報告·機能提案 | ImgFeather">
-<meta property="og:description" content="種類と内容を書くとGitHubのIssueとして受け付けます。個人情報なしでバグ報告·提案ができます。">
+<meta property="og:title" content="広告・提携のお問い合わせ | ImgFeather">
+<meta property="og:description" content="広告・スポンサー・提携のお問い合わせをフォームから送れます。バグ報告と機能提案も同じフォームで受け付けます。">
 <meta property="og:url" content="https://imgfeather.com/ja/contact.html">
 <meta property="og:image" content="https://imgfeather.com/assets/og.png?v=23">
 <meta property="og:image:width" content="1200">
@@ -88,120 +88,7 @@
   <div class="page-head">
     <p class="crumbs"><a href="../">ImgFeather</a> › お問い合わせ</p>
     <h1>お問い合わせ</h1>
-    <p>バグ報告・機能提案・誤った案内の報告を受け付けます。下のフォームに書くと、<b>件名と内容が入ったGitHubイシュー画面</b>がすぐ開きます。GitHubアカウントがなくても、書いた内容をコピーしておけます。</p>
-  </div>
-
-  <div class="cf-layout">
-    <section class="panel cf-panel" aria-labelledby="cf-title">
-      <h2 id="cf-title">お問い合わせフォーム</h2>
-      <p class="note cf-lead">種類・件名・内容だけで受け付けできます。環境情報を入れると原因が早く見つかります。</p>
-
-      <form id="cf" novalidate>
-        <div class="field">
-          <span class="field-label" id="cf-kind-label">お問い合わせの種類</span>
-          <div class="chips cf-chips" role="radiogroup" aria-labelledby="cf-kind-label">
-            <label class="chip cf-chip"><input type="radio" name="kind" value="bug" checked><span>バグ報告</span></label>
-            <label class="chip cf-chip"><input type="radio" name="kind" value="feature"><span>機能提案</span></label>
-            <label class="chip cf-chip"><input type="radio" name="kind" value="wrong"><span>誤った案内</span></label>
-            <label class="chip cf-chip"><input type="radio" name="kind" value="usage"><span>使い方の質問</span></label>
-            <label class="chip cf-chip"><input type="radio" name="kind" value="other"><span>個人情報・その他</span></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="cf-title-in">件名</label>
-          <input type="text" id="cf-title-in" name="title" maxlength="120" autocomplete="off" placeholder="例: PDF結合で3番目のファイルが結果から抜けます">
-        </div>
-
-        <div class="field">
-          <label for="cf-body-in">内容</label>
-          <textarea id="cf-body-in" name="body" rows="7" maxlength="4000" placeholder="やろうとしたこと、期待した結果、実際に起きた結果の順に書くと確認が早くなります。エラー文言があればそのまま書いてください。"></textarea>
-        </div>
-
-        <fieldset class="cf-env">
-          <legend>環境情報(任意)</legend>
-          <div class="two-col">
-            <div class="field">
-              <label for="cf-tool">使用したツール</label>
-              <select id="cf-tool" name="tool">
-                <option value="">該当なし</option>
-            <option value="이미지 압축">画像圧縮</option>
-            <option value="포맷 변환">形式変換</option>
-            <option value="HEIC 변환">HEIC変換</option>
-            <option value="사진 → PDF">写真 → PDF</option>
-            <option value="이미지 합치기">画像結合</option>
-            <option value="회전·뒤집기">回転·反転</option>
-            <option value="크기 조절">サイズ変更</option>
-            <option value="이미지 자르기">画像の切り抜き</option>
-            <option value="워터마크">ウォーターマーク</option>
-            <option value="흰 배경 제거·도장">白背景の削除・印鑑</option>
-            <option value="EXIF 제거">EXIF削除</option>
-            <option value="증명사진">証明写真</option>
-            <option value="얼굴·번호판 블러">顔・ナンバープレートぼかし</option>
-            <option value="PDF 압축">PDF圧縮</option>
-            <option value="TXT·CSV→PDF">TXT·CSV→PDF</option>
-            <option value="PDF → 이미지">PDF → 画像</option>
-            <option value="PDF 합치기">PDF結合</option>
-            <option value="PDF 페이지 정리·추출">PDFページ整理・抽出</option>
-            <option value="PDF 나누기">PDF分割</option>
-            <option value="페이지 삭제">ページ削除</option>
-            <option value="PDF 회전">PDF回転</option>
-            <option value="PDF 자르기">PDF切り抜き</option>
-            <option value="PDF 워터마크">PDFウォーターマーク</option>
-            <option value="페이지 번호">ページ番号</option>
-            <option value="개인정보 가리기">個人情報の塗りつぶし</option>
-            <option value="PDF 메타데이터 제거">PDFメタデータ削除</option>
-            <option value="서명 넣기">署名を入れる</option>
-            <option value="PDF 평면화">PDF平坦化</option>
-            <option value="OCR 문자 인식">OCR文字認識</option>
-            <option value="텍스트 추출">テキスト抽出</option>
-            <option value="PDF 암호 설정·해제">PDF暗号化・解除</option>
-            <option value="제출용 파이프라인">提出用パイプライン</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cf-env-in">ブラウザ · 端末</label>
-              <input type="text" id="cf-env-in" name="env" autocomplete="off" placeholder="例: Chrome 131 · Galaxy S23">
-            </div>
-          </div>
-          <div class="field">
-            <label for="cf-file">ファイル形式 · サイズ</label>
-            <input type="text" id="cf-file" name="file" autocomplete="off" placeholder="例: JPG 4MB×12枚、スキャンPDF 5ページ">
-          </div>
-        </fieldset>
-
-        <label class="check cf-consent"><input type="checkbox" id="cf-priv"> 氏名・連絡先・マイナンバー・個人の写真など、公開されて困る情報は書いていません。</label>
-
-        <p class="note cf-warn" id="cf-warn" hidden>件名か内容を先に書いてください。件名が空のときは最初の行を件名の代わりに使います。</p>
-
-        <div class="cf-actions">
-          <a class="btn btn-primary" id="cf-open" href="https://github.com/doowoki1/img-studio/issues/new" target="_blank" rel="noopener">GitHubイシューを開く</a>
-          <button class="btn btn-ghost" id="cf-copy" type="button">書いた内容をコピー</button>
-          <span class="cf-status" id="cf-status" role="status" aria-live="polite"></span>
-        </div>
-        <p class="note cf-foot">「GitHubイシューを開く」は、件名と内容が入った新しいイシュー画面を開きます。投稿にはGitHubログインが必要で、投稿した内容は誰でも見られます。</p>
-        <noscript><p class="note">JavaScriptがオフのときは<a href="https://github.com/doowoki1/img-studio/issues/new">GitHubの新しいイシュー</a>に直接書いてください。</p></noscript>
-      </form>
-    </section>
-
-    <aside class="cf-side">
-      <div class="panel">
-        <h2>GitHubアカウントがない場合</h2>
-        <ol class="cf-steps">
-          <li>上のフォームを書いて<b>書いた内容をコピー</b>を押します。</li>
-          <li>整った文章としてコピーされるので、アカウントを作ってから新しいイシューに貼り付ければそのまま受け付けられます。</li>
-          <li>アカウントを作るのが難しい場合は、コピーした内容を使っているメッセンジャーやメモに残しておき、サイトを直すときの参考にしてください。</li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h2>先に確認してください</h2>
-        <ul class="cf-links">
-          <li><a href="privacy.html">プライバシーポリシー</a> — ファイルがサーバーに行くか、何を保存するか</li>
-          <li><a href="terms.html">利用規約</a> — 利用の範囲と責任</li>
-          <li><a href="../">도구 34종 전체 목록</a> — 探している機能がすでにあるか</li>
-        </ul>
-      </div>
-    </aside>
+    <p>広告掲載、スポンサー、提携に関するお問い合わせを受け付けます。バグ報告と機能提案も、下のフォームで種別を選んでお送りください。</p>
   </div>
 
   <section class="panel cf-ads" id="cf-ads" aria-labelledby="cf-ads-title">
@@ -215,16 +102,8 @@
   <section class="faq cf-faq" aria-labelledby="cf-faq-title">
     <h2 id="cf-faq-title">よくあるお問い合わせ</h2>
     <details open>
-      <summary>イシューに写真やファイルを添付してもいいですか?</summary>
-      <p>イシューは公開されるので、個人の写真・身分証・契約書などのファイルは載せないでください。問題になったファイルの代わりに<b>症状とファイル形式・サイズ</b>だけ書いていただければ、ほとんど確認できます。</p>
-    </details>
-    <details>
-      <summary>GitHubアカウントがないと問い合わせできませんか?</summary>
-      <p>イシューを<b>投稿するには</b>GitHubアカウントが必要です。ただしフォームに書いた内容は<b>書いた内容をコピー</b>で整った文章としてコピーされるので、アカウントを作ってから貼り付けるだけです。アカウントがなくてもサイトのツールはすべてそのまま使えます。</p>
-    </details>
-    <details>
       <summary>返信はどのくらいかかりますか?</summary>
-      <p>確認できしだい見ますが、すべての要望に返信したり、すべての提案を反映したりすることを約束するものではありません。直せる問題はサイトの更新とあわせてお知らせします。</p>
+      <p>確認できしだい見ますが、すべての要望に返信したり、すべての提案を反映したりすることを約束するものではありません。</p>
     </details>
     <details>
       <summary>ファイルはサーバーに送信されますか?</summary>
@@ -232,11 +111,11 @@
     </details>
     <details>
       <summary>広告・提携・協業の問い合わせはどこにすればいいですか?</summary>
-      <p>上の<b>広告・提携のお問い合わせ</b>の<a href="contact.html">お問い合わせフォーム</a>)までご連絡ください。サイト名とご希望の内容をあわせて書くと確認が早くなります。</p>
+      <p>上の<b>広告・提携のお問い合わせ</b>フォームからご連絡ください。希望する掲載内容・期間・予算をあわせて書くと確認が早くなります。</p>
     </details>
     <details>
       <summary>誤った案内を見つけました</summary>
-      <p>どのページのどの文言か、実際にはどう動くかを書いてください。種類を<b>誤った案内</b>にすると伝わります。</p>
+      <p>どのページのどの文言か、実際にはどう動くかを書いてください。種別は<b>その他</b>を選んでください。</p>
     </details>
   </section>
 </main>
@@ -268,7 +147,6 @@
 </footer>
 <script src="../assets/i18n-static.js?v=22"></script>
 <script src="../assets/i18n.js?v=22"></script>
-<script src="../assets/contact.js?v=22"></script>
 <script src="../assets/nav.js?v=22"></script>
 </body>
 </html>
