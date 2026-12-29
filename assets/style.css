@@ -3028,3 +3028,20 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
   .feather-body { flex-basis: 100%; }
   .feather-btn { width: 100%; }
 }
+
+/* ── 2026-12-29: 홈 카테고리 필터 칩 · 저대비 액션 링크 색상 보정 ── */
+.cat-chips { display: flex; flex-wrap: wrap; gap: 6px 7px; margin: 0 0 16px; }
+.cat-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; min-height: 36px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  font: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+}
+.cat-chip:hover { border-color: var(--line-2); }
+.cat-chip.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cat-chip.is-on .cat-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
+.cat-chip:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.tool-card.cat-topdf .go { color: #b45309; }
+.tool-card.cat-protect .go { color: #be123c; }
+.tool-card.cat-edit .go { color: #0f766e; }
+.tool-card.cat-compress .go { color: #c62828; }
+.tool-card.cat-sign .go { color: #be185d; }

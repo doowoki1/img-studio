@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cQrviO3owIdI6+FobCXpj0YJ67atnPj6rwvHkQie0Jc=' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net; font-src 'self'; connect-src 'self' blob: data: https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/enhance.js?v=5"></script>
+<script src="assets/enhance.js?v=6"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M19FHYZKV8"></script>
 <script>
@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="ko" href="https://imgfeather.com/">
 <link rel="alternate" hreflang="en" href="https://imgfeather.com/en/">
 <link rel="alternate" hreflang="ja" href="https://imgfeather.com/ja/">
-<link rel="alternate" hreflang="x-default" href="https://imgfeather.com/"><meta name="theme-color" content="#0f766e">
+<link rel="alternate" hreflang="x-default" href="https://imgfeather.com/en/"><meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ImgFeather">
 <meta property="og:title" content="ImgFeather — 무료 이미지·PDF 도구 34종">
@@ -40,7 +40,7 @@
 <meta name="twitter:image" content="https://imgfeather.com/assets/og.png?v=23">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="assets/lang-redirect.js"></script>
-<link rel="stylesheet" href="assets/style.css?v=28">
+<link rel="stylesheet" href="assets/style.css?v=29">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -276,9 +276,9 @@
         <h2 id="tools-title"><span class="n">02</span>도구</h2>
         <p>기능별 컬러 아이콘으로 한눈에 구분합니다. 도구를 누르면 바로 시작합니다.</p>
       </div>
-      <ul class="cat-legend" aria-label="기능 카테고리 색상">
-        <li><span class="cat-dot cat-compress" aria-hidden="true"></span>압축·변환</li><li><span class="cat-dot cat-topdf" aria-hidden="true"></span>이미지 ↔ PDF 변환</li><li><span class="cat-dot cat-organize" aria-hidden="true"></span>정리</li><li><span class="cat-dot cat-edit" aria-hidden="true"></span>편집·보정</li><li><span class="cat-dot cat-sign" aria-hidden="true"></span>서명·채우기</li><li><span class="cat-dot cat-protect" aria-hidden="true"></span>보호·평면화</li><li><span class="cat-dot cat-text" aria-hidden="true"></span>텍스트·OCR·추출</li>
-      </ul>
+      <div class="cat-chips" role="group" aria-label="도구 카테고리 필터">
+        <button type="button" class="cat-chip is-on" data-cat="all" aria-pressed="true">전체</button><button type="button" class="cat-chip" data-cat="compress" aria-pressed="false"><span class="cat-dot cat-compress" aria-hidden="true"></span>압축·변환</button><button type="button" class="cat-chip" data-cat="topdf" aria-pressed="false"><span class="cat-dot cat-topdf" aria-hidden="true"></span>이미지 ↔ PDF 변환</button><button type="button" class="cat-chip" data-cat="organize" aria-pressed="false"><span class="cat-dot cat-organize" aria-hidden="true"></span>정리</button><button type="button" class="cat-chip" data-cat="edit" aria-pressed="false"><span class="cat-dot cat-edit" aria-hidden="true"></span>편집·보정</button><button type="button" class="cat-chip" data-cat="sign" aria-pressed="false"><span class="cat-dot cat-sign" aria-hidden="true"></span>서명·채우기</button><button type="button" class="cat-chip" data-cat="protect" aria-pressed="false"><span class="cat-dot cat-protect" aria-hidden="true"></span>보호·평면화</button><button type="button" class="cat-chip" data-cat="text" aria-pressed="false"><span class="cat-dot cat-text" aria-hidden="true"></span>텍스트·OCR·추출</button>
+      </div>
       <div class="tool-group-block" aria-labelledby="tg-image">
         <div class="tool-group-head">
           <span class="tg-badge tg-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9" r="1.5" fill="currentColor" stroke="none"/></svg></span>
@@ -606,11 +606,11 @@
     <nav class="foot-links foot-lang" aria-label="언어 / Language"><a href="./" hreflang="ko" lang="ko" aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="en/" hreflang="en" lang="en">English</a><span aria-hidden="true">·</span><a href="ja/" hreflang="ja" lang="ja">日本語</a></nav>
   </div>
 </footer>
-<script src="assets/vendor/fflate.min.js?v=22"></script>
-<script src="assets/i18n-static.js?v=22"></script>
-<script src="assets/i18n.js?v=22"></script>
-<script src="assets/common.js?v=22"></script>
+<script src="assets/vendor/fflate.min.js?v=23"></script>
+<script src="assets/i18n-static.js?v=23"></script>
+<script src="assets/i18n.js?v=23"></script>
+<script src="assets/common.js?v=23"></script>
 <script src="assets/home.js?v=22"></script>
-<script src="assets/nav.js?v=22"></script>
+<script src="assets/nav.js?v=23"></script>
 </body>
 </html>

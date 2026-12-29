@@ -2,6 +2,13 @@
 (function(){
 'use strict';
 var lang=(document.documentElement.lang||'ko').slice(0,2);
+/* 0. Service Worker: HTML network-first · assets stale-while-revalidate */
+try{
+  var swHost=String(location.hostname||'').toLowerCase();
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.protocol==='http:')&&(swHost==='imgfeather.com'||swHost==='www.imgfeather.com'||swHost==='localhost'||swHost==='127.0.0.1')){
+    navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});
+  }
+}catch(e){}
 var T={
  ko:{share:'공유',copy:'링크 복사',copied:'링크가 복사됐어요',search:'도구 검색 (예: 증명사진, 워터마크, 암호, HEIC)',recent:'최근 사용한 도구',fav:'즐겨찾기',addFav:'즐겨찾기 추가',delFav:'즐겨찾기 해제',consent:'방문 통계(Google Analytics) 쿠키를 사용해도 될까요? 파일 처리는 쿠키와 무관하게 브라우저에서만 이뤄집니다.',accept:'동의',decline:'거부',ocr:'첫 실행 때는 인식 엔진과 언어 데이터를 내려받아 시간이 걸릴 수 있어요. 다시 방문하면 캐시돼 더 빠릅니다.',langAsk:'이 페이지를 다른 언어로 볼까요?',noMatch:'일치하는 도구가 없어요. 다른 검색어로 찾아보세요.'},
  en:{share:'Share',copy:'Copy link',copied:'Link copied',search:'Search tools (e.g. ID photo, watermark, password, HEIC)',recent:'Recently used',fav:'Favorites',addFav:'Add to favorites',delFav:'Remove from favorites',consent:'May we use Google Analytics cookies for visit statistics? File processing always stays in your browser.',accept:'Accept',decline:'Decline',ocr:'The first run downloads the OCR engine and language data, so it may take a while. Later visits use the cache and are faster.',langAsk:'View this page in another language?',noMatch:'No matching tools. Try another keyword.'},
@@ -50,8 +57,9 @@ document.addEventListener('DOMContentLoaded',function(){
     document.body.appendChild(bar);
   }
   /* share + copy buttons */
+  var isMobile=false;try{isMobile=window.matchMedia('(max-width: 640px)').matches;}catch(e){}
   var wrap=document.createElement('div');
-  wrap.setAttribute('style','position:fixed;right:14px;bottom:76px;z-index:9997;display:flex;flex-direction:column;gap:8px');
+  wrap.setAttribute('style',isMobile?'display:flex;flex-wrap:wrap;gap:8px;margin:18px 2px 8px':'position:fixed;right:14px;bottom:76px;z-index:9997;display:flex;flex-direction:column;gap:8px');
   function mkBtn(label,fn){
     var b=document.createElement('button');b.textContent=label;
     b.setAttribute('style','border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14)');
@@ -64,7 +72,7 @@ document.addEventListener('DOMContentLoaded',function(){
   wrap.appendChild(mkBtn('🔗 '+T.copy,function(){
     if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){toast(T.copied);});}
   }));
-  document.body.appendChild(wrap);
+  if(isMobile){var mainEl=document.querySelector('main');(mainEl||document.body).appendChild(wrap);}else{document.body.appendChild(wrap);}
   /* recent / favorites tracking */
   var page=location.pathname.split('/').pop()||'index.html';
   var isTool=/\.html$/.test(page)&&['index.html','about.html','privacy.html','terms.html','contact.html','guides.html','404.html'].indexOf(page)<0;
@@ -133,20 +141,30 @@ document.addEventListener('DOMContentLoaded',function(){
       for(var i=0;i<toks.length;i++){if(toks[i]&&!tokMatch(d,toks[i]))return false;}
       return true;
     }
+    var chips=Array.prototype.slice.call(document.querySelectorAll('.cat-chip[data-cat]'));
+    var activeCat='all';
+    chips.forEach(function(ch){
+      ch.addEventListener('click',function(){
+        activeCat=ch.getAttribute('data-cat')||'all';
+        chips.forEach(function(c){var on=c===ch;c.classList.toggle('is-on',on);c.setAttribute('aria-pressed',on?'true':'false');});
+        applyFilter();
+      });
+    });
     function applyFilter(){
       var q=input.value.trim().toLowerCase().replace(/[-_\/]+/g,' ').replace(/\s+/g,' ');
+      var filtering=(!!q)||activeCat!=='all';
       var shown=0;
       cardData.forEach(function(d){
-        var show=!q||matchCard(d,q);
+        var show=((!q)||matchCard(d,q))&&(activeCat==='all'||d.el.classList.contains('cat-'+activeCat));
         d.el.style.display=show?'':'none';
         if(show)shown++;
       });
       groups.forEach(function(g){
-        var any=!q;
+        var any=!filtering;
         if(!any){for(var i=0;i<cardData.length;i++){var d=cardData[i];if(d.group===g&&d.el.style.display!=='none'){any=true;break;}}}
         g.style.display=any?'':'none';
       });
-      empty.style.display=(q&&shown===0)?'':'none';
+      empty.style.display=(filtering&&shown===0)?'':'none';
     }
     input.addEventListener('input',applyFilter);
     applyFilter();
@@ -169,12 +187,14 @@ document.addEventListener('DOMContentLoaded',function(){
     var nav=(navigator.language||'ko').slice(0,2);
     if(nav!==lang&&['ko','en','ja'].indexOf(nav)>-1){
       var lb=document.createElement('div');
-      lb.setAttribute('style','position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;z-index:9998;font-size:14px;display:flex;gap:12px;align-items:center');
+      lb.setAttribute('style','max-width:860px;width:calc(100% - 24px);box-sizing:border-box;margin:12px auto 0;padding:10px 16px;background:#0f172a;color:#fff;border-radius:14px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap');
       var target=nav==='ko'?'/'+page:'/'+nav+'/'+page;
       lb.innerHTML='<span>'+T.langAsk+'</span><a href="'+target+'" style="color:#5eead4;font-weight:700">'+nav.toUpperCase()+'</a>';
       var x=document.createElement('button');x.textContent='✕';x.setAttribute('style','background:none;border:0;color:#fff;cursor:pointer;font-size:15px');
       x.onclick=function(){store('imgfeather-lang-seen','1');lb.remove();};
-      lb.appendChild(x);document.body.appendChild(lb);
+      lb.appendChild(x);
+      var hdr=document.querySelector('.site-header');
+      if(hdr&&hdr.parentNode){hdr.parentNode.insertBefore(lb,hdr.nextSibling);}else{document.body.insertBefore(lb,document.body.firstChild);}
       setTimeout(function(){store('imgfeather-lang-seen','1');},4000);
     }else{store('imgfeather-lang-seen','1');}
   }
