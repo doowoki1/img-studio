@@ -167,8 +167,8 @@ document.addEventListener('DOMContentLoaded',function(){
     sister.setAttribute('style','max-width:860px;margin:22px auto;padding:0 16px');
     sister.innerHTML='<h2 style="font-size:18px;margin:0 0 10px">'+T.sister+'</h2>'+
       '<div style="display:flex;gap:12px;flex-wrap:wrap">'+
-      '<a href="https://doowoki1.github.io/audio-feather/" style="flex:1 1 240px;padding:16px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;color:#4c1d95;text-decoration:none;font-size:15px">🎵 '+T.mp3+'</a>'+
-      '<a href="https://doowoki1.github.io/clip-feather/" style="flex:1 1 240px;padding:16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;color:#9a3412;text-decoration:none;font-size:15px">🎬 '+T.clip+'</a>'+
+      '<a href="https://mp3feather.com/" style="flex:1 1 240px;padding:16px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;color:#4c1d95;text-decoration:none;font-size:15px">🎵 '+T.mp3+'</a>'+
+      '<a href="https://clipfeather.com/" style="flex:1 1 240px;padding:16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;color:#9a3412;text-decoration:none;font-size:15px">🎬 '+T.clip+'</a>'+
       '<a href="https://doowoki1.github.io/sheet-feather/" style="flex:1 1 240px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;color:#065f46;text-decoration:none;font-size:15px">📊 '+T.sheet+'</a></div>';
     tools.parentNode.insertBefore(sister,tools.nextSibling);
   }
