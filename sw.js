@@ -1,6 +1,6 @@
 /* ImgFeather Service Worker — HTML: network-first (cache fallback offline) · assets: stale-while-revalidate */
-const CACHE = 'imgfeather-v1';
-const CORE = ['/', '/index.html', '/assets/style.css', '/assets/enhance.js', '/assets/i18n-static.js', '/assets/i18n.js', '/assets/common.js', '/assets/nav.js', '/manifest.webmanifest', '/favicon.svg'];
+const CACHE = 'imgfeather-v2';
+const CORE = ['/', '/index.html', '/assets/style.css', '/assets/lang-redirect.js', '/assets/enhance.js', '/assets/i18n-static.js', '/assets/i18n.js', '/assets/common.js', '/assets/nav.js', '/manifest.webmanifest', '/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
 });
